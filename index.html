@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Quiz Party — Jeu de quiz visuel & audio entre amis</title>
+<style>
+  :root{
+    --bg1:#1a1440; --bg2:#2d1b69; --accent:#ffb703; --accent2:#fb8500;
+    --card:#ffffff; --ink:#1a1440; --muted:#6b6b8a;
+    --good:#2dd36f; --bad:#ff4d6d;
+    --t1:#4361ee; --t2:#f72585; --t3:#2dd36f; --t4:#ff9e00; --t5:#7209b7; --t6:#00b4d8;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    color:var(--ink);background:linear-gradient(160deg,var(--bg1),var(--bg2));min-height:100vh;}
+  body{padding:16px;max-width:960px;margin:0 auto;}
+  h1,h2,h3{margin:0;}
+  button{font-family:inherit;cursor:pointer;border:none;border-radius:14px;font-weight:700;transition:transform .08s ease,filter .15s ease;}
+  button:active{transform:scale(.96);}
+  .hidden{display:none!important;}
+  .screen{animation:fade .3s ease;}
+  @keyframes fade{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
+
+  .brand{text-align:center;color:#fff;padding:10px 0 18px;}
+  .brand .logo{font-size:34px;font-weight:900;letter-spacing:-1px;}
+  .brand .logo span{color:var(--accent);}
+  .brand .tag{opacity:.8;font-size:14px;margin-top:2px;}
+
+  .card{background:var(--card);border-radius:20px;padding:18px;margin-bottom:16px;box-shadow:0 10px 30px rgba(0,0,0,.25);}
+  .card h2{font-size:18px;margin-bottom:12px;display:flex;align-items:center;gap:8px;}
+  .sub{color:var(--muted);font-size:13px;line-height:1.5;}
+
+  .team-row{display:flex;align-items:center;gap:10px;margin-bottom:10px;}
+  .swatch{width:26px;height:26px;border-radius:50%;flex:0 0 auto;box-shadow:0 0 0 3px rgba(0,0,0,.06);}
+  input,select,textarea{font-family:inherit;}
+  .fld{width:100%;padding:12px 14px;border-radius:12px;border:2px solid #ececf5;font-size:16px;font-weight:600;color:var(--ink);background:#fafaff;}
+  .fld:focus{outline:none;border-color:var(--accent);}
+  .team-row input{flex:1;padding:12px 14px;border-radius:12px;border:2px solid #ececf5;font-size:16px;font-weight:600;color:var(--ink);background:#fafaff;}
+  .team-row input:focus{outline:none;border-color:var(--accent);}
+  .icon-btn{width:42px;height:42px;flex:0 0 auto;background:#f0f0f7;color:#c1122f;font-size:20px;border-radius:12px;}
+  .ghost{background:#f0f0f7;color:var(--ink);padding:12px;width:100%;font-size:15px;margin-bottom:8px;}
+  .ghost:last-child{margin-bottom:0;}
+
+  .theme{display:flex;align-items:center;gap:12px;padding:12px;border-radius:14px;background:#fafaff;border:2px solid #ececf5;margin-bottom:10px;}
+  .theme .emo{font-size:26px;}
+  .theme .info{flex:1;}
+  .theme .info b{font-size:16px;}
+  .theme .info .dots{margin-top:4px;display:flex;gap:4px;flex-wrap:wrap;align-items:center;}
+  .pip{font-size:11px;font-weight:800;color:#fff;border-radius:20px;padding:2px 8px;}
+  .media-badge{font-size:13px;}
+
+  .cta{width:100%;padding:18px;font-size:19px;color:var(--bg1);
+    background:linear-gradient(120deg,var(--accent),var(--accent2));box-shadow:0 8px 20px rgba(251,133,0,.4);margin-bottom:10px;}
+  .link{background:none;color:#fff;text-decoration:underline;padding:10px;width:100%;font-weight:600;opacity:.85;font-size:14px;}
+
+  .scorebar{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px;position:sticky;top:0;z-index:5;}
+  .score-chip{flex:0 0 auto;min-width:96px;background:#fff;border-radius:14px;padding:8px 12px;text-align:center;box-shadow:0 4px 14px rgba(0,0,0,.2);border-top:5px solid var(--c);}
+  .score-chip .n{font-size:12px;font-weight:800;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:110px;}
+  .score-chip .p{font-size:24px;font-weight:900;color:var(--c);line-height:1;}
+
+  .board{display:grid;gap:10px;}
+  .col{background:rgba(255,255,255,.08);border-radius:16px;padding:8px;}
+  .col-head{color:#fff;text-align:center;font-weight:800;font-size:13px;padding:6px 2px 10px;display:flex;flex-direction:column;align-items:center;gap:4px;}
+  .col-head .emo{font-size:24px;}
+  .tile{width:100%;padding:16px 8px;margin-bottom:8px;border-radius:12px;font-size:20px;font-weight:900;color:var(--bg1);position:relative;
+    background:linear-gradient(120deg,#ffd166,#ffb703);box-shadow:0 4px 0 rgba(0,0,0,.15);}
+  .tile:last-child{margin-bottom:0;}
+  .tile .mi{position:absolute;top:3px;right:5px;font-size:11px;}
+  .tile.done{background:rgba(255,255,255,.06);color:rgba(255,255,255,.25);box-shadow:none;cursor:default;}
+  .tile.done:active{transform:none;}
+
+  .overlay{position:fixed;inset:0;background:rgba(10,6,30,.9);display:flex;align-items:center;justify-content:center;padding:16px;z-index:50;animation:fade .25s ease;}
+  .modal{background:#fff;border-radius:24px;width:100%;max-width:560px;padding:22px;max-height:92vh;overflow:auto;}
+  .modal .mtheme{color:var(--accent2);font-weight:800;text-transform:uppercase;font-size:13px;letter-spacing:.5px;display:flex;justify-content:space-between;align-items:center;}
+  .modal .mpts{background:var(--bg1);color:var(--accent);border-radius:20px;padding:3px 12px;font-size:14px;}
+  .question{font-size:23px;font-weight:800;line-height:1.35;margin:14px 0;}
+  .qmedia{margin:12px 0;text-align:center;}
+  .qmedia img{max-width:100%;max-height:280px;border-radius:14px;box-shadow:0 6px 18px rgba(0,0,0,.2);}
+  .qmedia audio{width:100%;margin-top:6px;}
+  .hint-box{background:#fff8e6;border:2px dashed var(--accent2);border-radius:14px;padding:12px 14px;color:#8a5a00;font-weight:600;margin-bottom:14px;}
+  .answer-box{background:#e9fbf0;border:2px solid var(--good);border-radius:14px;padding:14px;font-size:20px;font-weight:800;color:#12813f;margin-bottom:16px;text-align:center;}
+  .answer-box img{max-width:100%;max-height:220px;border-radius:12px;margin-top:10px;display:block;margin-left:auto;margin-right:auto;}
+  .mbtn{width:100%;padding:15px;font-size:16px;margin-bottom:10px;}
+  .mbtn.hint{background:#fff3cd;color:#8a5a00;}
+  .mbtn.reveal{background:var(--bg1);color:#fff;}
+  .award-title{font-weight:800;text-align:center;margin:6px 0 12px;color:var(--muted);font-size:14px;}
+  .award-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .award{padding:14px 8px;color:#fff;font-size:15px;font-weight:800;background:var(--c);border-radius:14px;}
+  .award.none{grid-column:1/-1;background:#e8e8f0;color:var(--muted);}
+
+  .podium{text-align:center;color:#fff;}
+  .trophy{font-size:70px;}
+  .win-name{font-size:30px;font-weight:900;color:var(--accent);margin:6px 0;}
+  .rank{display:flex;justify-content:space-between;background:rgba(255,255,255,.1);color:#fff;border-radius:12px;padding:12px 16px;margin-bottom:8px;font-weight:700;}
+  .rank .medal{margin-right:8px;}
+
+  textarea.code{width:100%;min-height:150px;border-radius:12px;border:2px solid #ececf5;padding:12px;font-family:ui-monospace,Menlo,monospace;font-size:13px;color:var(--ink);}
+  .msg{font-size:13px;font-weight:700;margin-top:8px;}
+  .msg.err{color:var(--bad);} .msg.ok{color:#12813f;}
+  code{background:#f0f0f7;padding:2px 6px;border-radius:6px;font-size:12px;}
+  details{margin-top:10px;} summary{cursor:pointer;font-weight:700;color:var(--accent2);font-size:14px;}
+  pre{background:#1a1440;color:#d7d7ff;padding:14px;border-radius:12px;overflow:auto;font-size:12px;line-height:1.5;}
+  .row2{display:flex;gap:10px;} .row2>*{flex:1;}
+
+  /* editor */
+  .lbl{font-size:12px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;margin:12px 0 5px;display:block;}
+  .ed-theme{border:2px solid #ececf5;border-radius:16px;padding:12px;margin-bottom:12px;background:#fafaff;}
+  .ed-theme .thead{display:flex;gap:8px;align-items:center;margin-bottom:8px;}
+  .ed-theme .thead .emoji-in{width:56px;text-align:center;}
+  .ed-q{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #ececf5;border-radius:10px;padding:8px 10px;margin-bottom:6px;}
+  .ed-q .qt{flex:1;font-size:14px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .ed-q .qm{font-size:13px;}
+  .mini{padding:8px 10px;font-size:13px;background:#eef0ff;color:var(--t1);border-radius:10px;}
+  .mini.del{background:#ffe9ee;color:var(--bad);}
+  .attach{display:flex;gap:8px;align-items:center;margin-top:6px;}
+  .attach .prev{width:46px;height:46px;border-radius:10px;object-fit:cover;background:#eee;flex:0 0 auto;}
+  .attach .clr{background:#ffe9ee;color:var(--bad);width:38px;height:38px;border-radius:10px;font-size:16px;}
+  .seg{display:flex;background:#eef0f7;border-radius:12px;padding:4px;margin-bottom:8px;}
+  .seg button{flex:1;padding:9px;border-radius:9px;background:none;color:var(--muted);font-size:13px;}
+  .seg button.on{background:#fff;color:var(--ink);box-shadow:0 2px 6px rgba(0,0,0,.1);}
+</style>
+</head>
+<body>
+
+<div class="brand">
+  <div class="logo">Quiz <span>Party</span></div>
+  <div class="tag">Quiz visuel &amp; audio, entre amis et en équipes</div>
+</div>
+
+<!-- ================= HOME ================= -->
+<div id="home" class="screen">
+  <div class="card">
+    <h2>🎲 Le quiz</h2>
+    <div id="quizInfo" class="sub"></div>
+    <div class="row2" style="margin-top:12px">
+      <button class="ghost" onclick="openEditor()">🛠️ Créer / modifier</button>
+      <button class="ghost" onclick="showImport()">📥 Importer un JSON</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>👥 Les équipes</h2>
+    <div id="teams"></div>
+    <button class="ghost" onclick="addTeam()">＋ Ajouter une équipe</button>
+  </div>
+
+  <div class="card">
+    <h2>📚 Les thèmes</h2>
+    <div id="themeList"></div>
+    <div class="sub">🖼️ = image · 🔊 = son. Les points dépendent de la difficulté ; un indice est dispo si besoin.</div>
+  </div>
+
+  <button class="cta" onclick="startGame()">▶️ Commencer la partie</button>
+</div>
+
+<!-- ================= GAME ================= -->
+<div id="game" class="screen hidden">
+  <div class="scorebar" id="scorebar"></div>
+  <div class="board" id="board"></div>
+  <button class="link" style="margin-top:14px" onclick="endGame()">🏁 Terminer la partie</button>
+  <button class="link" onclick="goHome()">↩︎ Retour à l'accueil</button>
+</div>
+
+<!-- ================= WINNER ================= -->
+<div id="winner" class="screen hidden">
+  <div class="podium">
+    <div class="trophy">🏆</div><div>Vainqueur</div>
+    <div class="win-name" id="winName"></div>
+  </div>
+  <div class="card" style="margin-top:18px"><h2>Classement</h2><div id="ranking"></div></div>
+  <button class="cta" onclick="goHome()">🔄 Rejouer</button>
+</div>
+
+<!-- ================= EDITOR ================= -->
+<div id="editor" class="screen hidden">
+  <div class="card">
+    <h2>🛠️ Éditeur de quiz</h2>
+    <label class="lbl">Titre du quiz</label>
+    <input class="fld" id="edTitle" placeholder="Ex : Quiz de Noël" oninput="edQuiz.titre=this.value">
+    <div id="edThemes"></div>
+    <button class="ghost" style="margin-top:10px" onclick="edAddTheme()">＋ Ajouter un thème</button>
+  </div>
+  <button class="cta" onclick="edPlay()">▶️ Jouer ce quiz</button>
+  <div class="row2">
+    <button class="ghost" onclick="edExport()">💾 Exporter (.json)</button>
+    <button class="ghost" onclick="edReset()">🗑️ Vider</button>
+  </div>
+  <div id="edMsg" class="msg"></div>
+  <button class="link" onclick="goHome()">↩︎ Retour à l'accueil</button>
+</div>
+
+<!-- ================= IMPORT MODAL ================= -->
+<div id="importOverlay" class="overlay hidden">
+  <div class="modal">
+    <h2>📥 Importer un quiz (JSON)</h2>
+    <p class="sub">Colle un quiz au format JSON ou choisis un fichier <code>.json</code>. Pour créer avec images/sons sans coder, utilise plutôt l'éditeur.</p>
+    <textarea id="jsonInput" class="code" placeholder='{ "titre": "...", "themes": [ ... ] }'></textarea>
+    <div id="importMsg" class="msg"></div>
+    <div class="row2" style="margin:12px 0">
+      <button class="ghost" onclick="document.getElementById('fileInput').click()">📂 Fichier .json</button>
+      <button class="cta" style="box-shadow:none;margin:0" onclick="loadFromInput()">✅ Charger</button>
+    </div>
+    <input type="file" id="fileInput" accept=".json,application/json" class="hidden" onchange="loadFromFile(event)">
+    <button class="ghost" onclick="hideImport()">Fermer</button>
+    <details>
+      <summary>📖 Voir le format JSON</summary>
+      <pre id="schemaExample"></pre>
+      <p class="sub">Champs par question : <code>difficulte</code> (1-4), <code>question</code>, <code>reponse</code>, et en option <code>indice</code>, <code>image</code>, <code>son</code>, <code>imageReponse</code>. Un média peut être un lien (URL) ou un fichier embarqué.</p>
+    </details>
+  </div>
+</div>
+
+<!-- ================= QUESTION MODAL ================= -->
+<div id="qOverlay" class="overlay hidden">
+  <div class="modal">
+    <div class="mtheme"><span id="qTheme"></span><span class="mpts" id="qPts"></span></div>
+    <div class="question" id="qText"></div>
+    <div id="qMedia" class="qmedia"></div>
+    <div id="hintBox" class="hint-box hidden"></div>
+    <div id="answerBox" class="answer-box hidden"></div>
+    <button class="mbtn hint" id="hintBtn" onclick="showHint()">💡 Afficher l'indice</button>
+    <button class="mbtn reveal" id="revealBtn" onclick="revealAnswer()">👁️ Révéler la réponse</button>
+    <div id="awardZone" class="hidden">
+      <div class="award-title">Qui remporte les points ?</div>
+      <div class="award-grid" id="awardGrid"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= QUESTION EDIT MODAL ================= -->
+<div id="qedOverlay" class="overlay hidden">
+  <div class="modal">
+    <h2 id="qedTitle">Question</h2>
+    <label class="lbl">Difficulté</label>
+    <select class="fld" id="qedDiff">
+      <option value="1">Facile — 10 pts</option>
+      <option value="2">Moyen — 20 pts</option>
+      <option value="3">Difficile — 30 pts</option>
+      <option value="4">Expert — 40 pts</option>
+    </select>
+    <label class="lbl">Question</label>
+    <textarea class="fld" id="qedQ" style="min-height:70px" placeholder="Le texte de la question"></textarea>
+    <label class="lbl">Réponse</label>
+    <input class="fld" id="qedA" placeholder="La bonne réponse">
+    <label class="lbl">Indice (facultatif)</label>
+    <input class="fld" id="qedH" placeholder="Un petit coup de pouce">
+
+    <label class="lbl">🖼️ Image de la question</label>
+    <div class="seg" data-for="img"><button class="on" onclick="segPick(this,'img','file')">Fichier</button><button onclick="segPick(this,'img','url')">Lien</button></div>
+    <div id="imgFile"><input type="file" accept="image/*" class="fld" onchange="pickMedia(event,'image')"></div>
+    <div id="imgUrl" class="hidden"><input class="fld" placeholder="https://..." oninput="setUrl('image',this.value)"></div>
+    <div class="attach hidden" id="imgPrev"><img class="prev" id="imgPrevImg"><span class="sub" style="flex:1">Image ajoutée</span><button class="clr" onclick="clearMedia('image')">✕</button></div>
+
+    <label class="lbl">🔊 Son de la question</label>
+    <div class="seg" data-for="snd"><button class="on" onclick="segPick(this,'snd','file')">Fichier</button><button onclick="segPick(this,'snd','url')">Lien</button></div>
+    <div id="sndFile"><input type="file" accept="audio/*" class="fld" onchange="pickMedia(event,'son')"></div>
+    <div id="sndUrl" class="hidden"><input class="fld" placeholder="https://..." oninput="setUrl('son',this.value)"></div>
+    <div class="attach hidden" id="sndPrev"><span class="prev" style="display:flex;align-items:center;justify-content:center;font-size:22px">🔊</span><span class="sub" style="flex:1">Son ajouté</span><button class="clr" onclick="clearMedia('son')">✕</button></div>
+
+    <label class="lbl">🖼️ Image de la réponse (facultatif)</label>
+    <div class="seg" data-for="ans"><button class="on" onclick="segPick(this,'ans','file')">Fichier</button><button onclick="segPick(this,'ans','url')">Lien</button></div>
+    <div id="ansFile"><input type="file" accept="image/*" class="fld" onchange="pickMedia(event,'imageReponse')"></div>
+    <div id="ansUrl" class="hidden"><input class="fld" placeholder="https://..." oninput="setUrl('imageReponse',this.value)"></div>
+    <div class="attach hidden" id="ansPrev"><img class="prev" id="ansPrevImg"><span class="sub" style="flex:1">Image ajoutée</span><button class="clr" onclick="clearMedia('imageReponse')">✕</button></div>
+
+    <div class="row2" style="margin-top:16px">
+      <button class="ghost" style="margin:0" onclick="closeQed()">Annuler</button>
+      <button class="cta" style="margin:0;box-shadow:none" onclick="saveQed()">✅ Enregistrer</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const TEAM_COLORS=["var(--t1)","var(--t2)","var(--t3)","var(--t4)","var(--t5)","var(--t6)"];
+const DIFF_LABEL={1:"Facile",2:"Moyen",3:"Difficile",4:"Expert"};
+const DIFF_COLOR={1:"#2dd36f",2:"#4361ee",3:"#fb8500",4:"#e5383b"};
+
+const SAMPLE={
+ "titre":"Quiz de l'apéro",
+ "themes":[
+  {"nom":"Culture générale","icone":"🌍","questions":[
+   {"difficulte":1,"question":"Quelle est la capitale de l'Australie ?","reponse":"Canberra","indice":"Ni Sydney ni Melbourne."},
+   {"difficulte":2,"question":"Combien de côtés a un hexagone ?","reponse":"Six","indice":"Comme la France, « l'… »."},
+   {"difficulte":3,"question":"En quelle année est tombé le mur de Berlin ?","reponse":"1989","indice":"Fin des années 80."},
+   {"difficulte":4,"question":"Élément chimique de symbole « W » ?","reponse":"Le tungstène (wolfram)","indice":"Filaments d'ampoules."}
+  ]},
+  {"nom":"Cinéma","icone":"🎬","questions":[
+   {"difficulte":1,"question":"Qui réalise la saga « Star Wars » à l'origine ?","reponse":"George Lucas","indice":"Initiales G.L."},
+   {"difficulte":2,"question":"Personnage de Leonardo DiCaprio dans « Titanic » ?","reponse":"Jack Dawson","indice":"« Jack, tu me dessines ? »"},
+   {"difficulte":3,"question":"Oscar du meilleur film en 2020 ?","reponse":"Parasite","indice":"Film sud-coréen de Bong Joon-ho."},
+   {"difficulte":4,"question":"Qui a composé la musique du « Parrain » ?","reponse":"Nino Rota","indice":"Compositeur italien."}
+  ]},
+  {"nom":"Musique","icone":"🎵","questions":[
+   {"difficulte":1,"question":"Quel groupe a chanté « Bohemian Rhapsody » ?","reponse":"Queen","indice":"Chanteur : Freddie Mercury."},
+   {"difficulte":2,"question":"De quel pays vient le groupe ABBA ?","reponse":"La Suède","indice":"Scandinavie."},
+   {"difficulte":3,"question":"Instrument principal de Jimi Hendrix ?","reponse":"La guitare électrique","indice":"Il y mettait le feu."},
+   {"difficulte":4,"question":"Combien de symphonies Beethoven a-t-il composées ?","reponse":"Neuf","indice":"La 9e : Ode à la joie."}
+  ]},
+  {"nom":"Sport","icone":"⚽","questions":[
+   {"difficulte":1,"question":"Combien de joueurs sur le terrain au foot (par équipe) ?","reponse":"Onze","indice":"Gardien compris."},
+   {"difficulte":2,"question":"Tous les combien d'années les JO d'été ?","reponse":"Tous les 4 ans","indice":"Une olympiade."},
+   {"difficulte":3,"question":"Vainqueur de la Coupe du monde 2018 ?","reponse":"La France","indice":"En Russie."},
+   {"difficulte":4,"question":"Sport où l'on gagne la « Coupe Stanley » ?","reponse":"Le hockey sur glace","indice":"Très populaire au Canada."}
+  ]}
+ ]
+};
+
+let quiz=clone(SAMPLE);
+let teams=[{name:"Équipe 1",score:0},{name:"Équipe 2",score:0}];
+let current=null;
+
+function clone(o){return JSON.parse(JSON.stringify(o));}
+function ptsFor(q){return q.points||(q.difficulte||1)*10;}
+function hasMedia(q){return q.image||q.son||q.imageReponse;}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+
+/* ---------- HOME ---------- */
+function renderHome(){
+  document.getElementById("quizInfo").innerHTML=
+   "<b style='font-size:17px;color:var(--ink)'>"+esc(quiz.titre)+"</b><br>"+
+   quiz.themes.length+" thèmes · "+quiz.themes.reduce((n,t)=>n+t.questions.length,0)+" questions";
+  renderTeams();renderThemeList();
+}
+function renderTeams(){
+  const c=document.getElementById("teams");c.innerHTML="";
+  teams.forEach((t,i)=>{
+    const row=document.createElement("div");row.className="team-row";
+    row.innerHTML='<div class="swatch" style="background:'+TEAM_COLORS[i%6]+'"></div>'+
+      '<input value="'+esc(t.name)+'" oninput="teams['+i+'].name=this.value" maxlength="18">'+
+      (teams.length>1?'<button class="icon-btn" onclick="removeTeam('+i+')">✕</button>':'');
+    c.appendChild(row);
+  });
+}
+function renderThemeList(){
+  const c=document.getElementById("themeList");c.innerHTML="";
+  quiz.themes.forEach(t=>{
+    const dots=t.questions.map(q=>'<span class="pip" style="background:'+DIFF_COLOR[q.difficulte||1]+'">'+ptsFor(q)+'</span>').join("");
+    const media=t.questions.some(q=>q.image||q.imageReponse)?'<span class="media-badge">🖼️</span>':'';
+    const snd=t.questions.some(q=>q.son)?'<span class="media-badge">🔊</span>':'';
+    const el=document.createElement("div");el.className="theme";
+    el.innerHTML='<div class="emo">'+(t.icone||"❓")+'</div><div class="info"><b>'+esc(t.nom)+'</b> '+media+snd+'<div class="dots">'+dots+'</div></div>';
+    c.appendChild(el);
+  });
+}
+function addTeam(){if(teams.length>=6)return;teams.push({name:"Équipe "+(teams.length+1),score:0});renderTeams();}
+function removeTeam(i){teams.splice(i,1);renderTeams();}
+
+/* ---------- GAME ---------- */
+function startGame(){
+  if(!quiz.themes.length){alert("Ce quiz n'a aucun thème.");return;}
+  teams.forEach(t=>t.score=0);
+  quiz.themes.forEach(t=>t.questions.forEach(q=>q._done=false));
+  show("game");renderScore();renderBoard();
+}
+function renderScore(){
+  const c=document.getElementById("scorebar");c.innerHTML="";
+  teams.forEach((t,i)=>{
+    const chip=document.createElement("div");chip.className="score-chip";chip.style.setProperty("--c",TEAM_COLORS[i%6]);
+    chip.innerHTML='<div class="n">'+esc(t.name)+'</div><div class="p">'+t.score+'</div>';c.appendChild(chip);
+  });
+}
+function renderBoard(){
+  const b=document.getElementById("board");b.innerHTML="";
+  b.style.gridTemplateColumns="repeat("+quiz.themes.length+",1fr)";
+  quiz.themes.forEach((t,ti)=>{
+    const col=document.createElement("div");col.className="col";
+    let html='<div class="col-head"><span class="emo">'+(t.icone||"❓")+'</span>'+esc(t.nom)+'</div>';
+    t.questions.slice().sort((a,b)=>ptsFor(a)-ptsFor(b)).forEach(q=>{
+      const qi=t.questions.indexOf(q);
+      const mi=q._done?'':(q.image||q.imageReponse?'<span class="mi">🖼️</span>':'')+(q.son?'<span class="mi" style="right:auto;left:5px">🔊</span>':'');
+      html+='<button class="tile'+(q._done?' done':'')+'" '+(q._done?'':'onclick="openQuestion('+ti+','+qi+')"')+'>'+(q._done?'✓':ptsFor(q))+mi+'</button>';
+    });
+    col.innerHTML=html;b.appendChild(col);
+  });
+}
+function mediaHTML(q){
+  let h="";
+  if(q.image)h+='<img src="'+esc(q.image)+'" alt="">';
+  if(q.son)h+='<audio controls src="'+esc(q.son)+'"></audio>';
+  return h;
+}
+function openQuestion(ti,qi){
+  current={ti,qi};
+  const q=quiz.themes[ti].questions[qi];
+  document.getElementById("qTheme").textContent=quiz.themes[ti].nom+" · "+DIFF_LABEL[q.difficulte||1];
+  document.getElementById("qPts").textContent=ptsFor(q)+" pts";
+  document.getElementById("qText").textContent=q.question;
+  document.getElementById("qMedia").innerHTML=mediaHTML(q);
+  const hb=document.getElementById("hintBox");hb.classList.add("hidden");hb.textContent="";
+  document.getElementById("answerBox").classList.add("hidden");
+  document.getElementById("awardZone").classList.add("hidden");
+  const hintBtn=document.getElementById("hintBtn");
+  if(q.indice){hintBtn.classList.remove("hidden");hintBtn.disabled=false;hintBtn.style.opacity=1;}else hintBtn.classList.add("hidden");
+  document.getElementById("revealBtn").classList.remove("hidden");
+  document.getElementById("qOverlay").classList.remove("hidden");
+}
+function showHint(){
+  const q=quiz.themes[current.ti].questions[current.qi];
+  const hb=document.getElementById("hintBox");hb.textContent="💡 "+q.indice;hb.classList.remove("hidden");
+  const b=document.getElementById("hintBtn");b.disabled=true;b.style.opacity=.5;
+}
+function revealAnswer(){
+  const q=quiz.themes[current.ti].questions[current.qi];
+  const ab=document.getElementById("answerBox");
+  ab.innerHTML="✅ "+esc(q.reponse)+(q.imageReponse?'<img src="'+esc(q.imageReponse)+'" alt="">':'');
+  ab.classList.remove("hidden");
+  document.getElementById("revealBtn").classList.add("hidden");
+  document.getElementById("hintBtn").classList.add("hidden");
+  const grid=document.getElementById("awardGrid");grid.innerHTML="";
+  teams.forEach((t,i)=>{
+    const btn=document.createElement("button");btn.className="award";btn.style.setProperty("--c",TEAM_COLORS[i%6]);
+    btn.textContent="+"+ptsFor(q)+" · "+t.name;btn.onclick=()=>award(i);grid.appendChild(btn);
+  });
+  const none=document.createElement("button");none.className="award none";none.textContent="Personne / passer";none.onclick=()=>award(-1);grid.appendChild(none);
+  document.getElementById("awardZone").classList.remove("hidden");
+}
+function award(i){
+  const q=quiz.themes[current.ti].questions[current.qi];
+  if(i>=0)teams[i].score+=ptsFor(q);
+  q._done=true;
+  document.getElementById("qOverlay").classList.add("hidden");
+  renderScore();renderBoard();
+  if(quiz.themes.every(t=>t.questions.every(q=>q._done)))endGame();
+}
+function endGame(){
+  const sorted=teams.map((t,i)=>({...t,c:TEAM_COLORS[i%6]})).sort((a,b)=>b.score-a.score);
+  document.getElementById("winName").textContent=sorted[0].name+" — "+sorted[0].score+" pts";
+  const medals=["🥇","🥈","🥉"];
+  document.getElementById("ranking").innerHTML=sorted.map((t,i)=>
+   '<div class="rank" style="border-left:6px solid '+t.c+'"><span><span class="medal">'+(medals[i]||"·")+'</span>'+esc(t.name)+'</span><span>'+t.score+' pts</span></div>').join("");
+  show("winner");
+}
+
+/* ---------- IMPORT ---------- */
+function showImport(){document.getElementById("importOverlay").classList.remove("hidden");}
+function hideImport(){document.getElementById("importOverlay").classList.add("hidden");}
+function loadFromInput(){parseQuiz(document.getElementById("jsonInput").value);}
+function loadFromFile(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{document.getElementById("jsonInput").value=r.result;parseQuiz(r.result);};r.readAsText(f);}
+function parseQuiz(txt){
+  const msg=document.getElementById("importMsg");
+  try{
+    const data=JSON.parse(txt);
+    if(!data.themes||!Array.isArray(data.themes)||!data.themes.length)throw new Error('Il faut une liste "themes" non vide.');
+    data.themes.forEach((t,i)=>{
+      if(!t.nom)throw new Error("Thème n°"+(i+1)+" sans \"nom\".");
+      if(!Array.isArray(t.questions)||!t.questions.length)throw new Error('Thème "'+t.nom+'" sans questions.');
+      t.questions.forEach((q,j)=>{if(!q.question||!q.reponse)throw new Error("Question "+(j+1)+' de "'+t.nom+'" : "question" et "reponse" requis.');});
+    });
+    quiz=clone(data);if(!quiz.titre)quiz.titre="Mon quiz";
+    msg.className="msg ok";msg.textContent="✅ Quiz « "+quiz.titre+" » chargé ! ("+quiz.themes.length+" thèmes)";
+    renderHome();setTimeout(hideImport,900);
+  }catch(err){msg.className="msg err";msg.textContent="❌ "+err.message;}
+}
+
+/* ================= EDITOR ================= */
+let edQuiz={titre:"",themes:[]};
+let qedCtx=null; // {ti, qi(-1=new), draft}
+
+function openEditor(){
+  edQuiz=clone(quiz);
+  document.getElementById("edTitle").value=edQuiz.titre||"";
+  document.getElementById("edMsg").textContent="";
+  renderEditor();show("editor");
+}
+function renderEditor(){
+  const c=document.getElementById("edThemes");c.innerHTML="";
+  edQuiz.themes.forEach((t,ti)=>{
+    const box=document.createElement("div");box.className="ed-theme";
+    let qs="";
+    t.questions.forEach((q,qi)=>{
+      const m=(q.image||q.imageReponse?'🖼️':'')+(q.son?'🔊':'');
+      qs+='<div class="ed-q"><span class="pip" style="background:'+DIFF_COLOR[q.difficulte||1]+'">'+ptsFor(q)+'</span>'+
+          '<span class="qt">'+esc(q.question||"(vide)")+'</span><span class="qm">'+m+'</span>'+
+          '<button class="mini" onclick="openQed('+ti+','+qi+')">✎</button>'+
+          '<button class="mini del" onclick="edDelQ('+ti+','+qi+')">✕</button></div>';
+    });
+    box.innerHTML=
+      '<div class="thead"><input class="fld emoji-in" value="'+esc(t.icone||"")+'" placeholder="🎬" oninput="edQuiz.themes['+ti+'].icone=this.value;renderThemeMini()" maxlength="2">'+
+      '<input class="fld" value="'+esc(t.nom||"")+'" placeholder="Nom du thème" oninput="edQuiz.themes['+ti+'].nom=this.value">'+
+      '<button class="icon-btn" onclick="edDelTheme('+ti+')">✕</button></div>'+
+      qs+'<button class="ghost" style="margin-top:6px" onclick="openQed('+ti+',-1)">＋ Ajouter une question</button>';
+    c.appendChild(box);
+  });
+}
+function renderThemeMini(){/* icone live update handled by input binding; noop */}
+function edAddTheme(){edQuiz.themes.push({nom:"",icone:"❓",questions:[]});renderEditor();}
+function edDelTheme(ti){if(confirm("Supprimer ce thème ?")){edQuiz.themes.splice(ti,1);renderEditor();}}
+function edDelQ(ti,qi){edQuiz.themes[ti].questions.splice(qi,1);renderEditor();}
+
+/* ----- question edit modal ----- */
+function openQed(ti,qi){
+  const src=qi>=0?edQuiz.themes[ti].questions[qi]:{difficulte:1,question:"",reponse:"",indice:""};
+  qedCtx={ti,qi,draft:clone(src)};
+  const d=qedCtx.draft;
+  document.getElementById("qedTitle").textContent=qi>=0?"Modifier la question":"Nouvelle question";
+  document.getElementById("qedDiff").value=String(d.difficulte||1);
+  document.getElementById("qedQ").value=d.question||"";
+  document.getElementById("qedA").value=d.reponse||"";
+  document.getElementById("qedH").value=d.indice||"";
+  ["image","son","imageReponse"].forEach(k=>refreshMediaUI(k));
+  document.getElementById("qedOverlay").classList.remove("hidden");
+}
+function closeQed(){document.getElementById("qedOverlay").classList.add("hidden");qedCtx=null;}
+const MEDIA_UI={image:{seg:"img",file:"imgFile",url:"imgUrl",prev:"imgPrev",img:"imgPrevImg"},
+                son:{seg:"snd",file:"sndFile",url:"sndUrl",prev:"sndPrev",img:null},
+                imageReponse:{seg:"ans",file:"ansFile",url:"ansUrl",prev:"ansPrev",img:"ansPrevImg"}};
+function refreshMediaUI(k){
+  const u=MEDIA_UI[k],v=qedCtx.draft[k];
+  const prev=document.getElementById(u.prev);
+  if(v){prev.classList.remove("hidden");if(u.img)document.getElementById(u.img).src=v;}
+  else prev.classList.add("hidden");
+}
+function segPick(btn,grp,mode){
+  btn.parentElement.querySelectorAll("button").forEach(b=>b.classList.remove("on"));btn.classList.add("on");
+  const map={img:["imgFile","imgUrl"],snd:["sndFile","sndUrl"],ans:["ansFile","ansUrl"]}[grp];
+  document.getElementById(map[0]).classList.toggle("hidden",mode!=="file");
+  document.getElementById(map[1]).classList.toggle("hidden",mode!=="url");
+}
+function pickMedia(e,k){
+  const f=e.target.files[0];if(!f)return;
+  const r=new FileReader();r.onload=()=>{qedCtx.draft[k]=r.result;refreshMediaUI(k);};r.readAsDataURL(f);
+}
+function setUrl(k,v){v=v.trim();if(v)qedCtx.draft[k]=v;else delete qedCtx.draft[k];refreshMediaUI(k);}
+function clearMedia(k){delete qedCtx.draft[k];refreshMediaUI(k);
+  const u=MEDIA_UI[k];const fi=document.getElementById(u.file).querySelector("input");if(fi)fi.value="";
+  const ui=document.getElementById(u.url).querySelector("input");if(ui)ui.value="";}
+function saveQed(){
+  const d=qedCtx.draft;
+  d.difficulte=parseInt(document.getElementById("qedDiff").value);
+  d.question=document.getElementById("qedQ").value.trim();
+  d.reponse=document.getElementById("qedA").value.trim();
+  d.indice=document.getElementById("qedH").value.trim();
+  if(!d.indice)delete d.indice;
+  if(!d.question||!d.reponse){alert("Il faut au moins une question et une réponse.");return;}
+  const t=edQuiz.themes[qedCtx.ti];
+  if(qedCtx.qi>=0)t.questions[qedCtx.qi]=d;else t.questions.push(d);
+  closeQed();renderEditor();
+}
+
+/* ----- editor actions ----- */
+function validateEd(){
+  edQuiz.titre=document.getElementById("edTitle").value.trim();
+  if(!edQuiz.titre)return "Donne un titre à ton quiz.";
+  const themes=edQuiz.themes.filter(t=>t.nom&&t.questions.length);
+  if(!themes.length)return "Ajoute au moins un thème avec une question.";
+  return null;
+}
+function edPlay(){
+  const err=validateEd();
+  if(err){const m=document.getElementById("edMsg");m.className="msg err";m.textContent="❌ "+err;return;}
+  quiz=clone({titre:edQuiz.titre,themes:edQuiz.themes.filter(t=>t.nom&&t.questions.length)});
+  renderHome();startGame();
+}
+function edExport(){
+  const err=validateEd();
+  if(err){const m=document.getElementById("edMsg");m.className="msg err";m.textContent="❌ "+err;return;}
+  const clean={titre:edQuiz.titre,themes:edQuiz.themes.filter(t=>t.nom&&t.questions.length).map(t=>({
+    nom:t.nom,icone:t.icone||"❓",
+    questions:t.questions.map(q=>{const o={difficulte:q.difficulte||1,question:q.question,reponse:q.reponse};
+      if(q.indice)o.indice=q.indice;if(q.image)o.image=q.image;if(q.son)o.son=q.son;if(q.imageReponse)o.imageReponse=q.imageReponse;return o;})
+  }))};
+  const blob=new Blob([JSON.stringify(clean,null,2)],{type:"application/json"});
+  const url=URL.createObjectURL(blob);const a=document.createElement("a");
+  a.href=url;a.download=(edQuiz.titre.replace(/[^a-z0-9]/gi,"_")||"quiz")+".json";a.click();URL.revokeObjectURL(url);
+  const m=document.getElementById("edMsg");m.className="msg ok";m.textContent="💾 Quiz exporté ! Tu peux le repartager et le réimporter.";
+}
+function edReset(){if(confirm("Vider l'éditeur ?")){edQuiz={titre:"",themes:[]};document.getElementById("edTitle").value="";renderEditor();}}
+
+/* ---------- NAV ---------- */
+function show(id){["home","game","winner","editor"].forEach(s=>document.getElementById(s).classList.add("hidden"));document.getElementById(id).classList.remove("hidden");window.scrollTo(0,0);}
+function goHome(){show("home");renderHome();}
+
+document.getElementById("schemaExample").textContent=JSON.stringify({
+  titre:"Quiz de Noël",
+  themes:[{nom:"Blind test",icone:"🎵",questions:[
+    {difficulte:2,question:"Quel est ce tube ?",reponse:"Last Christmas",son:"https://.../extrait.mp3",indice:"Wham!"},
+    {difficulte:1,question:"Quel est ce film ?",reponse:"Le Père Noël est une ordure",image:"https://.../photo.jpg",imageReponse:"https://.../affiche.jpg"}
+  ]}]
+},null,2);
+
+renderHome();
+</script>
+</body>
+</html>

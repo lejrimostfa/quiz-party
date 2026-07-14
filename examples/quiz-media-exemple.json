@@ -1,0 +1,31 @@
+{
+  "titre": "Exemple avec médias",
+  "themes": [
+    {
+      "nom": "Blind test",
+      "icone": "🎵",
+      "questions": [
+        {
+          "difficulte": 2,
+          "question": "Quel est ce tube de Noël ?",
+          "reponse": "Last Christmas — Wham!",
+          "indice": "Groupe des années 80.",
+          "son": "https://exemple.com/extrait.mp3"
+        }
+      ]
+    },
+    {
+      "nom": "Devine le film",
+      "icone": "🎬",
+      "questions": [
+        {
+          "difficulte": 1,
+          "question": "De quel film est tirée cette image ?",
+          "reponse": "Le Père Noël est une ordure",
+          "image": "https://exemple.com/photo.jpg",
+          "imageReponse": "https://exemple.com/affiche.jpg"
+        }
+      ]
+    }
+  ]
+}

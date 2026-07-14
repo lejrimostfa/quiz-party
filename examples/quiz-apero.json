@@ -1,0 +1,25 @@
+{
+  "titre": "Quiz de l'apéro",
+  "themes": [
+    {
+      "nom": "Culture générale",
+      "icone": "🌍",
+      "questions": [
+        { "difficulte": 1, "question": "Quelle est la capitale de l'Australie ?", "reponse": "Canberra", "indice": "Ni Sydney ni Melbourne." },
+        { "difficulte": 2, "question": "Combien de côtés a un hexagone ?", "reponse": "Six", "indice": "Comme la France, « l'… »." },
+        { "difficulte": 3, "question": "En quelle année est tombé le mur de Berlin ?", "reponse": "1989", "indice": "Fin des années 80." },
+        { "difficulte": 4, "question": "Élément chimique de symbole « W » ?", "reponse": "Le tungstène (wolfram)", "indice": "Filaments d'ampoules." }
+      ]
+    },
+    {
+      "nom": "Cinéma",
+      "icone": "🎬",
+      "questions": [
+        { "difficulte": 1, "question": "Qui réalise la saga « Star Wars » à l'origine ?", "reponse": "George Lucas", "indice": "Initiales G.L." },
+        { "difficulte": 2, "question": "Personnage de Leonardo DiCaprio dans « Titanic » ?", "reponse": "Jack Dawson", "indice": "« Jack, tu me dessines ? »" },
+        { "difficulte": 3, "question": "Oscar du meilleur film en 2020 ?", "reponse": "Parasite", "indice": "Film sud-coréen de Bong Joon-ho." },
+        { "difficulte": 4, "question": "Qui a composé la musique du « Parrain » ?", "reponse": "Nino Rota", "indice": "Compositeur italien." }
+      ]
+    }
+  ]
+}
