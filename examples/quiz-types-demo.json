@@ -1,0 +1,93 @@
+{
+  "titre": "Démo — tous les types de questions",
+  "categorie": "Démo",
+  "description": "Un quiz d'exemple qui montre chaque type de question et de média.",
+  "chrono": 0,
+  "themes": [
+    {
+      "nom": "Types de réponse",
+      "icone": "🧩",
+      "questions": [
+        {
+          "type": "reveal",
+          "difficulte": 1,
+          "question": "Réponse libre (orale) : quelle est la capitale de la France ?",
+          "reponse": "Paris",
+          "indice": "La ville lumière."
+        },
+        {
+          "type": "choix",
+          "difficulte": 2,
+          "question": "Choix unique : quelle planète est la plus proche du Soleil ?",
+          "options": ["Vénus", "Mercure", "Mars", "Jupiter"],
+          "correct": 1,
+          "indice": "La plus petite aussi."
+        },
+        {
+          "type": "multi",
+          "difficulte": 3,
+          "question": "Choix multiples : lesquelles sont des couleurs primaires (synthèse additive) ?",
+          "options": ["Rouge", "Vert", "Bleu", "Jaune"],
+          "correct": [0, 1, 2],
+          "indice": "RVB."
+        },
+        {
+          "type": "vraifaux",
+          "difficulte": 1,
+          "question": "Vrai ou faux : la Grande Muraille de Chine est visible à l'œil nu depuis la Lune.",
+          "correct": false,
+          "indice": "C'est une légende urbaine."
+        },
+        {
+          "type": "texte",
+          "difficulte": 2,
+          "question": "Réponse écrite : quel animal est le roi de la jungle ?",
+          "reponse": "Le lion",
+          "alt": ["lion", "un lion"],
+          "indice": "Il rugit."
+        },
+        {
+          "type": "estimation",
+          "difficulte": 2,
+          "question": "Estimation : en quelle année a eu lieu le premier pas sur la Lune ?",
+          "valeur": 1969,
+          "tolerance": 1,
+          "indice": "Fin des années 60."
+        }
+      ]
+    },
+    {
+      "nom": "Médias",
+      "icone": "🎬",
+      "questions": [
+        {
+          "type": "reveal",
+          "difficulte": 1,
+          "question": "Image : quel monument est-ce ?",
+          "reponse": "La tour Eiffel",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/a/a8/Tour_Eiffel_Wikimedia_Commons.jpg",
+          "indice": "À Paris."
+        },
+        {
+          "type": "choix",
+          "difficulte": 2,
+          "question": "YouTube (extrait) : de quel type de vidéo s'agit-il ?",
+          "options": ["Un clip", "Une bande-annonce", "Un extrait de démonstration"],
+          "correct": 2,
+          "youtube": "aqz-KE-bpKQ",
+          "ytStart": 10,
+          "ytEnd": 25,
+          "indice": "Regarde l'extrait de 10 à 25 s."
+        },
+        {
+          "type": "reveal",
+          "difficulte": 1,
+          "question": "Lien : ouvre le lien et devine le site.",
+          "reponse": "Wikipédia",
+          "lien": "https://fr.wikipedia.org",
+          "indice": "Encyclopédie libre."
+        }
+      ]
+    }
+  ]
+}

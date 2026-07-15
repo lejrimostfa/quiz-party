@@ -11,5 +11,11 @@ Thumbs.db
 .vscode/
 .idea/
 
+# Secrets — clés API locales (jamais committées ni déployées publiquement)
+.env
+.env.local
+# on garde .env.example (modèle) suivi par git
+
 # Divers
 *.tmp
+.gstack/

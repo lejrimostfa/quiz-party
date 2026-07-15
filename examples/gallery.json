@@ -1,0 +1,20 @@
+[
+  {
+    "titre": "Quiz de l'apéro",
+    "categorie": "Généraliste",
+    "description": "Culture générale, cinéma, musique et sport — pour bien démarrer.",
+    "url": "examples/quiz-apero.json"
+  },
+  {
+    "titre": "Démo — tous les types de questions",
+    "categorie": "Démo",
+    "description": "Montre chaque type de question et de média (image, YouTube, lien).",
+    "url": "examples/quiz-types-demo.json"
+  },
+  {
+    "titre": "Exemple avec médias",
+    "categorie": "Médias",
+    "description": "Blind test et « devine le film » avec image et son (liens).",
+    "url": "examples/quiz-media-exemple.json"
+  }
+]
