@@ -1,265 +1,167 @@
 # 🎉 Quiz Party
 
-Un jeu de quiz **visuel et audio**, en équipes, pour jouer entre amis ou en famille.
+Un **créateur et jeu de quiz** en équipes, pour les soirées entre amis.
 Toute l'application tient dans **un seul fichier** : [`index.html`](./index.html) — aucune
 installation, aucune base de données, aucun serveur obligatoire.
 
-Plateau façon « Questions pour un champion » : une colonne par thème, des cases de
-points selon la difficulté et le type de question, un indice, un lecteur audio/vidéo,
-l'affichage d'images et **YouTube intégré**. Le comptage des points par équipe et le
-classement final sont automatiques.
+Deux entrées, une UX simple :
 
-Mode **écran partagé** : un seul écran (TV ou laptop), l'hôte anime, les équipes répondent.
+- **🛠️ Créateur** — crée des quiz **à la main ou avec l'IA** (texte **et génération d'images**),
+  organisés en questionnaires.
+- **▶️ Jouer** — crée les équipes, joue les questions **en linéaire par difficulté**, compte les
+  points, avec **buzzer** et **timer**.
 
-**Nouveautés v3 :**
-- 🧩 **6 types de questions** : réponse orale, choix unique, choix multiples, vrai/faux,
-  réponse écrite (correction souple), estimation (le plus proche gagne).
-- 🎬 **Médias riches** : image, son, vidéo (mp4), **YouTube** (avec début/fin), liens cliquables.
-- ⏱️ **Chrono optionnel à points dégressifs** et 🔔 **mode buzzer** (touches 1-6 = équipes).
-- 🤖 **Génération par IA** : clé API perso (Claude/OpenAI) ou copier-coller d'un prompt.
-- 📚 **Galerie de quiz publics**, chargement par **URL**, **partage par lien** et **reprise de partie**.
+Une partie se joue sur **un écran partagé** (TV ou laptop), l'hôte anime.
 
 ---
 
-## 🚀 Lancer le jeu en local
+## 🧩 Le modèle : thème → questionnaires → questions
 
-### Option 1 — la plus simple (aucun outil)
-Double-clique sur `index.html`, ou ouvre-le dans ton navigateur. C'est tout.
-Le jeu fonctionne **hors ligne** tant que tes médias sont embarqués (voir plus bas).
+- Un **fichier = un thème** (ex. « Soirée culture »).
+- Un thème contient plusieurs **questionnaires**, chacun avec sa **catégorie**, son **mode de jeu**
+  et ses questions.
+- Chaque **question** a une **difficulté** (qui fixe les points), un **type**, d'éventuels médias,
+  et une **explication** (le petit topo affiché après la réponse).
 
-### Option 2 — via un petit serveur local
-Utile si tu charges des quiz par lien (URL) et veux éviter les restrictions du mode
-« fichier local » de certains navigateurs.
+**Le mode de jeu est fixé par le créateur, par questionnaire** (les joueurs ne le choisissent pas) :
 
-Avec Node.js :
+- **🎲 Libre** — l'hôte attribue les points à l'équipe de son choix.
+- **🔄 Tour par tour** — l'équipe active est mise en avant ; le tour tourne après chaque question.
+- **🔔 Buzzer** — la première équipe à appuyer sur sa touche (`1` à `6`) répond.
 
-```bash
-npm start          # lance un serveur sur http://localhost:3000
-```
-
-Ou avec Python (déjà installé sur la plupart des machines) :
-
-```bash
-python3 -m http.server 8000     # puis ouvre http://localhost:8000
-```
+**Points** = difficulté : 🎈 Facile 10 · 🎯 Moyen 20 · 🧠 Difficile 30 · 🔥 Expert 40.
+Avec un **timer** actif, la valeur décroît de 100 % à 50 % pendant le décompte.
 
 ---
 
-## 📤 Mettre le projet sur ton dépôt Git
+## 🚀 Lancer le jeu
 
-Le dossier contient déjà un dépôt Git initialisé avec un premier commit. Il te suffit
-d'ajouter ton dépôt distant et de pousser :
+### Le plus simple
+Double-clique sur `index.html`. Le jeu marche **hors ligne** si tes médias sont embarqués.
 
+### Via un petit serveur (recommandé pour l'IA et la galerie)
 ```bash
-# Crée d'abord un dépôt vide sur GitHub/GitLab (sans README), puis :
-git remote add origin https://github.com/TON-COMPTE/quiz-party.git
-git branch -M main
-git push -u origin main
+npm start                       # http://localhost:3000
+# ou
+python3 -m http.server 8000     # http://localhost:8000
 ```
-
-Si tu pars d'un dossier tout neuf (sans le `.git` fourni) :
-
-```bash
-git init
-git add .
-git commit -m "Initial commit — Quiz Party"
-git remote add origin https://github.com/TON-COMPTE/quiz-party.git
-git push -u origin main
-```
+Le mode serveur est **nécessaire** pour lire `.env` (clé IA) et charger des quiz par lien.
 
 ---
 
-## 🛠️ Développer avec Claude Code
+## ✍️ Créer un quiz (mode Créateur)
 
-[Claude Code](https://docs.claude.com/en/docs/claude-code) est l'outil en ligne de
-commande d'Anthropic pour coder avec Claude directement dans ton terminal.
+Dans **🛠️ Créateur** : donne un titre au thème, ajoute des **questionnaires** (titre, catégorie,
+icône, **mode**, chrono), puis des **questions**. Trois façons de remplir un questionnaire :
 
-```bash
-# 1. Installe Claude Code (voir la doc officielle pour la méthode à jour)
-npm install -g @anthropic-ai/claude-code
+1. **À la main** — éditeur de question : type, difficulté, réponse, **explication**, options,
+   médias (image / son / vidéo / **YouTube** / lien).
+2. **🤖 Générer un questionnaire (IA)** — donne un sujet, un mode, le nombre de questions et les
+   types voulus. L'IA produit un questionnaire **dans le bon style** (paliers de difficulté,
+   explications, quelques emoji-rebus). Elle **n'invente pas d'URL** de média.
+3. **📝 Importer depuis texte (IA)** — colle un quiz écrit à la main (réponses + explication après
+   « — », QCM `a) b) c)`, Vrai/Faux) → l'IA le **structure** en un questionnaire.
 
-# 2. Place-toi dans le dossier du projet
-cd quiz-party
+Puis **▶️ Jouer ce thème**, **💾 Exporter (.json)** ou **🔗 Lien de partage**.
 
-# 3. Lance Claude Code
-claude
+### Types de questions
+`reveal` (réponse libre / emoji-rebus / « quel est ce son ? »), `choix` (QCM), `multi`
+(plusieurs bonnes réponses), `vraifaux`, `texte` (correction souple), `estimation` (le plus
+proche gagne).
+
+### 🖼️ Génération d'images (IA)
+Dans l'éditeur d'une question, onglet image **IA** : décris l'image et clique **« Générer »**
+(API **OpenAI Images**, modèle `gpt-image-1` par défaut).
+⚠️ Les images générées sont **illustratives**, pas des photos réelles (peu fiable pour « identifie
+ce monument précis ») ; chaque génération **coûte** ; une image en base64 **alourdit** le JSON.
+Le **son** (YouTube) reste à coller à la main.
+
+---
+
+## 🤖 Clé API pour l'IA
+
+Trois façons de fournir la clé (OpenAI par défaut) :
+
+- **Fichier `.env` (recommandé)** — copie [`.env.example`](./.env.example) en `.env`, colle ta clé
+  **OpenAI**, lance en **mode serveur** (`npm start`). Lu au démarrage. `.env` est **gitignoré**.
+  Ordre : `.env` → clé de l'UI (localStorage) → saisie manuelle.
+  - ⚠️ **Local uniquement.** Ne déploie **jamais** `.env` (`GET /.env` = fuite). Illisible en
+    double-clic (`file://`) → utilise l'UI dans ce cas.
+- **Clé dans l'UI** — volet « 🔑 Clé API » de la fenêtre IA (stockée sur cet appareil).
+- **Copier-coller (zéro clé)** — bouton « 📋 Copier le prompt », colle-le dans ChatGPT/Claude,
+  puis charge le JSON obtenu.
+
+Format de `.env` :
 ```
-
-Ensuite, décris simplement ce que tu veux, par exemple :
-- « Ajoute un minuteur de 30 secondes par question. »
-- « Ajoute un son quand une équipe marque des points. »
-- « Crée un mode buzzer où la première équipe qui appuie répond. »
-- « Fais un générateur qui crée un quiz sur un thème donné. »
-
-Claude Code modifiera les fichiers en place. Pense à `git commit` régulièrement.
+OPENAI_API_KEY=sk-...
+# ANTHROPIC_API_KEY=sk-ant-...   (texte uniquement ; les images nécessitent OpenAI)
+```
 
 ---
 
 ## 🎮 Comment jouer
 
-1. Ouvre `index.html`.
+1. **▶️ Jouer** → charge un thème (galerie, fichier, URL, ou celui que tu viens de créer).
 2. Nomme tes équipes (jusqu'à 6).
-3. (Optionnel) Charge ton propre quiz via **« 📥 Importer un JSON »** ou crée-le
-   avec **« 🛠️ Créer / modifier »**.
-4. Clique **« ▶️ Commencer la partie »**.
-5. Choisis une case sur le plateau, lis la question (avec image/son si présent),
-   affiche l'indice si besoin, révèle la réponse, puis attribue les points à l'équipe
-   qui a trouvé.
-6. Quand toutes les cases sont jouées, le classement final s'affiche.
+3. **Commencer** : on joue questionnaire par questionnaire, questions **regroupées par difficulté**.
+   Selon le **mode du questionnaire** : attribution libre, tour par tour, ou buzzer.
+4. Pour chaque question : média + réponse → **Révéler** (réponse + **explication**) → attribuer.
+5. Le classement final s'affiche à la fin. La partie en cours est **sauvegardée** (reprise possible).
 
 ---
 
-## ✍️ Créer un quiz
+## 📚 Galerie, URL et partage
 
-### Le plus simple : l'éditeur intégré
-Dans l'app, **« 🛠️ Créer / modifier »** : tu ajoutes des thèmes et des questions,
-tu attaches une image ou un son (depuis un fichier de ton appareil **ou** par lien),
-puis tu peux **jouer directement** ou **exporter** le quiz en `.json` pour le
-sauvegarder et le repartager.
+- **📚 Galerie** — thèmes publics depuis un index JSON ([`examples/gallery.json`](./examples/gallery.json)).
+- **URL** — colle le lien « raw » d'un `.json` (CORS requis côté serveur distant).
+- **🔗 Lien de partage** — encode le thème dans l'URL (`#q=…`) ; idéal pour les thèmes légers.
 
-### Le format JSON
+---
 
-Le format v2 reste **100 % compatible** : une question sans champ `type` se comporte
-exactement comme avant (réponse orale révélée par l'hôte).
+## 📄 Format JSON
 
 ```json
 {
-  "titre": "Quiz de Noël",
-  "categorie": "Fêtes",
-  "chrono": 20,
-  "themes": [
+  "titre": "Soirée culture & scandales",
+  "questionnaires": [
     {
-      "nom": "Blind test",
-      "icone": "🎵",
+      "titre": "Scandales & histoire",
+      "categorie": "Culture générale",
+      "icone": "🕵️",
+      "mode": "libre",
+      "chrono": 0,
       "questions": [
-        {
-          "type": "choix",
-          "difficulte": 2,
-          "question": "Quel est ce tube ?",
-          "options": ["Last Christmas", "Jingle Bells", "All I Want for Christmas"],
-          "correct": 0,
-          "indice": "Wham!",
-          "son": "https://.../extrait.mp3"
-        },
-        {
-          "type": "vraifaux",
-          "difficulte": 1,
-          "question": "Ce film est « Le Père Noël est une ordure ».",
-          "correct": true,
-          "image": "https://.../photo.jpg"
-        }
+        { "type": "choix", "difficulte": 1, "question": "Quelle centrale a explosé en 1986 ?",
+          "options": ["Fukushima", "Tchernobyl", "Three Mile Island"], "correct": 1,
+          "explication": "La pire catastrophe nucléaire civile." },
+        { "type": "reveal", "difficulte": 2, "question": "🕵️‍♂️📜🇺🇸",
+          "reponse": "Watergate", "explication": "A mené à la chute de Nixon." }
       ]
     }
   ]
 }
 ```
 
-#### Champs du quiz et du thème
+| Niveau        | Champ         | Description                                                                 |
+|---------------|---------------|-----------------------------------------------------------------------------|
+| Thème         | `titre`       | Titre du thème (obligatoire).                                               |
+| Thème         | `questionnaires` | Liste des questionnaires (obligatoire).                                  |
+| Questionnaire | `titre` · `categorie` · `icone` | Identité du questionnaire.                                |
+| Questionnaire | `mode`        | `libre` (défaut) · `tour` · `buzzer` — **imposé aux joueurs**.              |
+| Questionnaire | `chrono`      | Timer par défaut en secondes (0 = off).                                    |
+| Question      | `type`        | `reveal` (défaut) · `choix` · `multi` · `vraifaux` · `texte` · `estimation`.|
+| Question      | `difficulte`  | 1-4 → points (10/20/30/40).                                                |
+| Question      | `question`    | L'énoncé (texte ou emojis).                                                |
+| Question      | `explication` | Le topo affiché après la réponse.                                          |
+| Question      | `reponse` / `options`+`correct` / `valeur` | Selon le type.                                |
+| Question      | `image` · `son` · `video` · `youtube` (+`ytStart`/`ytEnd`) · `lien` · `imageReponse` | Médias. |
 
-| Champ          | Obligatoire | Description                                                        |
-|----------------|:-----------:|-------------------------------------------------------------------|
-| `titre`        | ✅          | Titre du quiz.                                                    |
-| `categorie`    | ➖          | Catégorie affichée dans la galerie.                              |
-| `chrono`       | ➖          | Chrono par défaut en secondes (0/absent = désactivé).           |
-| `themes`       | ✅          | Liste des thèmes (colonnes du plateau).                          |
-| `nom`          | ✅          | Nom du thème.                                                     |
-| `icone`        | ➖          | Emoji affiché en tête de colonne (ex. `🎬`).                      |
-| `questions`    | ✅          | Liste des questions du thème.                                     |
+> **Rétro-compatible** : les anciens fichiers `{ "themes": [...] }` (v2/v3) sont **migrés
+> automatiquement** — chaque ancien thème devient un questionnaire en mode libre.
 
-#### Champs communs à toutes les questions
-
-| Champ          | Obligatoire | Description                                                        |
-|----------------|:-----------:|-------------------------------------------------------------------|
-| `type`         | ➖          | `reveal` (défaut), `choix`, `multi`, `vraifaux`, `texte`, `estimation`. |
-| `difficulte`   | ➖          | 1 à 4 → points de base (1→10, 2→20, 3→30, 4→40). Défaut : 1.      |
-| `question`     | ✅          | L'énoncé de la question.                                          |
-| `indice`       | ➖          | Coup de pouce facultatif.                                         |
-| `points`       | ➖          | Force la valeur de base (sinon calculée depuis `difficulte`).    |
-| `image`        | ➖          | Image affichée avec la question (URL ou fichier embarqué).       |
-| `son`          | ➖          | Extrait audio (URL ou fichier embarqué).                         |
-| `video`        | ➖          | Vidéo mp4 (URL ou fichier embarqué).                            |
-| `youtube`      | ➖          | ID ou URL YouTube ; `ytStart`/`ytEnd` (secondes) pour un extrait.|
-| `lien`         | ➖          | Lien externe cliquable.                                          |
-| `imageReponse` | ➖          | Image affichée au moment de révéler la réponse.                  |
-
-#### Champs selon le `type`
-
-| Type         | Champs de réponse                                                             |
-|--------------|-------------------------------------------------------------------------------|
-| `reveal`     | `reponse` (obligatoire). *(comportement historique)*                          |
-| `choix`      | `options` (≥ 2), `correct` = index de la bonne (0-based).                     |
-| `multi`      | `options` (≥ 2), `correct` = liste d'index des bonnes, ex. `[0, 2]`.          |
-| `vraifaux`   | `correct` = `true` ou `false`.                                                |
-| `texte`      | `reponse` (obligatoire), `alt` = variantes acceptées.                         |
-| `estimation` | `valeur` = nombre cible, `unite` (option), `tolerance` = écart accepté (option). |
-
-**Points** = `difficulté × poids du type`. Poids par défaut : `reveal 1`, `choix 1`,
-`vraifaux 0.5`, `multi 1.5`, `texte 1.25`, `estimation 1`. Avec un chrono actif, la valeur
-décroît de 100 % à 50 % au fil du temps. Le mode `reveal` conserve le barème historique.
-
-### Liens (URL) ou fichiers embarqués ?
-- **URL** : le fichier reste léger mais il faut une connexion internet pendant la partie.
-- **Fichier embarqué** (via l'éditeur, encodé en base64 dans le JSON) : 100 % autonome,
-  fonctionne hors ligne, se partage en un seul fichier — mais plus lourd, surtout avec
-  de la musique. Évite les très gros MP3.
-
-Des exemples sont fournis dans le dossier [`examples/`](./examples), dont
-[`quiz-types-demo.json`](./examples/quiz-types-demo.json) qui montre chaque type et média.
-
----
-
-## 🤖 Générer un quiz avec l'IA
-
-Dans l'app, **« 🤖 Générer (IA) »** : indique un sujet, le nombre de thèmes/questions,
-la difficulté et les types voulus. Trois façons de fournir la clé :
-
-- **Fichier `.env` (recommandé, 1 clic, automatique)** — copie [`.env.example`](./.env.example)
-  en `.env`, colle ta clé **OpenAI** dedans, et lance l'app **en mode serveur** (`npm start`).
-  L'app lit `.env` au démarrage et la génération marche sans rien retaper. `.env` est **gitignoré**.
-  Ordre de résolution de la clé : `.env` → clé saisie dans l'UI → saisie manuelle.
-  - ⚠️ **Local uniquement.** Ne déploie **jamais** `.env` sur un hébergement public : `GET /.env`
-    exposerait ta clé à tout le monde.
-  - ⚠️ Le fichier n'est lisible qu'en **mode serveur**. En **double-clic** (`file://`), utilise l'UI.
-- **Clé dans l'UI** — volet « 🔑 Clé API » : colle ta clé **OpenAI** (ou Anthropic).
-  Elle reste **dans le navigateur de cet appareil** (localStorage). Sert de secours au mode double-clic.
-- **Copier-coller (zéro clé)** — **« 📋 Copier le prompt »**, colle-le dans ChatGPT/Claude,
-  puis réimporte le JSON obtenu via **« 📥 Importer un JSON »**.
-
-Format de `.env` (OpenAI en priorité si les deux sont présents) :
-
-```
-OPENAI_API_KEY=sk-...
-# ANTHROPIC_API_KEY=sk-ant-...
-# AI_PROVIDER=openai
-```
-
-## 📚 Galerie, chargement par URL et partage
-
-- **📚 Galerie** — liste de quiz publics chargée depuis un index JSON
-  ([`examples/gallery.json`](./examples/gallery.json), modifiable). Un clic charge le quiz.
-- **Charger depuis une URL** — colle le lien « raw » d'un fichier `.json` (GitHub/Gist…).
-  Le serveur distant doit autoriser le **CORS**.
-- **🔗 Lien de partage** (dans l'éditeur) — encode le quiz dans l'URL (`#q=…`) : ouvre le lien
-  et le quiz se charge tout seul. Idéal pour les quiz légers (sans médias embarqués lourds).
-- **Reprise de partie** — la partie en cours est sauvegardée automatiquement ; au retour, tu peux
-  **▶️ Reprendre** ou démarrer une **🆕 nouvelle partie**.
-
-## 🎮 Modes de jeu
-
-Sur l'accueil, choisis comment se joue la partie :
-
-- **🎲 Libre** — l'hôte attribue les points à l'équipe de son choix après chaque question.
-- **🔄 Tour par tour** — les équipes jouent chacune leur tour. L'équipe active est mise en avant
-  et pré-sélectionnée pour l'attribution ; le tour avance automatiquement après chaque question.
-- **🔔 Buzzer** — le buzzer est armé d'office : la première équipe à appuyer sur sa touche
-  (`1` à `6`) est mise en avant pour répondre.
-
-## 🎛️ Chrono et buzzer
-
-- **Chrono** — définis un chrono par défaut dans l'éditeur (ou le champ `chrono` du JSON) ;
-  la valeur de points d'une question **décroît** tant que le temps tourne.
-- **Buzzer** — pendant la partie, active **« 🔔 Buzzer »**. La première équipe qui appuie sur
-  sa touche (`1` à `6`) est mise en avant pour l'attribution des points.
+Des exemples sont dans [`examples/`](./examples), dont
+[`theme-scandales.json`](./examples/theme-scandales.json) (3 questionnaires, modes variés,
+emoji-rebus, blind test).
 
 ---
 
@@ -267,14 +169,14 @@ Sur l'accueil, choisis comment se joue la partie :
 
 ```
 quiz-party/
-├── index.html                     # L'application complète (tout est dedans)
+├── index.html                     # L'application complète (Créateur + Jouer)
 ├── examples/
-│   ├── quiz-apero.json            # Exemple de quiz (texte + quelques types)
-│   ├── quiz-media-exemple.json    # Exemple avec image + son (liens)
-│   ├── quiz-types-demo.json       # Démo de tous les types + médias
+│   ├── theme-scandales.json       # Thème v4 de référence (3 questionnaires)
+│   ├── quiz-apero.json            # Ancien format (migré auto)
+│   ├── quiz-types-demo.json       # Démo des types de questions
 │   └── gallery.json               # Index de la galerie
-├── .env.example                   # Modèle pour .env (clés IA locales)
-├── package.json                   # Scripts de lancement (serveur local)
+├── .env.example                   # Modèle pour .env (clé IA locale)
+├── package.json
 ├── .gitignore                     # .env est ignoré
 └── README.md
 ```

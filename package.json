@@ -1,7 +1,7 @@
 {
   "name": "quiz-party",
-  "version": "3.0.0",
-  "description": "Jeu de quiz visuel et audio, en équipes, pour jouer entre amis. Types de questions variés, médias riches, génération par IA, galerie. Application autonome en un seul fichier HTML.",
+  "version": "4.0.0",
+  "description": "Créateur et jeu de quiz en équipes pour les soirées. Modes Créateur/Jouer, thèmes de questionnaires (libre/tour/buzzer), génération IA texte+image. Application autonome en un seul fichier HTML.",
   "scripts": {
     "start": "npx --yes serve .",
     "start:python": "python3 -m http.server 8000"
