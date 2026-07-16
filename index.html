@@ -1093,7 +1093,10 @@ async function loadEnv(){
     txt.split(/\r?\n/).forEach(line=>{
       line=line.trim();if(!line||line[0]==="#")return;
       const i=line.indexOf("=");if(i<0)return;
-      env[line.slice(0,i).trim()]=line.slice(i+1).trim();
+      let val=line.slice(i+1).trim();
+      // tolère une valeur entre guillemets : "sk-..." ou 'sk-...'
+      if(val.length>=2&&((val[0]==='"'&&val.slice(-1)==='"')||(val[0]==="'"&&val.slice(-1)==="'")))val=val.slice(1,-1);
+      env[line.slice(0,i).trim()]=val;
     });
     const anth=env.ANTHROPIC_API_KEY,oai=env.OPENAI_API_KEY;
     // OpenAI en priorité si les deux sont présents.
