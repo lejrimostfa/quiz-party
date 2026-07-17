@@ -3,44 +3,34 @@
   "themes": [
     {
       "titre": "Scandales & histoire",
-      "questionnaires": [
-        {
-          "titre": "Faciles (tour par tour)",
-          "mode": "tour",
-          "chrono": 0,
-          "questions": [
-            { "type": "choix", "difficulte": 1, "question": "En 1986, quelle centrale nucléaire a explosé en Ukraine ?", "options": ["Fukushima", "Tchernobyl", "Three Mile Island", "Zaporijjia"], "correct": 1, "explication": "La pire catastrophe nucléaire civile." },
-            { "type": "choix", "difficulte": 1, "question": "Quelle entreprise a truqué les tests d'émissions de ses diesels en 2015 ?", "options": ["Ford", "Toyota", "Volkswagen", "Peugeot"], "correct": 2, "explication": "Le « Dieselgate »." },
-            { "type": "vraifaux", "difficulte": 1, "question": "L'affaire du sang contaminé impliquait des poches infectées par le VIH.", "correct": true, "explication": "Années 80, négligences." }
-          ]
-        },
-        {
-          "titre": "Au choix (numéros)",
-          "mode": "pick",
-          "chrono": 0,
-          "questions": [
-            { "type": "choix", "difficulte": 2, "question": "Qui a révélé en 2013 la surveillance de la NSA ?", "options": ["Assange", "Edward Snowden", "Manning", "le Carré"], "correct": 1, "explication": "Programme PRISM." },
-            { "type": "choix", "difficulte": 3, "question": "Quelle est la capitale du Kazakhstan ?", "options": ["Almaty", "Astana", "Tachkent", "Bichkek"], "correct": 1, "explication": "Capitale depuis 1997." },
-            { "type": "vraifaux", "difficulte": 2, "question": "Les « Panama Papers » ont révélé une évasion fiscale mondiale.", "correct": true, "explication": "Publiés en 2016." },
-            { "type": "choix", "difficulte": 3, "question": "Quel médecin a révélé la dangerosité du Mediator ?", "options": ["Raoult", "Irène Frachon", "Montagnier", "Kouchner"], "correct": 1, "explication": "Dénoncé en 2009." }
-          ]
-        }
+      "mode": "tour",
+      "chrono": 0,
+      "questions": [
+        { "type": "choix", "difficulte": 1, "question": "En 1986, quelle centrale nucléaire a explosé en Ukraine ?", "options": ["Fukushima", "Tchernobyl", "Three Mile Island", "Zaporijjia"], "correct": 1, "explication": "La pire catastrophe nucléaire civile." },
+        { "type": "choix", "difficulte": 1, "question": "Quelle entreprise a truqué les tests d'émissions de ses diesels en 2015 ?", "options": ["Ford", "Toyota", "Volkswagen", "Peugeot"], "correct": 2, "explication": "Le « Dieselgate »." },
+        { "type": "vraifaux", "difficulte": 2, "question": "Les « Panama Papers » ont révélé une évasion fiscale mondiale.", "correct": true, "explication": "Publiés en 2016." },
+        { "type": "choix", "difficulte": 3, "question": "Quel médecin a révélé la dangerosité du Mediator ?", "options": ["Raoult", "Irène Frachon", "Montagnier", "Kouchner"], "correct": 1, "explication": "Dénoncé en 2009." }
       ]
     },
     {
-      "titre": "Devinettes",
-      "questionnaires": [
-        {
-          "titre": "Emoji-rebus (buzzer)",
-          "mode": "buzzer",
-          "chrono": 20,
-          "questions": [
-            { "type": "reveal", "difficulte": 1, "question": "🕵️‍♂️📜🇺🇸", "reponse": "Watergate", "explication": "A mené à la chute de Nixon." },
-            { "type": "reveal", "difficulte": 2, "question": "🎨🕰️🇪🇸", "reponse": "Salvador Dalí", "explication": "Les montres molles." },
-            { "type": "reveal", "difficulte": 2, "question": "🎸🧘🎵🌈✨☮️🌸☀️", "reponse": "Nirvana", "explication": "Le groupe de Kurt Cobain." },
-            { "type": "reveal", "difficulte": 3, "question": "👩🏽‍🎤🎶🎄✨", "reponse": "Mariah Carey", "explication": "« All I Want for Christmas Is You »." }
-          ]
-        }
+      "titre": "Géo au choix",
+      "mode": "pick",
+      "chrono": 0,
+      "questions": [
+        { "type": "choix", "difficulte": 1, "question": "Quel océan borde l'ouest de l'Afrique ?", "options": ["Atlantique", "Pacifique", "Indien"], "correct": 0, "explication": "Toute la côte ouest." },
+        { "type": "reveal", "difficulte": 2, "question": "Dans quel pays se trouve le Machu Picchu ?", "reponse": "Pérou", "explication": "Cité inca." },
+        { "type": "choix", "difficulte": 3, "question": "Capitale du Kazakhstan ?", "options": ["Almaty", "Astana", "Tachkent"], "correct": 1, "explication": "Depuis 1997." }
+      ]
+    },
+    {
+      "titre": "Emoji-rebus",
+      "mode": "buzzer",
+      "chrono": 20,
+      "questions": [
+        { "type": "reveal", "difficulte": 1, "question": "🕵️‍♂️📜🇺🇸", "reponse": "Watergate", "explication": "A mené à la chute de Nixon." },
+        { "type": "reveal", "difficulte": 2, "question": "🎨🕰️🇪🇸", "reponse": "Salvador Dalí", "explication": "Les montres molles." },
+        { "type": "reveal", "difficulte": 2, "question": "🎸🧘🎵🌈✨☮️", "reponse": "Nirvana", "explication": "Le groupe de Kurt Cobain." },
+        { "type": "reveal", "difficulte": 3, "question": "👩🏽‍🎤🎶🎄✨", "reponse": "Mariah Carey", "explication": "« All I Want for Christmas Is You »." }
       ]
     }
   ]

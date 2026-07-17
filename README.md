@@ -7,7 +7,7 @@ installation, aucune base de données, aucun serveur obligatoire.
 Deux entrées, une UX simple :
 
 - **🛠️ Créateur** — crée des quiz **à la main ou avec l'IA** (texte **et génération d'images**),
-  organisés en questionnaires.
+  organisés en thèmes.
 - **▶️ Jouer** — crée les équipes, joue les questions **en linéaire par difficulté**, compte les
   points, avec **buzzer** et **timer**.
 
@@ -15,26 +15,24 @@ Une partie se joue sur **un écran partagé** (TV ou laptop), l'hôte anime.
 
 ---
 
-## 🧩 Le modèle : quiz → thèmes → questionnaires → questions
+## 🧩 Le modèle : quiz → thèmes → questions
 
-Quatre niveaux :
+Trois niveaux :
 
 ```
-QUIZ  « Soirée anniversaire »
- └ THÈME  « Histoire des samouraïs »
-     └ Questionnaire 1  — un mode + des questions
-     └ Questionnaire 2  — un mode + des questions
- └ THÈME  « Films des années 90 »
-     └ Questionnaire 1 …
+QUIZ  « Quizz d'anniversaire »
+ └ THÈME  « Histoire »  — un mode + des questions
+ └ THÈME  « Géo »       — un mode + des questions
+ └ THÈME  « Films »     — un mode + des questions
 ```
 
-- Un **fichier = un quiz** qui contient plusieurs **thèmes** (topics).
-- Chaque thème contient plusieurs **questionnaires** ; chaque questionnaire a **un mode de jeu** et
-  peut mélanger plusieurs **types** de questions.
+- Un **fichier = un quiz** (l'événement : « Quizz entre potes », « Quizz d'anniversaire »).
+- Un quiz contient plusieurs **thèmes** (le sujet : histoire, géo, films…). Chaque thème a **un
+  mode de jeu** et ses questions ; il peut mélanger plusieurs **types** de questions.
 - Chaque **question** a une **difficulté** (qui fixe les points), un **type**, d'éventuels médias,
   et une **explication** (le topo affiché après la réponse).
 
-**Le mode est fixé par le créateur, par questionnaire** (les joueurs ne le choisissent pas) :
+**Le mode est fixé par le créateur, par thème** (les joueurs ne le choisissent pas) :
 
 - **🔄 Tour par tour** — on fait le tour de table ; l'équipe active est mise en avant.
 - **🔢 Au choix** — l'équipe active choisit un **numéro** dans une grille et on lui pose la
@@ -68,22 +66,21 @@ Dans **🛠️ Créateur**, on navigue **par profondeur** (fil d'Ariane en haut)
 voit que ce niveau, sous forme de cards :
 
 ```
-📋 Mon quiz         → cards des THÈMES         + ＋ thème
-📋 › 📗 Thème        → cards des QUESTIONNAIRES + ＋ questionnaire
-📋 › 📗 › 🗂️ Quest.  → liste des QUESTIONS      + ＋ question
+🎉 Mon quiz        → cards des THÈMES     + ＋ thème
+🎉 › 📗 Thème       → mode + chrono + liste des QUESTIONS + ＋ question
 ```
 
 On peut aussi **partir d'un quiz existant** (menu déroulant alimenté par le dossier `quizzes/`).
-Chaque questionnaire a un **titre**, un **mode** et un **chrono**. Trois façons de le remplir :
+Chaque thème a un **titre**, un **mode** et un **chrono**. Trois façons de le remplir :
 
 1. **À la main** — éditeur de question : type, difficulté, réponse, **explication**, options,
    médias (image / son / vidéo / **YouTube** / lien).
-2. **🤖 Générer un questionnaire (IA)** — c'est volontairement minimal : choisis un **sujet**, un
+2. **🤖 Générer un thème (IA)** — c'est volontairement minimal : choisis un **sujet**, un
    **type** (mixte ou un type précis), un **mode** et le **nombre de questions**, puis « ✨ Générer ».
-   Le questionnaire s'ajoute au thème ; tu peux ensuite **modifier ou supprimer** chaque question.
+   Le thème s'ajoute au quiz ; tu peux ensuite **modifier ou supprimer** chaque question.
    L'IA produit le bon style (paliers, explications, emoji-rebus) et **n'invente pas d'URL** de média.
 3. **📝 Importer depuis texte (IA)** — colle un quiz écrit à la main (réponses + explication après
-   « — », QCM `a) b) c)`, Vrai/Faux) → l'IA le **structure** en un questionnaire.
+   « — », QCM `a) b) c)`, Vrai/Faux) → l'IA le **structure** en un thème.
 
 Puis **▶️ Jouer ce thème**, **💾 Exporter (.json)** ou **🔗 Lien de partage**.
 
@@ -126,8 +123,8 @@ OPENAI_API_KEY=sk-...
 
 1. **▶️ Jouer** → charge un thème (galerie, fichier, URL, ou celui que tu viens de créer).
 2. Nomme tes équipes (jusqu'à 6).
-3. **Commencer** : on joue questionnaire par questionnaire, questions **regroupées par difficulté**.
-   Selon le **mode du questionnaire** : tour par tour, au choix (grille de numéros), ou buzzer.
+3. **Commencer** : on joue thème par thème, questions **regroupées par difficulté**.
+   Selon le **mode du thème** : tour par tour, au choix (grille de numéros), ou buzzer.
 4. Pour chaque question : média + réponse → **Révéler** (réponse + **explication**) → attribuer.
 5. Le classement final s'affiche à la fin. La partie en cours est **sauvegardée** (reprise possible).
 
@@ -137,7 +134,7 @@ OPENAI_API_KEY=sk-...
 
 Dans **▶️ Jouer → 📚 Bibliothèque** : l'app **liste automatiquement** tous les `.json` du dossier
 [`quizzes/`](./quizzes) (aucun ajout manuel). **Coche** les quiz que tu veux enchaîner, puis
-**« ✅ Composer le parcours »** : leurs questionnaires sont mis bout à bout pour former une session
+**« ✅ Composer le parcours »** : leurs thèmes sont mis bout à bout pour former une session
 de la longueur que tu veux (par ex. 50 à 100 questions, de catégories et modes variés). Le total de
 questions cochées s'affiche en direct.
 
@@ -153,52 +150,46 @@ questions cochées s'affiche en direct.
 
 ```json
 {
-  "titre": "Soirée anniversaire",
+  "titre": "Quizz d'anniversaire",
   "themes": [
     {
-      "titre": "Histoire des samouraïs",
-      "questionnaires": [
-        {
-          "titre": "Échauffement",
-          "mode": "tour",
-          "chrono": 0,
-          "questions": [
-            { "type": "choix", "difficulte": 1, "question": "Arme emblématique du samouraï ?",
-              "options": ["Katana", "Nunchaku", "Fléau"], "correct": 0,
-              "explication": "Le sabre courbe japonais." },
-            { "type": "reveal", "difficulte": 2, "question": "🕵️‍♂️📜🇺🇸",
-              "reponse": "Watergate", "explication": "A mené à la chute de Nixon." }
-          ]
-        }
+      "titre": "Histoire",
+      "mode": "tour",
+      "chrono": 0,
+      "questions": [
+        { "type": "choix", "difficulte": 1, "question": "Arme emblématique du samouraï ?",
+          "options": ["Katana", "Nunchaku", "Fléau"], "correct": 0,
+          "explication": "Le sabre courbe japonais." },
+        { "type": "reveal", "difficulte": 2, "question": "🕵️‍♂️📜🇺🇸",
+          "reponse": "Watergate", "explication": "A mené à la chute de Nixon." }
       ]
-    }
+    },
+    { "titre": "Cinéma", "mode": "buzzer", "chrono": 15, "questions": [ ... ] }
   ]
 }
 ```
 
-| Niveau        | Champ         | Description                                                                 |
-|---------------|---------------|-----------------------------------------------------------------------------|
-| Quiz          | `titre`       | Nom du quiz (obligatoire).                                                  |
-| Quiz          | `themes`      | Liste des thèmes (obligatoire).                                             |
-| Thème         | `titre`       | Nom du thème (topic).                                                       |
-| Thème         | `questionnaires` | Liste des questionnaires du thème.                                       |
-| Questionnaire | `titre`       | Nom du questionnaire.                                                       |
-| Questionnaire | `mode`        | `tour` (défaut) · `pick` (au choix) · `buzzer` — **imposé aux joueurs**.    |
-| Questionnaire | `chrono`      | Timer par défaut en secondes (0 = off).                                    |
-| Question      | `type`        | `reveal` (défaut) · `choix` · `multi` · `vraifaux` · `texte` · `estimation`.|
-| Question      | `difficulte`  | 1-4 → points (2/5/10/20).                                                  |
-| Question      | `question`    | L'énoncé (texte ou emojis).                                                |
-| Question      | `explication` | Le topo affiché après la réponse.                                          |
-| Question      | `reponse` / `options`+`correct` / `valeur` | Selon le type.                                |
-| Question      | `image` · `son` · `video` · `youtube` (+`ytStart`/`ytEnd`) · `lien` · `imageReponse` | Médias. |
+| Niveau   | Champ         | Description                                                                 |
+|----------|---------------|-----------------------------------------------------------------------------|
+| Quiz     | `titre`       | Nom du quiz (obligatoire).                                                  |
+| Quiz     | `themes`      | Liste des thèmes (obligatoire).                                             |
+| Thème    | `titre`       | Nom du thème / sujet (histoire, géo, films…).                              |
+| Thème    | `mode`        | `tour` (défaut) · `pick` (au choix) · `buzzer` — **imposé aux joueurs**.    |
+| Thème    | `chrono`      | Timer par défaut en secondes (0 = off).                                    |
+| Thème    | `questions`   | Liste des questions du thème.                                              |
+| Question | `type`        | `reveal` (défaut) · `choix` · `multi` · `vraifaux` · `texte` · `estimation`.|
+| Question | `difficulte`  | 1-4 → points (2/5/10/20).                                                  |
+| Question | `question`    | L'énoncé (texte ou emojis).                                                |
+| Question | `explication` | Le topo affiché après la réponse.                                          |
+| Question | `reponse` / `options`+`correct` / `valeur` | Selon le type.                                |
+| Question | `image` · `son` · `video` · `youtube` (+`ytStart`/`ytEnd`) · `lien` · `imageReponse` | Médias. |
 
 > **Rétro-compatible** : les anciens formats sont **migrés automatiquement** au chargement —
-> un fichier v4 `{ "questionnaires": [...] }` est regroupé par catégorie en thèmes ; un fichier
-> v2/v3 `{ "themes": [{ "nom", "questions" }] }` devient un thème à un questionnaire (mode tour).
+> un fichier avec `questionnaires` est aplati (chaque questionnaire devient un thème) ; un
+> fichier v2/v3 `{ "themes": [{ "nom", "questions" }] }` devient un thème en mode tour.
 
-Des exemples sont dans [`examples/`](./examples), dont
-[`theme-scandales.json`](./examples/theme-scandales.json) (3 questionnaires, modes variés,
-emoji-rebus, blind test).
+Des exemples sont dans [`examples/`](./examples) et surtout le dossier
+[`quizzes/`](./quizzes) (bibliothèque : `scandales.json` avec les 3 modes).
 
 ---
 

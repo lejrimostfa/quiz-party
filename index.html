@@ -281,7 +281,7 @@
     <input class="fld" id="czTitle" placeholder="Ex : Soirée anniversaire" oninput="edQuiz.titre=this.value;renderBreadcrumb()">
     <div class="sub" id="czCount" style="margin-top:8px"></div>
     <div class="row2" style="margin-top:12px">
-      <button class="ghost" onclick="openAI()">🤖 Générer un questionnaire (IA)</button>
+      <button class="ghost" onclick="openAI()">🤖 Générer un thème (IA)</button>
       <button class="ghost" onclick="openTextImport()">📝 Importer depuis texte (IA)</button>
     </div>
   </div>
@@ -337,11 +337,9 @@
 <!-- ================= AI MODAL ================= -->
 <div id="aiOverlay" class="overlay hidden">
   <div class="modal">
-    <h2>🤖 Générer un questionnaire (IA)</h2>
+    <h2>🤖 Générer un thème (IA)</h2>
     <label class="lbl">Thème / sujet</label>
     <input class="fld" id="aiSujet" placeholder="Ex : histoire des samouraïs">
-    <label class="lbl">Ajouter au thème</label>
-    <select class="fld" id="aiTheme"></select>
     <div class="row2">
       <div><label class="lbl">Type</label>
         <select class="fld" id="aiType"><option value="mixte">🎲 Mixte</option><option value="choix">🔘 Choix unique</option><option value="vraifaux">⚖️ Vrai / Faux</option><option value="reveal">🎙️ Réponse libre</option><option value="multi">☑️ Choix multiples</option><option value="estimation">🔢 Estimation</option></select></div>
@@ -495,25 +493,21 @@ const AI_MODELS={text:"gpt-4o-mini",image:"gpt-image-1",anthropic:"claude-haiku-
 // (image : passer à "gpt-image-2" selon la disponibilité de ton compte OpenAI)
 
 const SAMPLE={
- "titre":"Soirée quiz",
+ "titre":"Quizz entre potes",
  "themes":[
-  {"titre":"Culture générale","questionnaires":[
-    {"titre":"Échauffement","mode":"tour","questions":[
-      {"difficulte":1,"type":"reveal","question":"Capitale de l'Australie ?","reponse":"Canberra","explication":"Ni Sydney ni Melbourne."},
-      {"difficulte":2,"type":"choix","question":"Combien de côtés a un hexagone ?","options":["Cinq","Six","Sept","Huit"],"correct":1,"explication":"Comme « l'Hexagone »."},
-      {"difficulte":3,"type":"reveal","question":"Année de la chute du mur de Berlin ?","reponse":"1989","explication":"Fin des années 80."}
-    ]},
-    {"titre":"Buzzer express","mode":"buzzer","chrono":15,"questions":[
-      {"difficulte":1,"type":"vraifaux","question":"La Terre tourne autour du Soleil.","correct":true,"explication":"Héliocentrisme."},
-      {"difficulte":2,"type":"reveal","question":"🎨🕰️🇪🇸","reponse":"Salvador Dalí","explication":"Montres molles."}
-    ]}
+  {"titre":"Culture générale","mode":"tour","questions":[
+    {"difficulte":1,"type":"reveal","question":"Capitale de l'Australie ?","reponse":"Canberra","explication":"Ni Sydney ni Melbourne."},
+    {"difficulte":2,"type":"choix","question":"Combien de côtés a un hexagone ?","options":["Cinq","Six","Sept","Huit"],"correct":1,"explication":"Comme « l'Hexagone »."},
+    {"difficulte":3,"type":"reveal","question":"Année de la chute du mur de Berlin ?","reponse":"1989","explication":"Fin des années 80."}
   ]},
-  {"titre":"Cinéma","questionnaires":[
-    {"titre":"Au choix","mode":"pick","questions":[
-      {"difficulte":1,"type":"choix","question":"Qui réalise « Star Wars » ?","options":["Spielberg","George Lucas","Cameron"],"correct":1,"explication":"1977."},
-      {"difficulte":2,"type":"reveal","question":"Personnage de DiCaprio dans « Titanic » ?","reponse":"Jack Dawson","explication":"« Tu me dessines ? »"},
-      {"difficulte":3,"type":"vraifaux","question":"« Parasite » a eu l'Oscar du meilleur film en 2020.","correct":true,"explication":"Bong Joon-ho."}
-    ]}
+  {"titre":"Devinettes","mode":"buzzer","chrono":15,"questions":[
+    {"difficulte":1,"type":"vraifaux","question":"La Terre tourne autour du Soleil.","correct":true,"explication":"Héliocentrisme."},
+    {"difficulte":2,"type":"reveal","question":"🎨🕰️🇪🇸","reponse":"Salvador Dalí","explication":"Montres molles."}
+  ]},
+  {"titre":"Cinéma","mode":"pick","questions":[
+    {"difficulte":1,"type":"choix","question":"Qui réalise « Star Wars » ?","options":["Spielberg","George Lucas","Cameron"],"correct":1,"explication":"1977."},
+    {"difficulte":2,"type":"reveal","question":"Personnage de DiCaprio dans « Titanic » ?","reponse":"Jack Dawson","explication":"« Tu me dessines ? »"},
+    {"difficulte":3,"type":"vraifaux","question":"« Parasite » a eu l'Oscar du meilleur film en 2020.","correct":true,"explication":"Bong Joon-ho."}
   ]}
  ]
 };
@@ -539,36 +533,32 @@ function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;","
 function ptsFor(q){const w=(TYPE_META[q.type]||TYPE_META.reveal).weight;return Math.round((q.points||DIFF_POINTS[q.difficulte]||DIFF_POINTS[1])*w);}
 function hasImage(q){return q.image||q.imageReponse;}
 function hasVideo(q){return q.video||q.youtube;}
-function qzQuestions(qz){return qz.questions?qz.questions.length:0;}
-function themeQuestions(th){return (th.questionnaires||[]).reduce((n,qz)=>n+qzQuestions(qz),0);}
+function themeQuestions(th){return th.questions?th.questions.length:0;}
 function totalQuestions(q){return (q.themes||[]).reduce((n,th)=>n+themeQuestions(th),0);}
 
-// Normalise + migre v2/v3/v4 vers v5 (Quiz → Thèmes → Questionnaires → Questions).
+// Normalise + migre vers v6 : Quiz → Thèmes (un thème porte son mode + ses questions) → Questions.
 function normalizeQuiz(data){
   const src=clone(data||{});
   const out={titre:src.titre||"Mon quiz",themes:[]};
-  const isV5=Array.isArray(src.themes)&&src.themes[0]&&Array.isArray(src.themes[0].questionnaires);
-  if(isV5){
-    out.themes=src.themes.map(normTheme);
-  }else if(Array.isArray(src.questionnaires)){          // v4 : grouper par catégorie
-    const groups={},order=[];
-    src.questionnaires.forEach(qz=>{const k=qz.categorie||qz.titre||src.titre||"Thème";if(!groups[k]){groups[k]=[];order.push(k);}groups[k].push(qz);});
-    out.themes=order.map(k=>normTheme({titre:k,questionnaires:groups[k]}));
-  }else if(Array.isArray(src.themes)){                  // v2/v3 : themes = colonnes de questions
+  const v5=Array.isArray(src.themes)&&src.themes[0]&&Array.isArray(src.themes[0].questionnaires);
+  if(v5){                                          // v5 : aplatir chaque questionnaire en thème
+    src.themes.forEach(t=>{(t.questionnaires||[]).forEach(qz=>{
+      const titre=(t.questionnaires.length>1)?((t.titre||"Thème")+" · "+(qz.titre||"")):(t.titre||qz.titre||"Thème");
+      out.themes.push(normTheme({titre,mode:qz.mode,chrono:qz.chrono,questions:qz.questions}));
+    });});
+  }else if(Array.isArray(src.questionnaires)){     // v4 : chaque questionnaire = un thème
+    src.questionnaires.forEach(qz=>out.themes.push(normTheme({titre:qz.categorie||qz.titre||"Thème",mode:qz.mode,chrono:qz.chrono,questions:qz.questions})));
+  }else if(Array.isArray(src.themes)){             // v6 / v2 / v3 : thèmes portant directement les questions
     const defChrono=src.chrono!=null?parseInt(src.chrono)||0:0;
-    out.themes=src.themes.map(t=>normTheme({titre:t.titre||t.nom||"Thème",questionnaires:[
-      {titre:t.titre||t.nom||"Questionnaire",mode:t.mode,chrono:t.chrono!=null?t.chrono:defChrono,questions:t.questions}
-    ]}));
-  }else if(Array.isArray(src.questions)){               // questionnaire nu
-    out.themes=[normTheme({titre:src.titre||"Thème",questionnaires:[{titre:"Questionnaire",questions:src.questions}]})];
+    src.themes.forEach(t=>out.themes.push(normTheme({titre:t.titre||t.nom||"Thème",mode:t.mode,chrono:t.chrono!=null?t.chrono:defChrono,questions:t.questions})));
+  }else if(Array.isArray(src.questions)){          // thème nu
+    out.themes.push(normTheme({titre:src.titre||"Thème",mode:src.mode,questions:src.questions}));
   }
   return out;
 }
-function normTheme(t){return {titre:t.titre||t.nom||"Thème",questionnaires:(t.questionnaires||[]).map(normQz)};}
-function normQz(qz){
-  let mode=qz.mode==="libre"?"tour":qz.mode;   // « libre » supprimé → tour
-  if(!MODE_META[mode])mode="tour";
-  return {titre:qz.titre||qz.nom||"Questionnaire",mode,chrono:qz.chrono!=null?(parseInt(qz.chrono)||0):0,questions:(qz.questions||[]).map(normQ)};
+function normTheme(t){
+  let mode=t.mode==="libre"?"tour":t.mode;if(!MODE_META[mode])mode="tour";   // « libre » retiré → tour
+  return {titre:t.titre||t.nom||"Thème",mode,chrono:t.chrono!=null?(parseInt(t.chrono)||0):0,questions:(t.questions||[]).map(normQ)};
 }
 function normQ(raw){
   const o=Object.assign({},raw);
@@ -590,20 +580,16 @@ function validateQuiz(q){
   if(!q||!Array.isArray(q.themes)||!q.themes.length)return 'Il faut une liste "themes" non vide.';
   for(let i=0;i<q.themes.length;i++){
     const th=q.themes[i];
-    if(!Array.isArray(th.questionnaires)||!th.questionnaires.length)return 'Thème "'+(th.titre||i+1)+'" sans questionnaire.';
-    for(let j=0;j<th.questionnaires.length;j++){
-      const qz=th.questionnaires[j];
-      if(!Array.isArray(qz.questions)||!qz.questions.length)return 'Questionnaire "'+(qz.titre||j+1)+'" sans question.';
-      for(let k=0;k<qz.questions.length;k++){
-        const qq=qz.questions[k],w='Q'+(k+1)+' de "'+(qz.titre||j+1)+'"';
-        if(!qq.question)return w+' : "question" requise.';
-        if(qq.type==="reveal"||qq.type==="texte"){if(!qq.reponse)return w+' : "reponse" requise.';}
-        else if(qq.type==="choix"||qq.type==="multi"){
-          if(!Array.isArray(qq.options)||qq.options.length<2)return w+" : au moins 2 options.";
-          if(qq.type==="choix"&&(qq.correct<0||qq.correct>=qq.options.length))return w+" : bonne réponse invalide.";
-          if(qq.type==="multi"&&!qq.correct.length)return w+" : au moins une bonne réponse.";
-        }else if(qq.type==="estimation"){if(isNaN(qq.valeur))return w+" : valeur numérique requise.";}
-      }
+    if(!Array.isArray(th.questions)||!th.questions.length)return 'Thème "'+(th.titre||i+1)+'" sans question.';
+    for(let k=0;k<th.questions.length;k++){
+      const qq=th.questions[k],w='Q'+(k+1)+' de "'+(th.titre||i+1)+'"';
+      if(!qq.question)return w+' : "question" requise.';
+      if(qq.type==="reveal"||qq.type==="texte"){if(!qq.reponse)return w+' : "reponse" requise.';}
+      else if(qq.type==="choix"||qq.type==="multi"){
+        if(!Array.isArray(qq.options)||qq.options.length<2)return w+" : au moins 2 options.";
+        if(qq.type==="choix"&&(qq.correct<0||qq.correct>=qq.options.length))return w+" : bonne réponse invalide.";
+        if(qq.type==="multi"&&!qq.correct.length)return w+" : au moins une bonne réponse.";
+      }else if(qq.type==="estimation"){if(isNaN(qq.valeur))return w+" : valeur numérique requise.";}
     }
   }
   return null;
@@ -626,13 +612,12 @@ function renderThemeInfo(){
   const c=document.getElementById("themeInfo");if(!c)return;
   let html="<b style='font-size:17px;color:var(--ink)'>"+esc(quiz.titre)+"</b><br>"+
     quiz.themes.length+" thèmes · "+totalQuestions(quiz)+" questions";
+  html+="<div style='margin-top:8px'>";
   quiz.themes.forEach(th=>{
-    html+="<div class='theme-title'>📗 "+esc(th.titre)+" <span class='sub'>("+themeQuestions(th)+" q)</span></div>";
-    th.questionnaires.forEach(qz=>{
-      html+="<div class='qz-info'><div class='info'><b>"+esc(qz.titre)+"</b><span class='badge mode'>"+MODE_META[qz.mode].icon+" "+MODE_META[qz.mode].label+"</span>"+
-        "<div class='sub'>"+qz.questions.length+" questions"+(qz.chrono?" · ⏱️ "+qz.chrono+"s":"")+"</div></div></div>";
-    });
+    html+="<div class='qz-info'><div class='emo'>📗</div><div class='info'><b>"+esc(th.titre)+"</b><span class='badge mode'>"+MODE_META[th.mode].icon+" "+MODE_META[th.mode].label+"</span>"+
+      "<div class='sub'>"+themeQuestions(th)+" questions"+(th.chrono?" · ⏱️ "+th.chrono+"s":"")+"</div></div></div>";
   });
+  html+="</div>";
   c.innerHTML=html;
 }
 function renderTeams(){
@@ -666,29 +651,25 @@ function mediaHTML(q){
 /* =====================================================================
    7. MODE JOUER — thèmes → questionnaires → questions
    ===================================================================== */
-function curQz(){return quiz.themes[prog.ti].questionnaires[prog.qzi];}
-function cur(){return quiz.themes[current.ti].questionnaires[current.qzi].questions[current.qi];}
-function orderFor(ti,qzi){const qs=quiz.themes[ti].questionnaires[qzi].questions;return qs.map((q,i)=>i).sort((a,b)=>(qs[a].difficulte||1)-(qs[b].difficulte||1));}
+function curTheme(){return quiz.themes[prog.ti];}
+function cur(){return quiz.themes[current.ti].questions[current.qi];}
+function orderFor(ti){const qs=quiz.themes[ti].questions;return qs.map((q,i)=>i).sort((a,b)=>(qs[a].difficulte||1)-(qs[b].difficulte||1));}
 function startPlay(){
   if(!totalQuestions(quiz)){alert("Ce quiz n'a aucune question.");return;}
   teams.forEach(t=>t.score=0);activeTeam=0;
-  prog={ti:0,qzi:0};show("game");enterQuestionnaire();
+  prog={ti:0};show("game");enterTheme();
 }
-function enterQuestionnaire(){
-  const qz=curQz();gameMode=qz.mode;buzzerOn=(gameMode==="buzzer");
+function enterTheme(){
+  const th=curTheme();gameMode=th.mode;buzzerOn=(gameMode==="buzzer");
   if(gameMode==="pick"){prog.played=[];showPickBoard();}
-  else{prog.order=orderFor(prog.ti,prog.qzi);prog.pos=0;openQ(prog.order[0]);}
+  else{prog.order=orderFor(prog.ti);prog.pos=0;openQ(prog.order[0]);}
   saveGame();
 }
-function nextQuestionnaire(){
-  prog.qzi++;
-  while(true){
-    if(prog.qzi>=quiz.themes[prog.ti].questionnaires.length){prog.ti++;prog.qzi=0;}
-    if(prog.ti>=quiz.themes.length){endGame();return;}
-    if(quiz.themes[prog.ti].questionnaires[prog.qzi].questions.length)break;
-    prog.qzi++;
-  }
-  enterQuestionnaire();
+function nextTheme(){
+  prog.ti++;
+  while(prog.ti<quiz.themes.length&&!quiz.themes[prog.ti].questions.length)prog.ti++;
+  if(prog.ti>=quiz.themes.length){endGame();return;}
+  enterTheme();
 }
 function renderModeBadge(extra){
   const mb=document.getElementById("modeBadge"),m=MODE_META[gameMode];
@@ -696,8 +677,7 @@ function renderModeBadge(extra){
 }
 function setHead(){
   document.getElementById("playHead").innerHTML=
-    "Thème "+(prog.ti+1)+"/"+quiz.themes.length+" · <span class='cat'>"+esc(quiz.themes[prog.ti].titre)+"</span>"+
-    " · Q"+(prog.qzi+1)+"/"+quiz.themes[prog.ti].questionnaires.length;
+    "Thème "+(prog.ti+1)+"/"+quiz.themes.length+" · <span class='cat'>"+esc(curTheme().titre)+"</span>";
 }
 /* ----- mode « au choix » : grille de numéros ----- */
 function showPickBoard(){
@@ -706,9 +686,9 @@ function showPickBoard(){
   document.getElementById("awardZone").classList.add("hidden");
   clearTimer();renderScore();setHead();
   renderModeBadge(teams[activeTeam].name+" — choisis un numéro");
-  document.getElementById("pickTitle").textContent="🔢 "+curQz().titre+" — "+teams[activeTeam].name+" choisit une question";
+  document.getElementById("pickTitle").textContent="🔢 "+curTheme().titre+" — "+teams[activeTeam].name+" choisit une question";
   const grid=document.getElementById("pickGrid");grid.innerHTML="";
-  curQz().questions.forEach((q,i)=>{
+  curTheme().questions.forEach((q,i)=>{
     const done=prog.played.includes(i);
     const b=document.createElement("button");b.className="picktile"+(done?" done":"");
     b.innerHTML=done?"✓":((i+1)+'<span class="pt">'+ptsFor(q)+' pts</span>');
@@ -719,10 +699,10 @@ function showPickBoard(){
 function pickQuestion(i){prog.played.push(i);document.getElementById("pickBoard").classList.add("hidden");document.getElementById("qcard").classList.remove("hidden");openQ(i);}
 /* ----- ouverture d'une question ----- */
 function openQ(qi){
-  const qz=curQz();
-  current={ti:prog.ti,qzi:prog.qzi,qi,revealed:false,buzz:null,liveValue:null};
+  const th=curTheme();
+  current={ti:prog.ti,qi,revealed:false,buzz:null,liveValue:null};
   const q=cur();setHead();
-  document.getElementById("qMeta").textContent=qz.titre+" · "+DIFF_LABEL[q.difficulte]+" · "+TYPE_META[q.type].label;
+  document.getElementById("qMeta").textContent=th.titre+" · "+DIFF_LABEL[q.difficulte]+" · "+TYPE_META[q.type].label;
   document.getElementById("qPts").textContent=ptsFor(q)+" pts";
   const qt=document.getElementById("qText");qt.textContent=q.question;qt.classList.toggle("emoji",isEmojiQuestion(q.question));
   document.getElementById("qMedia").innerHTML=mediaHTML(q);
@@ -787,7 +767,7 @@ function clearTimer(){if(timerId){clearInterval(timerId);timerId=null;}}
 function updateTimerUI(left,dur,val){document.getElementById("timerBar").style.width=(Math.max(0,left)/dur*100)+"%";document.getElementById("timerNum").textContent=Math.ceil(Math.max(0,left))+"s · "+val+" pts";}
 function setupTimer(q){
   clearTimer();
-  const dur=q.chrono!=null?q.chrono:(curQz().chrono||0),wrap=document.getElementById("timerWrap");
+  const dur=q.chrono!=null?q.chrono:(curTheme().chrono||0),wrap=document.getElementById("timerWrap");
   if(!dur||dur<=0){wrap.classList.add("hidden");current.liveValue=null;return;}
   wrap.classList.remove("hidden");
   const base=ptsFor(q);let left=dur;current.liveValue=base;updateTimerUI(left,dur,base);
@@ -838,18 +818,18 @@ function awardClosest(q,val){
 }
 function skipQuestion(){
   clearTimer();
-  if(gameMode==="pick"&&!document.getElementById("pickBoard").classList.contains("hidden")){nextQuestionnaire();saveGame();return;}
+  if(gameMode==="pick"&&!document.getElementById("pickBoard").classList.contains("hidden")){nextTheme();saveGame();return;}
   advancePlay();
 }
 function advancePlay(){
   clearTimer();
   if(gameMode==="tour"||gameMode==="pick")activeTeam=(activeTeam+1)%teams.length;
   if(gameMode==="pick"){
-    if(prog.played.length>=curQz().questions.length)nextQuestionnaire();
+    if(prog.played.length>=curTheme().questions.length)nextTheme();
     else showPickBoard();
   }else{
     prog.pos++;
-    if(prog.pos>=prog.order.length)nextQuestionnaire();
+    if(prog.pos>=prog.order.length)nextTheme();
     else openQ(prog.order[prog.pos]);
   }
   saveGame();
@@ -912,16 +892,14 @@ function renderCreator(){
   document.getElementById("czActions").classList.toggle("hidden",czNav.level!=="quiz");
   const c=document.getElementById("czList");c.innerHTML="";
   if(czNav.level==="quiz")renderQuizLevel(c);
-  else if(czNav.level==="theme")renderThemeLevel(c);
-  else renderQuestionnaireLevel(c);
+  else renderThemeLevel(c);
 }
 function renderBreadcrumb(){
   const bc=document.getElementById("czBreadcrumb");if(!bc)return;bc.innerHTML="";
   const mk=(label,onClick,active)=>{const b=el("button","crumb"+(active?" active":""),label);if(onClick&&!active)b.onclick=onClick;else b.disabled=true;return b;};
-  bc.appendChild(mk("📋 "+(edQuiz.titre||"Quiz"),()=>{czNav={level:"quiz"};renderCreator();},czNav.level==="quiz"));
+  bc.appendChild(mk("🎉 "+(edQuiz.titre||"Quiz"),()=>{czNav={level:"quiz"};renderCreator();},czNav.level==="quiz"));
   const th=czNav.ti!=null?edQuiz.themes[czNav.ti]:null;
-  if(th){bc.appendChild(el("span","crumb-sep","›"));bc.appendChild(mk("📗 "+(th.titre||"Thème"),()=>{czNav={level:"theme",ti:czNav.ti};renderCreator();},czNav.level==="theme"));}
-  if(czNav.level==="questionnaire"&&th&&th.questionnaires[czNav.qzi]){bc.appendChild(el("span","crumb-sep","›"));bc.appendChild(mk("🗂️ "+(th.questionnaires[czNav.qzi].titre||"Questionnaire"),null,true));}
+  if(th&&czNav.level==="theme"){bc.appendChild(el("span","crumb-sep","›"));bc.appendChild(mk("📗 "+(th.titre||"Thème"),null,true));}
 }
 function czCard(title,meta,badge,onOpen,onDel){
   const card=el("div","cz-card");
@@ -937,45 +915,33 @@ function labeledNum(label,val,on){const w=el("div");w.appendChild(el("label","lb
 function renderQuizLevel(c){
   c.appendChild(el("div","cz-section","📗 Thèmes ("+edQuiz.themes.length+")"));
   edQuiz.themes.forEach((th,ti)=>{
-    c.appendChild(czCard(th.titre,th.questionnaires.length+" questionnaires · "+themeQuestions(th)+" questions","",
+    c.appendChild(czCard(th.titre,themeQuestions(th)+" questions"+(th.chrono?" · ⏱️ "+th.chrono+"s":""),' <span class="badge mode">'+MODE_META[th.mode].icon+" "+MODE_META[th.mode].label+"</span>",
       ()=>{czNav={level:"theme",ti};renderCreator();},
       ()=>{if(confirm("Supprimer ce thème ?")){edQuiz.themes.splice(ti,1);renderCreator();}}));
   });
-  if(!edQuiz.themes.length)c.appendChild(el("div","sub","Aucun thème — ajoute-en un pour commencer."));
-  c.appendChild(czAddBtn("＋ Ajouter un thème",()=>{edQuiz.themes.push({titre:"Nouveau thème",questionnaires:[]});czNav={level:"theme",ti:edQuiz.themes.length-1};renderCreator();}));
+  if(!edQuiz.themes.length)c.appendChild(el("div","sub","Aucun thème — ajoute-en un (ex : Histoire, Géo, Films)."));
+  c.appendChild(czAddBtn("＋ Ajouter un thème",()=>{edQuiz.themes.push({titre:"Nouveau thème",mode:"tour",chrono:0,questions:[]});czNav={level:"theme",ti:edQuiz.themes.length-1};renderCreator();}));
 }
 function renderThemeLevel(c){
   const th=edQuiz.themes[czNav.ti];if(!th){czNav={level:"quiz"};return renderCreator();}
-  const f=el("div","cz-fields");f.appendChild(labeledInput("Nom du thème",th.titre,v=>{th.titre=v;renderBreadcrumb();}));c.appendChild(f);
-  c.appendChild(el("div","cz-section","🗂️ Questionnaires ("+th.questionnaires.length+")"));
-  th.questionnaires.forEach((qz,qzi)=>{
-    c.appendChild(czCard(qz.titre,qz.questions.length+" questions"+(qz.chrono?" · ⏱️ "+qz.chrono+"s":""),' <span class="badge mode">'+MODE_META[qz.mode].icon+" "+MODE_META[qz.mode].label+"</span>",
-      ()=>{czNav={level:"questionnaire",ti:czNav.ti,qzi};renderCreator();},
-      ()=>{if(confirm("Supprimer ce questionnaire ?")){th.questionnaires.splice(qzi,1);renderCreator();}}));
-  });
-  if(!th.questionnaires.length)c.appendChild(el("div","sub","Aucun questionnaire."));
-  c.appendChild(czAddBtn("＋ Ajouter un questionnaire",()=>{th.questionnaires.push({titre:"Nouveau questionnaire",mode:"tour",chrono:0,questions:[]});czNav={level:"questionnaire",ti:czNav.ti,qzi:th.questionnaires.length-1};renderCreator();}));
-}
-function renderQuestionnaireLevel(c){
-  const th=edQuiz.themes[czNav.ti],qz=th&&th.questionnaires[czNav.qzi];if(!qz){czNav={level:"theme",ti:czNav.ti};return renderCreator();}
   const f=el("div","cz-fields");
-  f.appendChild(labeledInput("Titre du questionnaire",qz.titre,v=>{qz.titre=v;renderBreadcrumb();}));
+  f.appendChild(labeledInput("Nom du thème (ex : Histoire, Géo, Films…)",th.titre,v=>{th.titre=v;renderBreadcrumb();}));
   f.appendChild(el("label","lbl","Mode (imposé aux joueurs)"));
-  const seg=el("div","seg wrap");["tour","pick","buzzer"].forEach(m=>{const b=el("button",qz.mode===m?"on":"",MODE_META[m].icon+" "+MODE_META[m].label);b.type="button";b.onclick=()=>{qz.mode=m;renderCreator();};seg.appendChild(b);});
+  const seg=el("div","seg wrap");["tour","pick","buzzer"].forEach(m=>{const b=el("button",th.mode===m?"on":"",MODE_META[m].icon+" "+MODE_META[m].label);b.type="button";b.onclick=()=>{th.mode=m;renderCreator();};seg.appendChild(b);});
   f.appendChild(seg);
-  f.appendChild(labeledNum("Chrono par question (s, 0 = off)",qz.chrono,v=>qz.chrono=parseInt(v)||0));
+  f.appendChild(labeledNum("Chrono par question (s, 0 = off)",th.chrono,v=>th.chrono=parseInt(v)||0));
   c.appendChild(f);
-  c.appendChild(el("div","cz-section","❓ Questions ("+qz.questions.length+")"));
-  qz.questions.forEach((q,qi)=>{
+  c.appendChild(el("div","cz-section","❓ Questions ("+th.questions.length+")"));
+  th.questions.forEach((q,qi)=>{
     const m=(hasImage(q)?'🖼️':'')+(q.son?'🔊':'')+(hasVideo(q)?'🎬':'');
     const row=el("div","ed-q");
     row.innerHTML='<span class="pip" style="background:'+DIFF_COLOR[q.difficulte||1]+'">'+ptsFor(q)+'</span><span class="qt">'+TYPE_META[q.type||'reveal'].icon+' '+esc(q.question||"(vide)")+'</span><span>'+m+'</span>';
-    const edit=el("button","mini","✎");edit.onclick=()=>openQed(czNav.ti,czNav.qzi,qi);
-    const dq=el("button","mini del","✕");dq.onclick=()=>{qz.questions.splice(qi,1);renderCreator();};
+    const edit=el("button","mini","✎");edit.onclick=()=>openQed(czNav.ti,qi);
+    const dq=el("button","mini del","✕");dq.onclick=()=>{th.questions.splice(qi,1);renderCreator();};
     row.appendChild(edit);row.appendChild(dq);c.appendChild(row);
   });
-  if(!qz.questions.length)c.appendChild(el("div","sub","Aucune question."));
-  c.appendChild(czAddBtn("＋ Ajouter une question",()=>openQed(czNav.ti,czNav.qzi,-1)));
+  if(!th.questions.length)c.appendChild(el("div","sub","Aucune question."));
+  c.appendChild(czAddBtn("＋ Ajouter une question",()=>openQed(czNav.ti,-1)));
 }
 
 /* ----- éditeur de question ----- */
@@ -983,9 +949,9 @@ function field(label,control){const w=el("div");w.appendChild(el("label","lbl",l
 function inputEl(val,on){const i=el("input","fld");i.value=val||"";i.oninput=()=>on(i.value);return i;}
 function numEl(val,on){const i=el("input","fld");i.type="number";i.value=(val!=null&&!isNaN(val))?val:"";i.oninput=()=>on(i.value===""?null:parseFloat(i.value));return i;}
 const QED_TYPES=["reveal","choix","multi","vraifaux","texte","estimation"];
-function openQed(ti,qzi,qi){
-  const src=qi>=0?edQuiz.themes[ti].questionnaires[qzi].questions[qi]:{type:"reveal",difficulte:1,question:"",reponse:"",indice:""};
-  qedCtx={ti,qzi,qi,draft:clone(src)};
+function openQed(ti,qi){
+  const src=qi>=0?edQuiz.themes[ti].questions[qi]:{type:"reveal",difficulte:1,question:"",reponse:"",indice:""};
+  qedCtx={ti,qi,draft:clone(src)};
   const d=qedCtx.draft;if(!d.type)d.type="reveal";
   document.getElementById("qedTitle").textContent=qi>=0?"Modifier la question":"Nouvelle question";
   document.getElementById("qedDiff").value=String(d.difficulte||1);
@@ -1053,8 +1019,8 @@ function saveQed(){
   else if(d.type==="choix"||d.type==="multi"){d.options=(d.options||[]).map(s=>(s||"").trim());if(d.options.length<2||d.options.some(o=>!o)){alert("Au moins 2 options, toutes remplies.");return;}if(d.type==="choix"&&(d.correct==null||d.correct<0||d.correct>=d.options.length)){alert("Choisis la bonne réponse.");return;}if(d.type==="multi"&&(!d.correct||!d.correct.length)){alert("Coche au moins une bonne réponse.");return;}}
   else if(d.type==="estimation"){if(d.valeur==null||isNaN(d.valeur)){alert("Il faut une valeur numérique.");return;}}
   if(d.indice!=null&&!String(d.indice).trim())delete d.indice;
-  const qz=edQuiz.themes[qedCtx.ti].questionnaires[qedCtx.qzi];
-  if(qedCtx.qi>=0)qz.questions[qedCtx.qi]=d;else qz.questions.push(d);
+  const th=edQuiz.themes[qedCtx.ti];
+  if(qedCtx.qi>=0)th.questions[qedCtx.qi]=d;else th.questions.push(d);
   closeQed();renderCreator();
 }
 
@@ -1070,8 +1036,8 @@ function clearMedia(k){delete qedCtx.draft[k];refreshMediaUI(k);const u=MEDIA_UI
 function validateCz(){
   edQuiz.titre=document.getElementById("czTitle").value.trim();
   if(!edQuiz.titre)return "Donne un nom au quiz.";
-  const ok=edQuiz.themes.some(th=>th.questionnaires.some(qz=>qz.questions.length));
-  if(!ok)return "Ajoute au moins un thème → questionnaire → question.";
+  const ok=edQuiz.themes.some(th=>th.questions.length);
+  if(!ok)return "Ajoute au moins un thème avec une question.";
   return null;
 }
 function cleanQuestion(q){
@@ -1087,9 +1053,8 @@ function cleanQuestion(q){
   return o;
 }
 function cleanQuiz(){
-  return {titre:edQuiz.titre,themes:edQuiz.themes.filter(th=>th.questionnaires.some(qz=>qz.questions.length)).map(th=>({
-    titre:th.titre||"Thème",
-    questionnaires:th.questionnaires.filter(qz=>qz.questions.length).map(qz=>({titre:qz.titre||"Questionnaire",mode:qz.mode||"tour",chrono:qz.chrono||0,questions:qz.questions.map(cleanQuestion)}))
+  return {titre:edQuiz.titre,themes:edQuiz.themes.filter(th=>th.questions.length).map(th=>({
+    titre:th.titre||"Thème",mode:th.mode||"tour",chrono:th.chrono||0,questions:th.questions.map(cleanQuestion)
   }))};
 }
 function czPlay(){const err=validateCz();if(err){czErr(err);return;}applyQuiz(cleanQuiz());openPlay();}
@@ -1119,8 +1084,6 @@ function getOpenAIKey(){return envOpenAI||(getAIProvider()==="openai"?getAIKey()
 function openAI(){
   document.getElementById("aiProv").value=getAIProvider();
   document.getElementById("aiKey").placeholder=(envKey?"•••• (clé .env)":(localStorage.getItem("qp_ai_key")?"•••• (clé enregistrée)":"sk-..."));
-  const sel=document.getElementById("aiTheme");sel.innerHTML='<option value="__new">＋ Nouveau thème</option>';
-  edQuiz.themes.forEach((th,i)=>{const o=document.createElement("option");o.value=String(i);o.textContent=th.titre||("Thème "+(i+1));sel.appendChild(o);});
   const m=document.getElementById("aiMsg");if(envKey){m.className="msg ok";m.textContent="🔑 Clé chargée depuis .env ("+getAIProvider()+").";}else m.textContent="";
   document.getElementById("aiOverlay").classList.remove("hidden");
 }
@@ -1152,21 +1115,20 @@ async function callAI(prompt){
   const r=await fetch("https://api.openai.com/v1/chat/completions",{method:"POST",headers:{"content-type":"application/json","authorization":"Bearer "+key},body:JSON.stringify({model:AI_MODELS.text,messages:[{role:"user",content:prompt}],response_format:{type:"json_object"}})});if(!r.ok)throw new Error("Erreur API OpenAI ("+r.status+").");const j=await r.json();return j.choices[0].message.content;
 }
 function extractJSON(txt){let s=String(txt||"").trim();const m=s.match(/```(?:json)?\s*([\s\S]*?)```/);if(m)s=m[1].trim();const a=s.indexOf("{"),b=s.lastIndexOf("}");if(a>=0&&b>a)s=s.slice(a,b+1);return s;}
-function addQuestionnaireTo(target,qzData,newThemeTitle){
-  const nq=normQz(qzData);if(!nq.questions.length)throw new Error("Questionnaire vide.");
-  if(target==="__new"||target==null||!edQuiz.themes[+target])edQuiz.themes.push({titre:newThemeTitle||qzData.titre||"Thème IA",questionnaires:[nq]});
-  else edQuiz.themes[+target].questionnaires.push(nq);
-  renderCreator();
-  return nq;
+function addThemeFromData(data,titre){
+  const th=normTheme({titre:titre||data.titre||"Thème IA",mode:data.mode,chrono:data.chrono,questions:data.questions});
+  if(!th.questions.length)throw new Error("Thème vide.");
+  edQuiz.themes.push(th);renderCreator();
+  return th;
 }
 async function aiGenerate(){
   const msg=document.getElementById("aiMsg");if(!getAIKey()){msg.className="msg err";msg.textContent="❌ Aucune clé. Ajoute-la dans .env, via « Clé API », ou « Copier le prompt ».";return;}
   msg.className="msg";msg.textContent="⏳ Génération…";
   try{
     const data=JSON.parse(extractJSON(await callAI(buildAIPrompt())));
-    const nq=addQuestionnaireTo(vId("aiTheme"),data,vId("aiSujet"));
-    if(document.getElementById("aiIllus").checked){const n=await autoIllustrate(nq,msg);renderCreator();msg.className="msg ok";msg.textContent="✅ Questionnaire ajouté !"+(n?" ("+n+" image"+(n>1?"s":"")+")":"");}
-    else{msg.className="msg ok";msg.textContent="✅ Questionnaire ajouté !";}
+    const nq=addThemeFromData(data,vId("aiSujet"));
+    if(document.getElementById("aiIllus").checked){const n=await autoIllustrate(nq,msg);renderCreator();msg.className="msg ok";msg.textContent="✅ Thème ajouté !"+(n?" ("+n+" image"+(n>1?"s":"")+")":"");}
+    else{msg.className="msg ok";msg.textContent="✅ Thème ajouté !";}
     setTimeout(closeAI,1100);
   }
   catch(e){msg.className="msg err";msg.textContent="❌ "+e.message;}
@@ -1184,7 +1146,7 @@ async function txtGenerate(){
   msg.className="msg";msg.textContent="⏳ Structuration…";
   try{
     const data=JSON.parse(extractJSON(await callAI(buildTextPrompt(txt))));
-    const nq=addQuestionnaireTo("__new",data,data.titre||"Import");
+    const nq=addThemeFromData(data,data.titre||"Import");
     const n=await autoIllustrate(nq,msg);if(n)renderCreator();
     msg.className="msg ok";msg.textContent="✅ Thème ajouté !"+(n?" ("+n+" image"+(n>1?"s":"")+")":"");setTimeout(closeTextImport,1100);
   }
@@ -1291,7 +1253,7 @@ async function scanLibrary(){
 function renderLibrary(){
   const list=document.getElementById("libList");list.innerHTML="";
   library.forEach(it=>{
-    const modes=[...new Set([].concat(...it.quiz.themes.map(th=>th.questionnaires.map(qz=>MODE_META[qz.mode].icon))))].join("");
+    const modes=[...new Set(it.quiz.themes.map(th=>MODE_META[th.mode].icon))].join("");
     const row=el("div","gal-item");
     const cb=document.createElement("input");cb.type="checkbox";cb.checked=it.checked;cb.style.cssText="width:22px;height:22px;flex:0 0 auto";cb.onchange=()=>{it.checked=cb.checked;updateLibTotal();};
     const info=el("div");info.style.flex="1";info.innerHTML="<b>"+esc(it.quiz.titre)+"</b> "+modes+"<div class='sub'>"+it.quiz.themes.length+" thèmes · "+totalQuestions(it.quiz)+" questions</div>";
@@ -1325,9 +1287,9 @@ function resumeGame(){
   const s=readState();if(!s||!s.quiz)return;
   quiz=s.quiz;teams=s.teams||teams;prog=s.prog;activeTeam=s.activeTeam||0;
   if(!prog){startPlay();return;}
-  gameMode=curQz().mode;buzzerOn=(gameMode==="buzzer");show("game");
+  gameMode=curTheme().mode;buzzerOn=(gameMode==="buzzer");show("game");
   if(gameMode==="pick")showPickBoard();
-  else openQ((prog.order&&prog.order[prog.pos]!=null)?prog.order[prog.pos]:orderFor(prog.ti,prog.qzi)[0]);
+  else openQ((prog.order&&prog.order[prog.pos]!=null)?prog.order[prog.pos]:orderFor(prog.ti)[0]);
 }
 function discardResume(){clearState();document.getElementById("resumeCard").classList.add("hidden");}
 
@@ -1339,11 +1301,11 @@ function goLanding(){clearTimer();show("landing");}
 function openPlay(){renderThemeInfo();renderTeams();checkResume();show("play");}
 
 document.getElementById("schemaExample").textContent=JSON.stringify({
-  titre:"Soirée anniversaire",
-  themes:[{titre:"Histoire des samouraïs",questionnaires:[
-    {titre:"Échauffement",mode:"tour",questions:[{type:"choix",difficulte:1,question:"…",options:["a","b","c"],correct:0,explication:"…"}]},
-    {titre:"Au choix",mode:"pick",questions:[{type:"reveal",difficulte:2,question:"…",reponse:"…",explication:"…"}]}
-  ]}]
+  titre:"Quizz d'anniversaire",
+  themes:[
+    {titre:"Histoire",mode:"tour",chrono:0,questions:[{type:"choix",difficulte:1,question:"…",options:["a","b","c"],correct:0,explication:"…"}]},
+    {titre:"Cinéma",mode:"pick",questions:[{type:"reveal",difficulte:2,question:"…",reponse:"…",explication:"…"}]}
+  ]
 },null,2);
 
 loadEnv();

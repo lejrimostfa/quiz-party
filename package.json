@@ -1,6 +1,6 @@
 {
   "name": "quiz-party",
-  "version": "5.1.0",
+  "version": "6.0.0",
   "description": "Créateur et jeu de quiz en équipes pour les soirées. Modes Créateur/Jouer, thèmes de questionnaires (libre/tour/buzzer), génération IA texte+image. Application autonome en un seul fichier HTML.",
   "scripts": {
     "start": "python3 -m http.server 3000",
