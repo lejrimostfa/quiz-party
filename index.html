@@ -290,10 +290,13 @@
   <div id="czActions">
     <button class="cta" style="margin-top:12px" onclick="czPlay()">▶️ Jouer ce quiz</button>
     <div class="row2">
-      <button class="ghost" onclick="czExport()">💾 Exporter (.json)</button>
-      <button class="ghost" onclick="czShareLink()">🔗 Lien de partage</button>
+      <button class="ghost" onclick="czSave()">💾 Enregistrer</button>
+      <button class="ghost" onclick="czExport()">📤 Exporter (.json)</button>
     </div>
-    <button class="ghost" onclick="czReset()">🗑️ Vider</button>
+    <div class="row2">
+      <button class="ghost" onclick="czShareLink()">🔗 Lien de partage</button>
+      <button class="ghost" onclick="czReset()">🗑️ Vider</button>
+    </div>
   </div>
   <div id="czMsg" class="msg"></div>
   <button class="link" onclick="goLanding()">↩︎ Accueil</button>
@@ -869,10 +872,18 @@ function el(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=
 
 let czNav={level:"quiz"};   // {level:'quiz'|'theme'|'questionnaire', ti, qzi}
 let czLibrary=[];
+let edSaved="";             // instantané de edQuiz au dernier chargement/enregistrement (détection des modifs)
+function edSnap(){return JSON.stringify(edQuiz);}
+function czMarkSaved(){edSaved=edSnap();}
+function czDirty(){return edQuiz.themes.length>0 && edSnap()!==edSaved;}
+function readDraft(){try{return JSON.parse(localStorage.getItem("qp_draft"));}catch(e){return null;}}
 function openCreator(){
-  edQuiz=clone(quiz);czNav={level:"quiz"};
+  const draft=readDraft();
+  edQuiz=(draft&&draft.themes)?draft:clone(quiz);czNav={level:"quiz"};
+  czMarkSaved();
   document.getElementById("czTitle").value=edQuiz.titre||"";
-  document.getElementById("czMsg").textContent="";
+  document.getElementById("czMsg").textContent=(draft&&draft.themes)?"💾 Brouillon enregistré restauré.":"";
+  document.getElementById("czMsg").className="msg"+((draft&&draft.themes)?" ok":"");
   document.getElementById("czPicker").innerHTML="";
   renderCreator();show("creator");
   discoverQuizzes("quizzes/").then(list=>{czLibrary=list;renderPicker();});
@@ -883,7 +894,7 @@ function renderPicker(){
   box.appendChild(el("label","lbl","Partir d'un quiz existant"));
   const sel=document.createElement("select");sel.className="fld";
   sel.innerHTML='<option value="">— Quiz courant —</option>'+czLibrary.map((it,i)=>'<option value="'+i+'">'+esc(it.quiz.titre)+' ('+totalQuestions(it.quiz)+' q)</option>').join("");
-  sel.onchange=()=>{const i=sel.value;if(i===""){return;}if(!confirm("Charger « "+czLibrary[i].quiz.titre+" » ? Le travail non exporté sera remplacé.")){sel.value="";return;}edQuiz=clone(czLibrary[i].quiz);czNav={level:"quiz"};document.getElementById("czTitle").value=edQuiz.titre||"";renderCreator();};
+  sel.onchange=()=>{const i=sel.value;if(i===""){return;}if(czDirty()&&!confirm("Charger « "+czLibrary[i].quiz.titre+" » ? Des modifications non enregistrées seront remplacées.")){sel.value="";return;}edQuiz=clone(czLibrary[i].quiz);czNav={level:"quiz"};czMarkSaved();document.getElementById("czTitle").value=edQuiz.titre||"";renderCreator();};
   box.appendChild(sel);
 }
 function renderCreator(){
@@ -1058,8 +1069,9 @@ function cleanQuiz(){
   }))};
 }
 function czPlay(){const err=validateCz();if(err){czErr(err);return;}applyQuiz(cleanQuiz());openPlay();}
-function czExport(){const err=validateCz();if(err){czErr(err);return;}const blob=new Blob([JSON.stringify(cleanQuiz(),null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download=(edQuiz.titre.replace(/[^a-z0-9]/gi,"_")||"quiz")+".json";a.click();URL.revokeObjectURL(url);czOk("💾 Quiz exporté !");}
-function czReset(){if(confirm("Vider le créateur ?")){edQuiz={titre:"",themes:[]};document.getElementById("czTitle").value="";renderCreator();}}
+function czSave(){const err=validateCz();if(err){czErr(err);return;}try{localStorage.setItem("qp_draft",JSON.stringify(edQuiz));}catch(e){czErr("Enregistrement impossible (stockage plein ?).");return;}czMarkSaved();czOk("💾 Quiz enregistré dans le navigateur.");}
+function czExport(){const err=validateCz();if(err){czErr(err);return;}const blob=new Blob([JSON.stringify(cleanQuiz(),null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download=(edQuiz.titre.replace(/[^a-z0-9]/gi,"_")||"quiz")+".json";a.click();URL.revokeObjectURL(url);czMarkSaved();czOk("📤 Quiz exporté !");}
+function czReset(){if(confirm("Vider le créateur et supprimer le brouillon enregistré ?")){edQuiz={titre:"",themes:[]};try{localStorage.removeItem("qp_draft");}catch(e){}czMarkSaved();document.getElementById("czTitle").value="";renderCreator();}}
 function czErr(m){const e=document.getElementById("czMsg");e.className="msg err";e.textContent="❌ "+m;}
 function czOk(m){const e=document.getElementById("czMsg");e.className="msg ok";e.textContent=m;}
 
