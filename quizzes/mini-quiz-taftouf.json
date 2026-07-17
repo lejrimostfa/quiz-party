@@ -1,0 +1,68 @@
+{
+  "titre": "Mini Quiz Taftouf",
+  "themes": [
+    {
+      "titre": "Culture & scandales",
+      "mode": "tour",
+      "chrono": 0,
+      "questions": [
+        { "type": "reveal", "difficulte": 1, "question": "📸 Ce bâtiment est le siège de quelle organisation internationale ?", "reponse": "L'ONU (Organisation des Nations unies)", "explication": "Le siège est à New York, avec la tour de verre reconnaissable.", "imageQuery": "Siège des Nations unies New York" },
+        { "type": "choix", "difficulte": 1, "question": "En 1986, quelle centrale nucléaire a explosé en Ukraine ?", "options": ["Fukushima", "Tchernobyl", "Three Mile Island", "Zaporijjia"], "correct": 1, "explication": "L'explosion a provoqué la pire catastrophe nucléaire civile." },
+        { "type": "choix", "difficulte": 1, "question": "Quelle entreprise a été accusée de truquer les tests d'émissions de ses voitures diesel en 2015 ?", "options": ["Ford", "Toyota", "Volkswagen", "Peugeot"], "correct": 2, "explication": "Le « Dieselgate » a révélé un logiciel manipulateur." },
+        { "type": "reveal", "difficulte": 1, "question": "🕵️‍♂️📜🇺🇸 — À quel scandale politique cela fait-il référence ?", "reponse": "Le Watergate", "explication": "Le plus grand scandale politique américain, menant à la chute de Nixon." },
+        { "type": "choix", "difficulte": 1, "question": "Quel fruit est représenté sur le drapeau du Bangladesh ?", "options": ["Mangue", "Litchi", "Aucun", "Banane"], "correct": 2, "explication": "Le drapeau montre un cercle rouge sur fond vert, sans fruit." },
+        { "type": "choix", "difficulte": 1, "question": "Quel océan borde l'ouest de l'Afrique ?", "options": ["Atlantique", "Pacifique", "Indien", "Arctique"], "correct": 0, "explication": "Toute la côte ouest africaine est baignée par l'Atlantique." },
+        { "type": "vraifaux", "difficulte": 1, "question": "L'affaire du sang contaminé en France impliquait la distribution de poches de sang infectées par le VIH.", "correct": true, "explication": "Dans les années 80, des patients ont été contaminés à cause de négligences." },
+        { "type": "reveal", "difficulte": 1, "question": "🎧 Cette musique a accompagné des funérailles royales : de quelle figure et de quel pays s'agit-il ?", "reponse": "La reine Mary II — Royaume-Uni", "explication": "« Music for the Funeral of Queen Mary », d'Henry Purcell (1695).", "youtube": "" },
+        { "type": "choix", "difficulte": 1, "question": "En 1974, la CIA a reconnu avoir participé au coup d'État dans quel pays ?", "options": ["Chili", "Iran", "Cuba", "Argentine"], "correct": 0, "explication": "Le coup d'État (1973) a renversé Salvador Allende et installé Pinochet." },
+
+        { "type": "choix", "difficulte": 2, "question": "Qui a révélé en 2013 le programme de surveillance massive de la NSA ?", "options": ["Julian Assange", "Edward Snowden", "Chelsea Manning", "John le Carré"], "correct": 1, "explication": "Il a révélé PRISM et d'autres programmes secrets." },
+        { "type": "choix", "difficulte": 2, "question": "Quel pays est le plus grand producteur de café au monde ?", "options": ["Colombie", "Brésil", "Vietnam", "Somalie"], "correct": 1, "explication": "Premier producteur mondial, devant le Vietnam." },
+        { "type": "choix", "difficulte": 2, "question": "Quelle société britannique a été accusée d'avoir manipulé des élections via Facebook ?", "options": ["Palantir", "Cambridge Analytica", "Accenture", "McKinsey"], "correct": 1, "explication": "Elle a illégalement exploité les données de millions d'utilisateurs." },
+        { "type": "vraifaux", "difficulte": 2, "question": "Le scandale du tabac des années 90 a montré que les compagnies connaissaient les dangers mais les minimisaient.", "correct": true, "explication": "Les documents internes ont révélé qu'elles savaient que le tabac causait le cancer." },
+        { "type": "choix", "difficulte": 2, "question": "En quelle année a commencé la Première Guerre mondiale ?", "options": ["1912", "1914", "1916", "1918"], "correct": 1, "explication": "Déclenchée après l'assassinat de l'archiduc François-Ferdinand." },
+        { "type": "choix", "difficulte": 2, "question": "Quel pays a inventé le papier ?", "options": ["Égypte", "Chine", "Inde", "Japon"], "correct": 1, "explication": "Vers le IIᵉ siècle av. J.-C., sous la dynastie Han." },
+        { "type": "choix", "difficulte": 2, "question": "Qui a révélé les « Pentagon Papers » en 1971 ?", "options": ["Daniel Ellsberg", "James Bond Jr.", "Julian Assange", "Bob Dylan"], "correct": 0, "explication": "Il a exposé les mensonges sur la guerre du Vietnam." },
+        { "type": "reveal", "difficulte": 2, "question": "🎨🕰️🇪🇸 — Quel peintre espagnol est représenté par ces emojis ?", "reponse": "Salvador Dalí", "explication": "L'art, les montres molles (La Persistance de la mémoire) et son origine espagnole." },
+        { "type": "choix", "difficulte": 2, "question": "Dans quel pays se trouve le Machu Picchu ?", "options": ["Mexique", "Pérou", "Bolivie", "Équateur"], "correct": 1, "explication": "Cité inca emblématique du XVe siècle." },
+        { "type": "vraifaux", "difficulte": 2, "question": "Les « Panama Papers » ont révélé un système mondial d'évasion fiscale.", "correct": true, "explication": "Publiés en 2016, ils ont impliqué dirigeants, stars et multinationales." },
+        { "type": "reveal", "difficulte": 2, "question": "📸 Que représentent ces points marqués sur la carte ?", "reponse": "Des pyramides", "explication": "Les grands sites pyramidaux (ex. plateau de Gizeh).", "imageQuery": "Carte des pyramides d'Égypte Gizeh" },
+        { "type": "choix", "difficulte": 2, "question": "Quel est le plus grand désert chaud du monde ?", "options": ["Sahara", "Gobi", "Kalahari", "Mojave"], "correct": 0, "explication": "En Afrique du Nord, il couvre plus de 9 millions de km², presque la taille des États-Unis." },
+
+        { "type": "choix", "difficulte": 3, "question": "Quelle est la capitale du Kazakhstan ?", "options": ["Almaty", "Astana", "Tachkent", "Bichkek"], "correct": 1, "explication": "Almaty était l'ancienne capitale ; le gouvernement a transféré la capitale à Astana en 1997 (renommée Nour-Soultan en 2019, puis redevenue Astana en 2022)." },
+        { "type": "choix", "difficulte": 3, "question": "Quel journal a publié les « Pentagon Papers » malgré la censure ?", "options": ["Washington Post", "New York Times", "Wall Street Journal", "Time Magazine"], "correct": 1, "explication": "Il a bravé l'interdiction gouvernementale." },
+        { "type": "choix", "difficulte": 3, "question": "Quel dirigeant a été remis au pouvoir par la CIA en Iran en 1953 ?", "options": ["Mohammad Mossadegh", "Mohammad Reza Pahlavi (le Shah)", "Saddam Hussein", "Mouammar Kadhafi"], "correct": 1, "explication": "Le Shah a été réinstallé après le renversement de Mossadegh." },
+        { "type": "vraifaux", "difficulte": 3, "question": "En 2001, le scandale Enron concernait une fraude comptable gigantesque.", "correct": true, "explication": "La faillite d'Enron a provoqué un séisme économique." },
+        { "type": "choix", "difficulte": 3, "question": "Quel médecin français a révélé la dangerosité du Mediator ?", "options": ["Didier Raoult", "Irène Frachon", "Luc Montagnier", "Bernard Kouchner"], "correct": 1, "explication": "Elle a dénoncé en 2009 ce médicament responsable de milliers de morts." },
+        { "type": "choix", "difficulte": 3, "question": "En quelle année a éclaté le grand scandale de corruption de la FIFA ?", "options": ["1901", "2022", "2015", "2025"], "correct": 2, "explication": "En 2015, plusieurs hauts responsables ont été arrêtés par le FBI." },
+        { "type": "choix", "difficulte": 3, "question": "Quelle compagnie pétrolière a été impliquée dans la marée noire de 2010 ?", "options": ["Shell", "ExxonMobil", "BP", "Total"], "correct": 2, "explication": "L'explosion de Deepwater Horizon a causé la pire marée noire du Golfe du Mexique." },
+        { "type": "vraifaux", "difficulte": 3, "question": "L'opération « Northwoods » proposait de simuler de faux attentats pour justifier une attaque contre Cuba.", "correct": true, "explication": "Ce plan secret de 1962 a été déclassifié dans les années 90." }
+      ]
+    },
+    {
+      "titre": "Bonus — devinettes",
+      "mode": "buzzer",
+      "chrono": 20,
+      "questions": [
+        { "type": "reveal", "difficulte": 2, "question": "🎸🧘🎵🌈✨☮️🌸☀️", "reponse": "Nirvana", "explication": "Le groupe grunge de Kurt Cobain." },
+        { "type": "reveal", "difficulte": 2, "question": "👩🏽‍🎤🎶🎄✨", "reponse": "Mariah Carey", "explication": "« All I Want for Christmas Is You »." },
+        { "type": "reveal", "difficulte": 2, "question": "📸 Quel est ce monument ?", "reponse": "Le Mont Rushmore", "explication": "Les visages de 4 présidents américains sculptés dans la roche (Dakota du Sud).", "imageQuery": "Mont Rushmore" }
+      ]
+    },
+    {
+      "titre": "Blind test (sons & répliques)",
+      "mode": "buzzer",
+      "chrono": 15,
+      "questions": [
+        { "type": "reveal", "difficulte": 2, "question": "🎧 Quel est ce cri d'animal ?", "reponse": "L'aigle", "explication": "À vérifier / compléter avec ton extrait YouTube.", "youtube": "" },
+        { "type": "reveal", "difficulte": 2, "question": "🎧 Quel est ce morceau de rap ?", "reponse": "« The Real Slim Shady » — Eminem", "explication": "", "youtube": "" },
+        { "type": "reveal", "difficulte": 2, "question": "🎧 Quel est ce morceau ?", "reponse": "« Unlimited » (probablement 2 Unlimited)", "explication": "À vérifier avec ton extrait YouTube.", "youtube": "" },
+        { "type": "reveal", "difficulte": 2, "question": "🎧 Quel chanteur à la voix de velours ?", "reponse": "Barry White", "explication": "", "youtube": "" },
+        { "type": "reveal", "difficulte": 2, "question": "🎧 De quel film vient cette musique ?", "reponse": "O Brother, Where Art Thou?", "explication": "Bande originale bluegrass des frères Coen.", "youtube": "" },
+        { "type": "reveal", "difficulte": 3, "question": "🎧 Quel personnage, et dans quelle série ? (« I wish to confess »)", "reponse": "Tyrion Lannister — Game of Thrones (la scène de son procès)", "explication": "", "youtube": "" },
+        { "type": "reveal", "difficulte": 2, "question": "🎧 Quelle série ? (indice : ça vire au bleu…)", "reponse": "Breaking Bad", "explication": "", "youtube": "" },
+        { "type": "reveal", "difficulte": 2, "question": "🎧 De quel film vient cet extrait ?", "reponse": "Snatch (Guy Ritchie)", "explication": "", "youtube": "" }
+      ]
+    }
+  ]
+}
