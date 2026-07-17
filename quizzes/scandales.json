@@ -1,46 +1,46 @@
 {
-  "titre": "Soirée culture & scandales",
-  "questionnaires": [
+  "titre": "Culture & scandales",
+  "themes": [
     {
       "titre": "Scandales & histoire",
-      "categorie": "Culture générale",
-      "icone": "🕵️",
-      "mode": "libre",
-      "chrono": 0,
-      "questions": [
-        { "type": "choix", "difficulte": 1, "question": "En 1986, quelle centrale nucléaire a explosé en Ukraine ?", "options": ["Fukushima", "Tchernobyl", "Three Mile Island", "Zaporijjia"], "correct": 1, "explication": "L'explosion a provoqué la pire catastrophe nucléaire civile." },
-        { "type": "choix", "difficulte": 1, "question": "Quelle entreprise a truqué les tests d'émissions de ses diesels en 2015 ?", "options": ["Ford", "Toyota", "Volkswagen", "Peugeot"], "correct": 2, "explication": "Le « Dieselgate » a révélé un logiciel manipulateur." },
-        { "type": "vraifaux", "difficulte": 1, "question": "L'affaire du sang contaminé en France impliquait des poches de sang infectées par le VIH.", "correct": true, "explication": "Dans les années 80, des patients ont été contaminés par négligence." },
-        { "type": "choix", "difficulte": 2, "question": "Qui a révélé en 2013 la surveillance massive de la NSA ?", "options": ["Julian Assange", "Edward Snowden", "Chelsea Manning", "John le Carré"], "correct": 1, "explication": "Il a révélé PRISM et d'autres programmes secrets." },
-        { "type": "choix", "difficulte": 2, "question": "Quelle société britannique a manipulé des élections via Facebook ?", "options": ["Palantir", "Cambridge Analytica", "Accenture", "McKinsey"], "correct": 1, "explication": "Elle a exploité illégalement les données de millions d'utilisateurs." },
-        { "type": "vraifaux", "difficulte": 2, "question": "Les « Panama Papers » ont révélé un système mondial d'évasion fiscale.", "correct": true, "explication": "Publiés en 2016, ils ont impliqué dirigeants, stars et multinationales." },
-        { "type": "choix", "difficulte": 3, "question": "Quelle est la capitale du Kazakhstan ?", "options": ["Almaty", "Astana", "Tachkent", "Bichkek"], "correct": 1, "explication": "La capitale a été déplacée à Astana en 1997 (renommée Nour-Soultan puis redevenue Astana)." },
-        { "type": "choix", "difficulte": 3, "question": "Quel médecin français a révélé la dangerosité du Mediator ?", "options": ["Didier Raoult", "Irène Frachon", "Luc Montagnier", "Bernard Kouchner"], "correct": 1, "explication": "Elle a dénoncé en 2009 ce médicament responsable de milliers de morts." },
-        { "type": "vraifaux", "difficulte": 3, "question": "L'opération « Northwoods » proposait de simuler de faux attentats pour attaquer Cuba.", "correct": true, "explication": "Ce plan secret de 1962 a été déclassifié dans les années 90." }
+      "questionnaires": [
+        {
+          "titre": "Faciles (tour par tour)",
+          "mode": "tour",
+          "chrono": 0,
+          "questions": [
+            { "type": "choix", "difficulte": 1, "question": "En 1986, quelle centrale nucléaire a explosé en Ukraine ?", "options": ["Fukushima", "Tchernobyl", "Three Mile Island", "Zaporijjia"], "correct": 1, "explication": "La pire catastrophe nucléaire civile." },
+            { "type": "choix", "difficulte": 1, "question": "Quelle entreprise a truqué les tests d'émissions de ses diesels en 2015 ?", "options": ["Ford", "Toyota", "Volkswagen", "Peugeot"], "correct": 2, "explication": "Le « Dieselgate »." },
+            { "type": "vraifaux", "difficulte": 1, "question": "L'affaire du sang contaminé impliquait des poches infectées par le VIH.", "correct": true, "explication": "Années 80, négligences." }
+          ]
+        },
+        {
+          "titre": "Au choix (numéros)",
+          "mode": "pick",
+          "chrono": 0,
+          "questions": [
+            { "type": "choix", "difficulte": 2, "question": "Qui a révélé en 2013 la surveillance de la NSA ?", "options": ["Assange", "Edward Snowden", "Manning", "le Carré"], "correct": 1, "explication": "Programme PRISM." },
+            { "type": "choix", "difficulte": 3, "question": "Quelle est la capitale du Kazakhstan ?", "options": ["Almaty", "Astana", "Tachkent", "Bichkek"], "correct": 1, "explication": "Capitale depuis 1997." },
+            { "type": "vraifaux", "difficulte": 2, "question": "Les « Panama Papers » ont révélé une évasion fiscale mondiale.", "correct": true, "explication": "Publiés en 2016." },
+            { "type": "choix", "difficulte": 3, "question": "Quel médecin a révélé la dangerosité du Mediator ?", "options": ["Raoult", "Irène Frachon", "Montagnier", "Kouchner"], "correct": 1, "explication": "Dénoncé en 2009." }
+          ]
+        }
       ]
     },
     {
-      "titre": "Emoji-rebus",
-      "categorie": "Devinettes",
-      "icone": "😀",
-      "mode": "buzzer",
-      "chrono": 20,
-      "questions": [
-        { "type": "reveal", "difficulte": 1, "question": "🕵️‍♂️📜🇺🇸", "reponse": "Watergate", "explication": "Le plus grand scandale politique US, menant à la chute de Nixon." },
-        { "type": "reveal", "difficulte": 2, "question": "🎨🕰️🇪🇸", "reponse": "Salvador Dalí", "explication": "L'art, les montres molles (La Persistance de la mémoire) et l'Espagne." },
-        { "type": "reveal", "difficulte": 2, "question": "🎸🧘🎵🌈✨☮️🌸☀️", "reponse": "Nirvana", "explication": "Le groupe grunge de Kurt Cobain." },
-        { "type": "reveal", "difficulte": 3, "question": "👩🏽‍🎤🎶🎄✨", "reponse": "Mariah Carey", "explication": "« All I Want for Christmas Is You »." }
-      ]
-    },
-    {
-      "titre": "Blind test",
-      "categorie": "Musique & sons",
-      "icone": "🎧",
-      "mode": "buzzer",
-      "chrono": 15,
-      "questions": [
-        { "type": "reveal", "difficulte": 2, "question": "🎧 Quel est ce titre ?", "youtube": "fJ9rUzIMcZQ", "reponse": "Bohemian Rhapsody — Queen", "explication": "Extrait culte de 1975." },
-        { "type": "reveal", "difficulte": 2, "question": "🎧 Quel est ce son ? (à remplacer par ton extrait)", "reponse": "The Real Slim Shady — Eminem", "explication": "Colle l'URL YouTube de ton extrait dans le créateur." }
+      "titre": "Devinettes",
+      "questionnaires": [
+        {
+          "titre": "Emoji-rebus (buzzer)",
+          "mode": "buzzer",
+          "chrono": 20,
+          "questions": [
+            { "type": "reveal", "difficulte": 1, "question": "🕵️‍♂️📜🇺🇸", "reponse": "Watergate", "explication": "A mené à la chute de Nixon." },
+            { "type": "reveal", "difficulte": 2, "question": "🎨🕰️🇪🇸", "reponse": "Salvador Dalí", "explication": "Les montres molles." },
+            { "type": "reveal", "difficulte": 2, "question": "🎸🧘🎵🌈✨☮️🌸☀️", "reponse": "Nirvana", "explication": "Le groupe de Kurt Cobain." },
+            { "type": "reveal", "difficulte": 3, "question": "👩🏽‍🎤🎶🎄✨", "reponse": "Mariah Carey", "explication": "« All I Want for Christmas Is You »." }
+          ]
+        }
       ]
     }
   ]

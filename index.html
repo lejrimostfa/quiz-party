@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Quiz Party — Créateur & Jeu de quiz entre amis</title>
+<title>Quiz Party — Créateur & jeu de quiz entre amis</title>
 <style>
   :root{
     --bg1:#1a1440; --bg2:#2d1b69; --accent:#ffb703; --accent2:#fb8500;
@@ -31,7 +31,6 @@
   .card h2{font-size:18px;margin-bottom:12px;display:flex;align-items:center;gap:8px;}
   .sub{color:var(--muted);font-size:13px;line-height:1.5;}
 
-  /* landing */
   .landing-cards{display:grid;gap:16px;margin-top:6px;}
   @media(min-width:560px){.landing-cards{grid-template-columns:1fr 1fr;}}
   .big-card{padding:40px 18px;border-radius:24px;font-size:28px;font-weight:900;color:var(--bg1);
@@ -51,12 +50,12 @@
   .ghost{background:#f0f0f7;color:var(--ink);padding:12px;width:100%;font-size:15px;margin-bottom:8px;}
   .ghost:last-child{margin-bottom:0;}
 
-  .qz-info{display:flex;align-items:center;gap:12px;padding:12px;border-radius:14px;background:#fafaff;border:2px solid #ececf5;margin-bottom:10px;}
-  .qz-info .emo{font-size:26px;}
+  .qz-info{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:14px;background:#fafaff;border:2px solid #ececf5;margin-bottom:8px;}
   .qz-info .info{flex:1;}
-  .qz-info .info b{font-size:16px;}
+  .qz-info .info b{font-size:15px;}
   .badge{font-size:11px;font-weight:800;color:#fff;border-radius:20px;padding:2px 8px;margin-left:4px;}
-  .badge.cat{background:var(--t5);} .badge.mode{background:var(--t1);}
+  .badge.mode{background:var(--t1);}
+  .theme-title{color:var(--ink);font-weight:800;font-size:15px;margin:12px 0 6px;display:flex;align-items:center;gap:6px;}
 
   .cta{width:100%;padding:18px;font-size:19px;color:var(--bg1);
     background:linear-gradient(120deg,var(--accent),var(--accent2));box-shadow:0 8px 20px rgba(251,133,0,.4);margin-bottom:10px;}
@@ -69,13 +68,23 @@
   .score-chip.active{outline:3px solid var(--accent);outline-offset:1px;}
   .score-chip.active .n::before{content:"▶ ";color:var(--accent2);}
 
-  /* play head + question card */
   .playhead{color:#fff;font-weight:800;font-size:14px;padding:4px 2px 10px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;}
   .playhead .cat{opacity:.85;font-weight:600;}
+  .mode-badge{display:flex;align-items:center;justify-content:center;gap:8px;font-weight:800;color:#fff;padding:11px 14px;border-radius:12px;margin:2px 0 12px;font-size:16px;box-shadow:0 4px 12px rgba(0,0,0,.25);}
+
+  .pick-title{color:#fff;text-align:center;font-weight:800;margin:2px 0 10px;font-size:16px;}
+  .pickgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(80px,1fr));gap:10px;margin:6px 0 14px;}
+  .picktile{aspect-ratio:1;border:none;border-radius:14px;font-size:26px;font-weight:900;color:var(--bg1);
+    background:linear-gradient(120deg,#ffd166,#ffb703);box-shadow:0 4px 0 rgba(0,0,0,.15);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;}
+  .picktile .pt{font-size:11px;font-weight:800;opacity:.85;}
+  .picktile.done{background:rgba(255,255,255,.1);color:rgba(255,255,255,.3);box-shadow:none;pointer-events:none;}
+
   .qcard{background:#fff;border-radius:20px;padding:20px;box-shadow:0 10px 30px rgba(0,0,0,.25);margin-bottom:12px;}
   .qmeta{color:var(--accent2);font-weight:800;text-transform:uppercase;font-size:13px;letter-spacing:.5px;display:flex;justify-content:space-between;align-items:center;gap:8px;}
   .mpts{background:var(--bg1);color:var(--accent);border-radius:20px;padding:3px 12px;font-size:14px;white-space:nowrap;}
   .question{font-size:24px;font-weight:800;line-height:1.35;margin:14px 0;}
+  .question.emoji{font-size:68px;text-align:center;line-height:1.2;letter-spacing:6px;margin:20px 0;}
+  @media(max-width:560px){.question.emoji{font-size:46px;letter-spacing:3px;}}
   .qmedia{margin:12px 0;text-align:center;}
   .qmedia img{max-width:100%;max-height:300px;border-radius:14px;box-shadow:0 6px 18px rgba(0,0,0,.2);}
   .qmedia audio{width:100%;margin-top:6px;}
@@ -90,12 +99,13 @@
   .opt.vf{justify-content:center;font-size:18px;}
   .opt.correct{background:#e9fbf0;border-color:var(--good);color:#12813f;}
   .opt.dim{opacity:.4;}
+  .opt.chosen{border-color:var(--bg1);box-shadow:0 0 0 2px var(--bg1) inset;}
+  .opt.wrong{background:#ffe3e3;border-color:var(--bad);color:#b3261e;opacity:1;}
 
-  .timerwrap{display:flex;align-items:center;gap:10px;margin:4px 0 10px;}
+  .timerwrap{display:flex;align-items:center;gap:10px;margin:0 0 12px;}
   .timer-track{flex:1;height:12px;background:#ecebf5;border-radius:8px;overflow:hidden;}
   .timer-bar{height:100%;background:linear-gradient(90deg,var(--good),var(--accent));width:100%;}
-  .timer-num{font-size:13px;font-weight:800;color:#fff;white-space:nowrap;}
-  .buzz-banner{background:var(--bg1);color:var(--accent);text-align:center;font-weight:800;padding:10px;border-radius:12px;margin:4px 0 10px;}
+  .timer-num{font-size:13px;font-weight:800;color:var(--ink);white-space:nowrap;}
 
   .hint-box{background:#fff8e6;border:2px dashed var(--accent2);border-radius:14px;padding:12px 14px;color:#8a5a00;font-weight:600;margin-bottom:14px;}
   .answer-box{background:#e9fbf0;border:2px solid var(--good);border-radius:14px;padding:14px;font-size:20px;font-weight:800;color:#12813f;margin-bottom:16px;text-align:center;}
@@ -121,7 +131,7 @@
   .podium{text-align:center;color:#fff;}
   .trophy{font-size:70px;}
   .win-name{font-size:30px;font-weight:900;color:var(--accent);margin:6px 0;}
-  .rank{display:flex;justify-content:space-between;background:rgba(255,255,255,.1);color:#fff;border-radius:12px;padding:12px 16px;margin-bottom:8px;font-weight:700;}
+  .rank{display:flex;justify-content:space-between;background:#f4f4fb;color:var(--ink);border-radius:12px;padding:12px 16px;margin-bottom:8px;font-weight:700;}
   .rank .medal{margin-right:8px;}
 
   textarea.code{width:100%;min-height:150px;border-radius:12px;border:2px solid #ececf5;padding:12px;font-family:ui-monospace,Menlo,monospace;font-size:13px;color:var(--ink);}
@@ -134,19 +144,23 @@
   .overlay{position:fixed;inset:0;background:rgba(10,6,30,.9);display:flex;align-items:center;justify-content:center;padding:16px;z-index:50;animation:fade .25s ease;}
   .modal{background:#fff;border-radius:24px;width:100%;max-width:560px;padding:22px;max-height:92vh;overflow:auto;}
 
-  /* editor */
   .lbl{font-size:12px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;margin:12px 0 5px;display:block;}
-  .ed-qz{border:2px solid #ececf5;border-radius:16px;padding:12px;margin-bottom:12px;background:#fafaff;}
-  .ed-qz .thead{display:flex;gap:8px;align-items:center;margin-bottom:8px;}
-  .ed-qz .thead .emoji-in{width:56px;text-align:center;}
-  .ed-q{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #ececf5;border-radius:10px;padding:8px 10px;margin-bottom:6px;}
+  .ed-theme{border:2px solid #d9d9ec;border-radius:16px;padding:12px;margin-bottom:14px;background:#f4f4fb;}
+  .ed-theme .thead{display:flex;gap:8px;align-items:center;}
+  .ed-qz{border:2px solid #ececf5;border-radius:14px;padding:10px;margin:10px 0 0;background:#fff;}
+  .ed-qz .thead{display:flex;gap:8px;align-items:center;}
+  .ed-q{display:flex;align-items:center;gap:8px;background:#fafaff;border:1px solid #ececf5;border-radius:10px;padding:8px 10px;margin:6px 0;}
   .ed-q .qt{flex:1;font-size:14px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
-  .ed-q .qm{font-size:13px;}
   .pip{font-size:11px;font-weight:800;color:#fff;border-radius:20px;padding:2px 8px;}
   .mini{padding:8px 10px;font-size:13px;background:#eef0ff;color:var(--t1);border-radius:10px;}
   .mini.del{background:#ffe9ee;color:var(--bad);}
   .attach{display:flex;gap:8px;align-items:center;margin-top:6px;}
   .attach .prev{width:46px;height:46px;border-radius:10px;object-fit:cover;background:#eee;flex:0 0 auto;}
+  .picks{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px;}
+  .picks figure{margin:0;cursor:pointer;border-radius:10px;overflow:hidden;background:#eef0f7;border:2px solid transparent;transition:border-color .12s;}
+  .picks figure:hover{border-color:#4b56d2;}
+  .picks img{width:100%;height:82px;object-fit:cover;display:block;background:#e6e8f0;}
+  .picks figcaption{font-size:11px;padding:4px 6px;color:#6b7280;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
   .clr{background:#ffe9ee;color:var(--bad);width:38px;height:38px;border-radius:10px;font-size:16px;flex:0 0 auto;}
   .seg{display:flex;background:#eef0f7;border-radius:12px;padding:4px;margin-bottom:8px;}
   .seg button{flex:1;padding:9px;border-radius:9px;background:none;color:var(--muted);font-size:13px;}
@@ -155,12 +169,8 @@
   .seg.wrap button{flex:1 1 30%;min-width:90px;}
   .opt-row{display:flex;gap:8px;align-items:center;margin-bottom:6px;}
   .opt-row input[type=radio],.opt-row input[type=checkbox]{width:22px;height:22px;flex:0 0 auto;}
-
-  .ai-types{display:flex;flex-wrap:wrap;gap:8px;}
-  .ai-types label{display:flex;gap:6px;align-items:center;background:#f0f0f7;padding:8px 10px;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer;}
   .gal-item{display:flex;gap:10px;align-items:center;background:#fafaff;border:2px solid #ececf5;border-radius:12px;padding:12px;margin-bottom:8px;cursor:pointer;}
   .gal-item:hover{border-color:var(--accent);}
-  .gal-item .gcat{font-size:11px;font-weight:800;color:#fff;background:var(--t5);border-radius:20px;padding:2px 8px;flex:0 0 auto;}
 </style>
 </head>
 <body>
@@ -190,7 +200,7 @@
   </div>
 
   <div class="card">
-    <h2>🎲 Le thème</h2>
+    <h2>🎲 Le quiz</h2>
     <div id="themeInfo" class="sub"></div>
     <div class="row2" style="margin-top:12px">
       <button class="ghost" onclick="openGallery()">📚 Bibliothèque</button>
@@ -208,13 +218,17 @@
   <button class="link" onclick="goLanding()">↩︎ Accueil</button>
 </div>
 
-<!-- ================= GAME (linéaire) ================= -->
+<!-- ================= GAME ================= -->
 <div id="game" class="screen hidden">
   <div class="scorebar" id="scorebar"></div>
   <div class="playhead" id="playHead"></div>
-  <div id="buzzBanner" class="buzz-banner hidden"></div>
-  <div id="timerWrap" class="timerwrap hidden"><div class="timer-track"><div class="timer-bar" id="timerBar"></div></div><span class="timer-num" id="timerNum"></span></div>
-  <div class="qcard">
+  <div id="modeBadge" class="mode-badge"></div>
+  <div id="pickBoard" class="hidden">
+    <div class="pick-title" id="pickTitle"></div>
+    <div class="pickgrid" id="pickGrid"></div>
+  </div>
+  <div id="qcard" class="qcard">
+    <div id="timerWrap" class="timerwrap hidden"><div class="timer-track"><div class="timer-bar" id="timerBar"></div></div><span class="timer-num" id="timerNum"></span></div>
     <div class="qmeta"><span id="qMeta"></span><span class="mpts" id="qPts"></span></div>
     <div class="question" id="qText"></div>
     <div id="qMedia" class="qmedia"></div>
@@ -249,17 +263,18 @@
 <!-- ================= CREATOR ================= -->
 <div id="creator" class="screen hidden">
   <div class="card">
-    <h2>🛠️ Créateur de thème</h2>
-    <label class="lbl">Titre du thème</label>
-    <input class="fld" id="czTitle" placeholder="Ex : Soirée culture & scandales" oninput="edTheme.titre=this.value">
+    <h2>🛠️ Créateur de quiz</h2>
+    <label class="lbl">Nom du quiz</label>
+    <input class="fld" id="czTitle" placeholder="Ex : Soirée anniversaire" oninput="edQuiz.titre=this.value">
+    <div class="sub" id="czCount" style="margin-top:8px"></div>
     <div class="row2" style="margin-top:12px">
       <button class="ghost" onclick="openAI()">🤖 Générer un questionnaire (IA)</button>
       <button class="ghost" onclick="openTextImport()">📝 Importer depuis texte (IA)</button>
     </div>
   </div>
   <div id="czList"></div>
-  <button class="ghost" onclick="czAddQuestionnaire()">＋ Ajouter un questionnaire</button>
-  <button class="cta" style="margin-top:12px" onclick="czPlay()">▶️ Jouer ce thème</button>
+  <button class="ghost" onclick="czAddTheme()">＋ Ajouter un thème</button>
+  <button class="cta" style="margin-top:12px" onclick="czPlay()">▶️ Jouer ce quiz</button>
   <div class="row2">
     <button class="ghost" onclick="czExport()">💾 Exporter (.json)</button>
     <button class="ghost" onclick="czShareLink()">🔗 Lien de partage</button>
@@ -272,9 +287,9 @@
 <!-- ================= IMPORT MODAL ================= -->
 <div id="importOverlay" class="overlay hidden">
   <div class="modal">
-    <h2>📥 Charger un thème (JSON)</h2>
-    <p class="sub">Colle un thème au format JSON ou choisis un fichier <code>.json</code>.</p>
-    <textarea id="jsonInput" class="code" placeholder='{ "titre": "...", "questionnaires": [ ... ] }'></textarea>
+    <h2>📥 Charger un quiz (JSON)</h2>
+    <p class="sub">Colle un quiz au format JSON ou choisis un fichier <code>.json</code>.</p>
+    <textarea id="jsonInput" class="code" placeholder='{ "titre": "...", "themes": [ ... ] }'></textarea>
     <div id="importMsg" class="msg"></div>
     <div class="row2" style="margin:12px 0">
       <button class="ghost" onclick="document.getElementById('fileInput').click()">📂 Fichier .json</button>
@@ -293,7 +308,7 @@
 <div id="txtOverlay" class="overlay hidden">
   <div class="modal">
     <h2>📝 Importer depuis texte (IA)</h2>
-    <p class="sub">Colle un quiz écrit à la main (questions, réponses, explications après « — », QCM a/b/c/d, Vrai/Faux). L'IA le structure en un questionnaire.</p>
+    <p class="sub">Colle un quiz écrit à la main (réponses + explication après « — », QCM a/b/c/d, Vrai/Faux). L'IA crée un thème avec le questionnaire structuré.</p>
     <textarea id="txtInput" class="code" placeholder="1. Quelle est la capitale de l'Australie ?&#10;✅ Réponse : Canberra — Ni Sydney ni Melbourne."></textarea>
     <div id="txtMsg" class="msg"></div>
     <div class="row2" style="margin:12px 0">
@@ -309,17 +324,22 @@
   <div class="modal">
     <h2>🤖 Générer un questionnaire (IA)</h2>
     <label class="lbl">Thème / sujet</label>
-    <input class="fld" id="aiSujet" placeholder="Ex : scandales politiques & histoire">
+    <input class="fld" id="aiSujet" placeholder="Ex : histoire des samouraïs">
+    <label class="lbl">Ajouter au thème</label>
+    <select class="fld" id="aiTheme"></select>
     <div class="row2">
       <div><label class="lbl">Type</label>
         <select class="fld" id="aiType"><option value="mixte">🎲 Mixte</option><option value="choix">🔘 Choix unique</option><option value="vraifaux">⚖️ Vrai / Faux</option><option value="reveal">🎙️ Réponse libre</option><option value="multi">☑️ Choix multiples</option><option value="estimation">🔢 Estimation</option></select></div>
       <div><label class="lbl">Mode</label>
-        <select class="fld" id="aiMode"><option value="libre">🎲 Libre</option><option value="tour">🔄 Tour par tour</option><option value="buzzer">🔔 Buzzer</option></select></div>
+        <select class="fld" id="aiMode"><option value="tour">🔄 Tour par tour</option><option value="pick">🔢 Au choix</option><option value="buzzer">🔔 Buzzer</option></select></div>
     </div>
     <div class="row2">
       <div><label class="lbl">Nombre de questions</label><input class="fld" id="aiNQ" type="number" value="10" min="1" max="40"></div>
       <div><label class="lbl">Langue</label><input class="fld" id="aiLang" value="français"></div>
     </div>
+    <label class="lbl" style="display:flex;align-items:center;gap:8px;cursor:pointer">
+      <input type="checkbox" id="aiIllus" checked style="width:auto;flex:0 0 auto"> 🖼️ Illustrer automatiquement (Wikipédia, gratuit)
+    </label>
     <div id="aiMsg" class="msg"></div>
     <div class="row2" style="margin:12px 0">
       <button class="ghost" onclick="aiCopyPrompt()">📋 Copier le prompt</button>
@@ -332,17 +352,17 @@
       <label class="lbl">Clé API</label>
       <input class="fld" id="aiKey" type="password" placeholder="sk-...">
       <button class="ghost" style="margin-top:8px" onclick="saveAIKey()">💾 Enregistrer la clé (sur cet appareil)</button>
-      <p class="sub">Clé stockée dans le navigateur de cet appareil (localStorage), envoyée seulement au fournisseur choisi. Pour une config auto, crée un fichier <code>.env</code> (voir <code>.env.example</code>). La génération d'images nécessite <b>OpenAI</b>.</p>
+      <p class="sub">Clé stockée dans le navigateur de cet appareil (localStorage). Config auto : fichier <code>.env</code> (voir <code>.env.example</code>). Les images nécessitent OpenAI.</p>
     </details>
     <button class="ghost" style="margin-top:8px" onclick="closeAI()">Fermer</button>
   </div>
 </div>
 
-<!-- ================= GALLERY MODAL ================= -->
+<!-- ================= GALLERY / LIBRARY MODAL ================= -->
 <div id="galleryOverlay" class="overlay hidden">
   <div class="modal">
     <h2>📚 Bibliothèque</h2>
-    <p class="sub">Coche les quiz à enchaîner dans le parcours. Dépose simplement tes fichiers <code>.json</code> dans le dossier ci-dessous — ils apparaissent automatiquement (mode serveur requis).</p>
+    <p class="sub">Coche les quiz à enchaîner dans le parcours. Dépose tes <code>.json</code> dans le dossier ci-dessous — ils apparaissent automatiquement (mode serveur requis).</p>
     <div class="row2" style="margin-bottom:8px">
       <input class="fld" id="libFolder" value="quizzes/" placeholder="quizzes/">
       <button class="ghost" style="margin:0" onclick="scanLibrary()">🔄 Scanner</button>
@@ -354,7 +374,7 @@
     <details>
       <summary>Charger un seul fichier depuis une URL</summary>
       <div class="row2" style="margin-top:8px">
-        <input class="fld" id="galUrl" placeholder="https://.../theme.json">
+        <input class="fld" id="galUrl" placeholder="https://.../quiz.json">
         <button class="ghost" style="margin:0" onclick="loadFromUrl()">Charger</button>
       </div>
     </details>
@@ -370,10 +390,10 @@
     <div class="seg wrap" id="qedTypeSel"></div>
     <label class="lbl">Difficulté</label>
     <select class="fld" id="qedDiff">
-      <option value="1">🎈 Facile — 10 pts</option>
-      <option value="2">🎯 Moyen — 20 pts</option>
-      <option value="3">🧠 Difficile — 30 pts</option>
-      <option value="4">🔥 Expert — 40 pts</option>
+      <option value="1">🎈 Facile — 2 pts</option>
+      <option value="2">🎯 Moyen — 5 pts</option>
+      <option value="3">🧠 Difficile — 10 pts</option>
+      <option value="4">🔥 Expert — 20 pts</option>
     </select>
     <label class="lbl">Question (texte ou emojis 🕵️‍♂️📜)</label>
     <textarea class="fld" id="qedQ" style="min-height:70px" placeholder="L'énoncé — peut être une suite d'emojis"></textarea>
@@ -388,8 +408,13 @@
     <div id="imgFile"><input type="file" accept="image/*" class="fld" onchange="pickMedia(event,'image')"></div>
     <div id="imgUrl" class="hidden"><input class="fld" placeholder="https://..." oninput="setUrl('image',this.value)"></div>
     <div id="imgIa" class="hidden">
-      <input class="fld" id="qedImgPrompt" placeholder="Description de l'image à générer" oninput="qedCtx.draft.imagePrompt=this.value">
-      <button class="ghost" style="margin-top:8px" onclick="genImage()">🖼️ Générer l'image (OpenAI)</button>
+      <input class="fld" id="qedImgPrompt" placeholder="Sujet à illustrer (ex. « Paris », « Tour Eiffel »)" oninput="qedCtx.draft.imagePrompt=this.value">
+      <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">
+        <button class="cta" style="box-shadow:none;margin:0;flex:1;min-width:150px" onclick="findWikiImage()">🔍 Trouver une image (Wikipédia)</button>
+        <button class="ghost" style="margin:0" onclick="genImage()" title="Génère une image via OpenAI (payant)">🖼️ Générer (OpenAI)</button>
+      </div>
+      <p class="sub" style="margin-top:6px">Par défaut on cherche la <b>réponse</b> de la question. Gratuit, sans clé.</p>
+      <div id="imgWikiResults" class="picks"></div>
       <div id="imgIaMsg" class="msg"></div>
     </div>
     <div class="attach hidden" id="imgPrev"><img class="prev" id="imgPrevImg"><span class="sub" style="flex:1">Image ajoutée</span><button class="clr" type="button" onclick="clearMedia('image')">✕</button></div>
@@ -435,10 +460,14 @@
    ===================================================================== */
 const TEAM_COLORS=["var(--t1)","var(--t2)","var(--t3)","var(--t4)","var(--t5)","var(--t6)"];
 const DIFF_LABEL={1:"Facile",2:"Moyen",3:"Difficile",4:"Expert"};
+const DIFF_POINTS={1:2,2:5,3:10,4:20};
 const DIFF_COLOR={1:"#2dd36f",2:"#4361ee",3:"#fb8500",4:"#e5383b"};
 const TIER={1:{e:"🎈",l:"Faciles"},2:{e:"🎯",l:"Moyennes"},3:{e:"🧠",l:"Difficiles"},4:{e:"🔥",l:"Expert"}};
-const MODE_META={libre:{label:"Libre",icon:"🎲"},tour:{label:"Tour par tour",icon:"🔄"},buzzer:{label:"Buzzer",icon:"🔔"}};
-// Points = difficulté × poids du type. Poids à 1.0 → points purement liés à la difficulté.
+const MODE_META={
+  tour:{label:"Tour par tour",icon:"🔄",color:"#7209b7"},
+  pick:{label:"Au choix",icon:"🔢",color:"#4361ee"},
+  buzzer:{label:"Buzzer",icon:"🔔",color:"#fb8500"}
+};
 const TYPE_META={
   reveal:   {label:"Réponse libre", icon:"🎙️", weight:1},
   choix:    {label:"Choix unique",  icon:"🔘", weight:1},
@@ -451,17 +480,25 @@ const AI_MODELS={text:"gpt-4o-mini",image:"gpt-image-1",anthropic:"claude-haiku-
 // (image : passer à "gpt-image-2" selon la disponibilité de ton compte OpenAI)
 
 const SAMPLE={
- "titre":"Quiz de l'apéro",
- "questionnaires":[
-  {"titre":"Culture générale","categorie":"Culture G","icone":"🌍","mode":"libre","questions":[
-   {"difficulte":1,"type":"reveal","question":"Quelle est la capitale de l'Australie ?","reponse":"Canberra","explication":"Ni Sydney ni Melbourne."},
-   {"difficulte":2,"type":"choix","question":"Combien de côtés a un hexagone ?","options":["Cinq","Six","Sept","Huit"],"correct":1,"explication":"Comme « l'Hexagone »."},
-   {"difficulte":3,"type":"reveal","question":"En quelle année est tombé le mur de Berlin ?","reponse":"1989","explication":"Fin des années 80."}
+ "titre":"Soirée quiz",
+ "themes":[
+  {"titre":"Culture générale","questionnaires":[
+    {"titre":"Échauffement","mode":"tour","questions":[
+      {"difficulte":1,"type":"reveal","question":"Capitale de l'Australie ?","reponse":"Canberra","explication":"Ni Sydney ni Melbourne."},
+      {"difficulte":2,"type":"choix","question":"Combien de côtés a un hexagone ?","options":["Cinq","Six","Sept","Huit"],"correct":1,"explication":"Comme « l'Hexagone »."},
+      {"difficulte":3,"type":"reveal","question":"Année de la chute du mur de Berlin ?","reponse":"1989","explication":"Fin des années 80."}
+    ]},
+    {"titre":"Buzzer express","mode":"buzzer","chrono":15,"questions":[
+      {"difficulte":1,"type":"vraifaux","question":"La Terre tourne autour du Soleil.","correct":true,"explication":"Héliocentrisme."},
+      {"difficulte":2,"type":"reveal","question":"🎨🕰️🇪🇸","reponse":"Salvador Dalí","explication":"Montres molles."}
+    ]}
   ]},
-  {"titre":"Cinéma","categorie":"Cinéma","icone":"🎬","mode":"buzzer","questions":[
-   {"difficulte":1,"type":"choix","question":"Qui réalise « Star Wars » à l'origine ?","options":["Spielberg","George Lucas","Cameron","Nolan"],"correct":1,"explication":"Initiales G.L."},
-   {"difficulte":2,"type":"vraifaux","question":"« Parasite » a gagné l'Oscar du meilleur film en 2020.","correct":true,"explication":"Film de Bong Joon-ho."},
-   {"difficulte":3,"type":"reveal","question":"🎨🕰️🇪🇸 — quel peintre ?","reponse":"Salvador Dalí","explication":"Montres molles, La Persistance de la mémoire."}
+  {"titre":"Cinéma","questionnaires":[
+    {"titre":"Au choix","mode":"pick","questions":[
+      {"difficulte":1,"type":"choix","question":"Qui réalise « Star Wars » ?","options":["Spielberg","George Lucas","Cameron"],"correct":1,"explication":"1977."},
+      {"difficulte":2,"type":"reveal","question":"Personnage de DiCaprio dans « Titanic » ?","reponse":"Jack Dawson","explication":"« Tu me dessines ? »"},
+      {"difficulte":3,"type":"vraifaux","question":"« Parasite » a eu l'Oscar du meilleur film en 2020.","correct":true,"explication":"Bong Joon-ho."}
+    ]}
   ]}
  ]
 };
@@ -469,13 +506,13 @@ const SAMPLE={
 /* =====================================================================
    2. STATE + PERSISTANCE
    ===================================================================== */
-let theme=normalizeTheme(SAMPLE);      // thème courant (Créateur/Jouer)
+let quiz=normalizeQuiz(SAMPLE);
 let teams=[{name:"Équipe 1",score:0},{name:"Équipe 2",score:0}];
-let current=null;   // question ouverte : {qzi,qi,revealed,buzz,liveValue}
-let prog=null;      // progression : {qzi, order:[...], pos}
-let gameMode="libre", activeTeam=0, buzzerOn=false;
+let current=null;   // question ouverte : {ti,qzi,qi,revealed,buzz,liveValue}
+let prog=null;      // progression : {ti,qzi,order,pos,played}
+let gameMode="tour", activeTeam=0, buzzerOn=false;
 
-function saveGame(){try{localStorage.setItem("qp_state",JSON.stringify({theme,teams,prog,gameMode,activeTeam,inGame:true}));}catch(e){}}
+function saveGame(){try{localStorage.setItem("qp_state",JSON.stringify({quiz,teams,prog,gameMode,activeTeam,inGame:true}));}catch(e){}}
 function clearState(){try{localStorage.removeItem("qp_state");}catch(e){}}
 function readState(){try{return JSON.parse(localStorage.getItem("qp_state"));}catch(e){return null;}}
 
@@ -484,36 +521,45 @@ function readState(){try{return JSON.parse(localStorage.getItem("qp_state"));}ca
    ===================================================================== */
 function clone(o){return JSON.parse(JSON.stringify(o));}
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
-function ptsFor(q){const w=(TYPE_META[q.type]||TYPE_META.reveal).weight;return Math.round((q.points||(q.difficulte||1)*10)*w);}
+function ptsFor(q){const w=(TYPE_META[q.type]||TYPE_META.reveal).weight;return Math.round((q.points||DIFF_POINTS[q.difficulte]||DIFF_POINTS[1])*w);}
 function hasImage(q){return q.image||q.imageReponse;}
 function hasVideo(q){return q.video||q.youtube;}
-function totalQuestions(t){return (t.questionnaires||[]).reduce((n,q)=>n+(q.questions?q.questions.length:0),0);}
+function qzQuestions(qz){return qz.questions?qz.questions.length:0;}
+function themeQuestions(th){return (th.questionnaires||[]).reduce((n,qz)=>n+qzQuestions(qz),0);}
+function totalQuestions(q){return (q.themes||[]).reduce((n,th)=>n+themeQuestions(th),0);}
 
-// Normalise + migre v2/v3 (themes) → v4 (questionnaires). Rétro-compatible.
-function normalizeTheme(data){
+// Normalise + migre v2/v3/v4 vers v5 (Quiz → Thèmes → Questionnaires → Questions).
+function normalizeQuiz(data){
   const src=clone(data||{});
-  const out={titre:src.titre||"Mon thème",questionnaires:[]};
-  let list=[];
-  if(Array.isArray(src.questionnaires))list=src.questionnaires;           // v4
-  else if(Array.isArray(src.themes))list=src.themes.map(t=>({...t,titre:t.titre||t.nom,categorie:t.categorie||t.nom})); // v3
-  else if(Array.isArray(src.questions))list=[{titre:src.titre,questions:src.questions}]; // questionnaire nu
-  const defChrono=src.chrono!=null?parseInt(src.chrono)||0:0;
-  out.questionnaires=list.map(qz=>({
-    titre:qz.titre||qz.nom||"Questionnaire",
-    categorie:qz.categorie||qz.titre||qz.nom||"",
-    icone:qz.icone||"❓",
-    mode:MODE_META[qz.mode]?qz.mode:"libre",
-    chrono:qz.chrono!=null?(parseInt(qz.chrono)||0):defChrono,
-    questions:(qz.questions||[]).map(normQ)
-  }));
+  const out={titre:src.titre||"Mon quiz",themes:[]};
+  const isV5=Array.isArray(src.themes)&&src.themes[0]&&Array.isArray(src.themes[0].questionnaires);
+  if(isV5){
+    out.themes=src.themes.map(normTheme);
+  }else if(Array.isArray(src.questionnaires)){          // v4 : grouper par catégorie
+    const groups={},order=[];
+    src.questionnaires.forEach(qz=>{const k=qz.categorie||qz.titre||src.titre||"Thème";if(!groups[k]){groups[k]=[];order.push(k);}groups[k].push(qz);});
+    out.themes=order.map(k=>normTheme({titre:k,questionnaires:groups[k]}));
+  }else if(Array.isArray(src.themes)){                  // v2/v3 : themes = colonnes de questions
+    const defChrono=src.chrono!=null?parseInt(src.chrono)||0:0;
+    out.themes=src.themes.map(t=>normTheme({titre:t.titre||t.nom||"Thème",questionnaires:[
+      {titre:t.titre||t.nom||"Questionnaire",mode:t.mode,chrono:t.chrono!=null?t.chrono:defChrono,questions:t.questions}
+    ]}));
+  }else if(Array.isArray(src.questions)){               // questionnaire nu
+    out.themes=[normTheme({titre:src.titre||"Thème",questionnaires:[{titre:"Questionnaire",questions:src.questions}]})];
+  }
   return out;
+}
+function normTheme(t){return {titre:t.titre||t.nom||"Thème",questionnaires:(t.questionnaires||[]).map(normQz)};}
+function normQz(qz){
+  let mode=qz.mode==="libre"?"tour":qz.mode;   // « libre » supprimé → tour
+  if(!MODE_META[mode])mode="tour";
+  return {titre:qz.titre||qz.nom||"Questionnaire",mode,chrono:qz.chrono!=null?(parseInt(qz.chrono)||0):0,questions:(qz.questions||[]).map(normQ)};
 }
 function normQ(raw){
   const o=Object.assign({},raw);
   o.type=TYPE_META[o.type]?o.type:"reveal";
   o.difficulte=Math.min(4,Math.max(1,parseInt(o.difficulte)||1));
-  if(o.correct==null&&o.bonne!=null)o.correct=o.bonne;
-  delete o.bonne;
+  if(o.correct==null&&o.bonne!=null)o.correct=o.bonne;delete o.bonne;
   if(o.type==="choix"){o.options=o.options||[];if(Array.isArray(o.correct))o.correct=o.correct[0];o.correct=parseInt(o.correct)||0;}
   else if(o.type==="multi"){o.options=o.options||[];o.correct=Array.isArray(o.correct)?o.correct.map(Number):(o.correct!=null?[Number(o.correct)]:[]);}
   else if(o.type==="vraifaux"){o.correct=(o.correct===true||o.correct==="oui"||o.correct==="vrai"||o.correct==="true"||o.correct===1);}
@@ -525,51 +571,53 @@ function normQ(raw){
 /* =====================================================================
    4. VALIDATION + CHARGEMENT
    ===================================================================== */
-function validateTheme(t){
-  if(!t||!Array.isArray(t.questionnaires)||!t.questionnaires.length)return 'Il faut une liste "questionnaires" non vide.';
-  for(let i=0;i<t.questionnaires.length;i++){
-    const qz=t.questionnaires[i];
-    if(!Array.isArray(qz.questions)||!qz.questions.length)return 'Questionnaire "'+(qz.titre||i+1)+'" sans questions.';
-    for(let j=0;j<qz.questions.length;j++){
-      const q=qz.questions[j],w='Q'+(j+1)+' de "'+(qz.titre||i+1)+'"';
-      if(!q.question)return w+' : "question" requise.';
-      if(q.type==="reveal"||q.type==="texte"){if(!q.reponse)return w+' : "reponse" requise.';}
-      else if(q.type==="choix"||q.type==="multi"){
-        if(!Array.isArray(q.options)||q.options.length<2)return w+" : au moins 2 options.";
-        if(q.type==="choix"&&(q.correct<0||q.correct>=q.options.length))return w+" : bonne réponse invalide.";
-        if(q.type==="multi"&&!q.correct.length)return w+" : au moins une bonne réponse.";
+function validateQuiz(q){
+  if(!q||!Array.isArray(q.themes)||!q.themes.length)return 'Il faut une liste "themes" non vide.';
+  for(let i=0;i<q.themes.length;i++){
+    const th=q.themes[i];
+    if(!Array.isArray(th.questionnaires)||!th.questionnaires.length)return 'Thème "'+(th.titre||i+1)+'" sans questionnaire.';
+    for(let j=0;j<th.questionnaires.length;j++){
+      const qz=th.questionnaires[j];
+      if(!Array.isArray(qz.questions)||!qz.questions.length)return 'Questionnaire "'+(qz.titre||j+1)+'" sans question.';
+      for(let k=0;k<qz.questions.length;k++){
+        const qq=qz.questions[k],w='Q'+(k+1)+' de "'+(qz.titre||j+1)+'"';
+        if(!qq.question)return w+' : "question" requise.';
+        if(qq.type==="reveal"||qq.type==="texte"){if(!qq.reponse)return w+' : "reponse" requise.';}
+        else if(qq.type==="choix"||qq.type==="multi"){
+          if(!Array.isArray(qq.options)||qq.options.length<2)return w+" : au moins 2 options.";
+          if(qq.type==="choix"&&(qq.correct<0||qq.correct>=qq.options.length))return w+" : bonne réponse invalide.";
+          if(qq.type==="multi"&&!qq.correct.length)return w+" : au moins une bonne réponse.";
+        }else if(qq.type==="estimation"){if(isNaN(qq.valeur))return w+" : valeur numérique requise.";}
       }
-      else if(q.type==="estimation"){if(isNaN(q.valeur))return w+" : valeur numérique requise.";}
     }
   }
   return null;
 }
-// Point d'entrée unique : normalise → valide → applique.
-function applyTheme(data,opt){
+function applyQuiz(data,opt){
   opt=opt||{};
-  let norm;try{norm=normalizeTheme(data);}catch(e){norm=null;}
-  const err=norm?validateTheme(norm):"JSON invalide.";
+  let norm;try{norm=normalizeQuiz(data);}catch(e){norm=null;}
+  const err=norm?validateQuiz(norm):"JSON invalide.";
   if(err){if(opt.msgEl){opt.msgEl.className="msg err";opt.msgEl.textContent="❌ "+err;}return false;}
-  theme=norm;renderThemeInfo();
-  if(opt.msgEl){opt.msgEl.className="msg ok";opt.msgEl.textContent="✅ Thème « "+theme.titre+" » chargé ! ("+theme.questionnaires.length+" questionnaires)";}
+  quiz=norm;renderThemeInfo();
+  if(opt.msgEl){opt.msgEl.className="msg ok";opt.msgEl.textContent="✅ Quiz « "+quiz.titre+" » chargé ! ("+totalQuestions(quiz)+" questions)";}
   if(opt.onOk)opt.onOk();
   return true;
 }
 
 /* =====================================================================
-   5. ÉQUIPES + APERÇU THÈME (écran Jouer)
+   5. ÉQUIPES + APERÇU QUIZ (écran Jouer)
    ===================================================================== */
 function renderThemeInfo(){
   const c=document.getElementById("themeInfo");if(!c)return;
-  let html="<b style='font-size:17px;color:var(--ink)'>"+esc(theme.titre)+"</b><br>"+
-    theme.questionnaires.length+" questionnaires · "+totalQuestions(theme)+" questions";
-  html+="<div style='margin-top:8px'>";
-  theme.questionnaires.forEach(qz=>{
-    html+="<div class='qz-info'><div class='emo'>"+(qz.icone||"❓")+"</div><div class='info'><b>"+esc(qz.titre)+"</b>"+
-      "<span class='badge cat'>"+esc(qz.categorie||"")+"</span><span class='badge mode'>"+MODE_META[qz.mode].icon+" "+MODE_META[qz.mode].label+"</span>"+
-      "<div class='sub'>"+qz.questions.length+" questions"+(qz.chrono?" · ⏱️ "+qz.chrono+"s":"")+"</div></div></div>";
+  let html="<b style='font-size:17px;color:var(--ink)'>"+esc(quiz.titre)+"</b><br>"+
+    quiz.themes.length+" thèmes · "+totalQuestions(quiz)+" questions";
+  quiz.themes.forEach(th=>{
+    html+="<div class='theme-title'>📗 "+esc(th.titre)+" <span class='sub'>("+themeQuestions(th)+" q)</span></div>";
+    th.questionnaires.forEach(qz=>{
+      html+="<div class='qz-info'><div class='info'><b>"+esc(qz.titre)+"</b><span class='badge mode'>"+MODE_META[qz.mode].icon+" "+MODE_META[qz.mode].label+"</span>"+
+        "<div class='sub'>"+qz.questions.length+" questions"+(qz.chrono?" · ⏱️ "+qz.chrono+"s":"")+"</div></div></div>";
+    });
   });
-  html+="</div>";
   c.innerHTML=html;
 }
 function renderTeams(){
@@ -588,61 +636,80 @@ function removeTeam(i){teams.splice(i,1);renderTeams();}
 /* =====================================================================
    6. MÉDIAS
    ===================================================================== */
-function safeUrl(u){
-  u=String(u||"").trim();
-  if(/^(https?:|data:|blob:)/i.test(u))return u;
-  if(/^[\w.\-/]+$/.test(u))return u;
-  return "";
-}
-function ytId(u){
-  u=String(u||"").trim();
-  if(/^[\w-]{11}$/.test(u))return u;
-  const m=u.match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([\w-]{11})/);
-  return m?m[1]:"";
-}
+function safeUrl(u){u=String(u||"").trim();if(/^(https?:|data:|blob:)/i.test(u))return u;if(/^[\w.\-/]+$/.test(u))return u;return "";}
+function ytId(u){u=String(u||"").trim();if(/^[\w-]{11}$/.test(u))return u;const m=u.match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([\w-]{11})/);return m?m[1]:"";}
 function mediaHTML(q){
   let h="";
   const im=safeUrl(q.image);   if(q.image&&im)h+='<img src="'+esc(im)+'" alt="">';
   const so=safeUrl(q.son);     if(q.son&&so)h+='<audio controls src="'+esc(so)+'"></audio>';
   const vi=safeUrl(q.video);   if(q.video&&vi)h+='<video controls src="'+esc(vi)+'"></video>';
-  if(q.youtube){const id=ytId(q.youtube);if(id){
-    let src='https://www.youtube.com/embed/'+id+'?rel=0';
-    if(q.ytStart)src+='&start='+parseInt(q.ytStart);
-    if(q.ytEnd)src+='&end='+parseInt(q.ytEnd);
-    h+='<div class="yt"><iframe src="'+esc(src)+'" allow="autoplay; encrypted-media" allowfullscreen frameborder="0"></iframe></div>';
-  }}
+  if(q.youtube){const id=ytId(q.youtube);if(id){let src='https://www.youtube.com/embed/'+id+'?rel=0';if(q.ytStart)src+='&start='+parseInt(q.ytStart);if(q.ytEnd)src+='&end='+parseInt(q.ytEnd);h+='<div class="yt"><iframe src="'+esc(src)+'" allow="autoplay; encrypted-media" allowfullscreen frameborder="0"></iframe></div>';}}
   const li=safeUrl(q.lien);    if(q.lien&&li)h+='<a class="qlink" href="'+esc(li)+'" target="_blank" rel="noopener">🔗 Ouvrir le lien</a>';
   return h;
 }
 
 /* =====================================================================
-   7. MODE JOUER — déroulé linéaire par difficulté
+   7. MODE JOUER — thèmes → questionnaires → questions
    ===================================================================== */
-function cur(){return theme.questionnaires[current.qzi].questions[current.qi];}
-function orderFor(qzi){
-  const qs=theme.questionnaires[qzi].questions;
-  return qs.map((q,i)=>i).sort((a,b)=>(qs[a].difficulte||1)-(qs[b].difficulte||1));
-}
+function curQz(){return quiz.themes[prog.ti].questionnaires[prog.qzi];}
+function cur(){return quiz.themes[current.ti].questionnaires[current.qzi].questions[current.qi];}
+function orderFor(ti,qzi){const qs=quiz.themes[ti].questionnaires[qzi].questions;return qs.map((q,i)=>i).sort((a,b)=>(qs[a].difficulte||1)-(qs[b].difficulte||1));}
 function startPlay(){
-  const playable=theme.questionnaires.filter(qz=>qz.questions.length);
-  if(!playable.length){alert("Ce thème n'a aucune question.");return;}
+  if(!totalQuestions(quiz)){alert("Ce quiz n'a aucune question.");return;}
   teams.forEach(t=>t.score=0);activeTeam=0;
-  prog={qzi:0,order:orderFor(0),pos:0};
-  show("game");openCurrent();
+  prog={ti:0,qzi:0};show("game");enterQuestionnaire();
 }
-function openCurrent(){
-  const qz=theme.questionnaires[prog.qzi];
-  current={qzi:prog.qzi,qi:prog.order[prog.pos],revealed:false,buzz:null,liveValue:null};
-  gameMode=qz.mode||"libre";buzzerOn=(gameMode==="buzzer");
-  const q=cur();
+function enterQuestionnaire(){
+  const qz=curQz();gameMode=qz.mode;buzzerOn=(gameMode==="buzzer");
+  if(gameMode==="pick"){prog.played=[];showPickBoard();}
+  else{prog.order=orderFor(prog.ti,prog.qzi);prog.pos=0;openQ(prog.order[0]);}
+  saveGame();
+}
+function nextQuestionnaire(){
+  prog.qzi++;
+  while(true){
+    if(prog.qzi>=quiz.themes[prog.ti].questionnaires.length){prog.ti++;prog.qzi=0;}
+    if(prog.ti>=quiz.themes.length){endGame();return;}
+    if(quiz.themes[prog.ti].questionnaires[prog.qzi].questions.length)break;
+    prog.qzi++;
+  }
+  enterQuestionnaire();
+}
+function renderModeBadge(extra){
+  const mb=document.getElementById("modeBadge"),m=MODE_META[gameMode];
+  mb.style.background=m.color;mb.textContent=m.icon+" Mode "+m.label+(extra?" — "+extra:"");
+}
+function setHead(){
   document.getElementById("playHead").innerHTML=
-    "Questionnaire "+(prog.qzi+1)+"/"+theme.questionnaires.length+
-    " · "+(qz.icone||"")+" <span class='cat'>"+esc(qz.categorie||qz.titre)+"</span>"+
-    " · "+TIER[q.difficulte].e+" "+TIER[q.difficulte].l+
-    " · "+MODE_META[gameMode].icon+" "+MODE_META[gameMode].label;
+    "Thème "+(prog.ti+1)+"/"+quiz.themes.length+" · <span class='cat'>"+esc(quiz.themes[prog.ti].titre)+"</span>"+
+    " · Q"+(prog.qzi+1)+"/"+quiz.themes[prog.ti].questionnaires.length;
+}
+/* ----- mode « au choix » : grille de numéros ----- */
+function showPickBoard(){
+  document.getElementById("qcard").classList.add("hidden");
+  document.getElementById("pickBoard").classList.remove("hidden");
+  document.getElementById("awardZone").classList.add("hidden");
+  clearTimer();renderScore();setHead();
+  renderModeBadge(teams[activeTeam].name+" — choisis un numéro");
+  document.getElementById("pickTitle").textContent="🔢 "+curQz().titre+" — "+teams[activeTeam].name+" choisit une question";
+  const grid=document.getElementById("pickGrid");grid.innerHTML="";
+  curQz().questions.forEach((q,i)=>{
+    const done=prog.played.includes(i);
+    const b=document.createElement("button");b.className="picktile"+(done?" done":"");
+    b.innerHTML=done?"✓":((i+1)+'<span class="pt">'+ptsFor(q)+' pts</span>');
+    if(!done)b.onclick=()=>pickQuestion(i);
+    grid.appendChild(b);
+  });
+}
+function pickQuestion(i){prog.played.push(i);document.getElementById("pickBoard").classList.add("hidden");document.getElementById("qcard").classList.remove("hidden");openQ(i);}
+/* ----- ouverture d'une question ----- */
+function openQ(qi){
+  const qz=curQz();
+  current={ti:prog.ti,qzi:prog.qzi,qi,revealed:false,buzz:null,liveValue:null};
+  const q=cur();setHead();
   document.getElementById("qMeta").textContent=qz.titre+" · "+DIFF_LABEL[q.difficulte]+" · "+TYPE_META[q.type].label;
   document.getElementById("qPts").textContent=ptsFor(q)+" pts";
-  document.getElementById("qText").textContent=q.question;
+  const qt=document.getElementById("qText");qt.textContent=q.question;qt.classList.toggle("emoji",isEmojiQuestion(q.question));
   document.getElementById("qMedia").innerHTML=mediaHTML(q);
   renderInteract(q);
   const hb=document.getElementById("hintBox");hb.classList.add("hidden");hb.textContent="";
@@ -651,33 +718,31 @@ function openCurrent(){
   const hintBtn=document.getElementById("hintBtn");
   if(q.indice){hintBtn.classList.remove("hidden");hintBtn.disabled=false;hintBtn.style.opacity=1;}else hintBtn.classList.add("hidden");
   document.getElementById("revealBtn").classList.remove("hidden");
-  const bn=document.getElementById("buzzBanner");
-  if(gameMode==="tour"){bn.textContent="🔄 Au tour de "+teams[activeTeam].name;bn.classList.remove("hidden");}
-  else if(gameMode==="buzzer"){bn.textContent="🔔 Buzzez ! (touches 1 à "+teams.length+")";bn.classList.remove("hidden");}
-  else bn.classList.add("hidden");
-  setupTimer(q);
-  renderScore();
+  if(gameMode==="buzzer")renderModeBadge("Buzzez ! (touches 1 à "+teams.length+")");
+  else renderModeBadge("Au tour de "+teams[activeTeam].name);
+  setupTimer(q);renderScore();
 }
+function isEmojiQuestion(s){return s&&!/[0-9a-zA-ZÀ-ÖØ-öø-ÿ]/.test(s);}
 function renderInteract(q){
   const box=document.getElementById("qInteract");box.innerHTML="";
   if(q.type==="choix"||q.type==="multi"){
-    (q.options||[]).forEach((op,i)=>{
-      const b=document.createElement("button");b.className="opt";b.dataset.i=i;b.disabled=true;
-      b.innerHTML='<span class="optk">'+String.fromCharCode(65+i)+'</span><span>'+esc(op)+'</span>';
-      box.appendChild(b);
-    });
+    (q.options||[]).forEach((op,i)=>{const b=document.createElement("button");b.className="opt";b.dataset.i=i;b.innerHTML='<span class="optk">'+String.fromCharCode(65+i)+'</span><span>'+esc(op)+'</span>';b.onclick=()=>pickOption(b);box.appendChild(b);});
   }else if(q.type==="vraifaux"){
-    [["Vrai / Oui","true"],["Faux / Non","false"]].forEach(([lbl,vv])=>{
-      const b=document.createElement("button");b.className="opt vf";b.dataset.v=vv;b.disabled=true;b.textContent=lbl;box.appendChild(b);
-    });
+    [["Vrai / Oui","true"],["Faux / Non","false"]].forEach(([lbl,vv])=>{const b=document.createElement("button");b.className="opt vf";b.dataset.v=vv;b.textContent=lbl;b.onclick=()=>pickOption(b);box.appendChild(b);});
   }else if(q.type==="estimation"){
     box.innerHTML='<div class="sub" style="text-align:center">🔢 Estimation — la réponse la plus proche marque'+(q.tolerance?(' (tolérance ±'+q.tolerance+')'):'')+'.</div>';
   }
 }
-function showHint(){
-  const q=cur();const hb=document.getElementById("hintBox");hb.textContent="💡 "+q.indice;hb.classList.remove("hidden");
-  const b=document.getElementById("hintBtn");b.disabled=true;b.style.opacity=.5;
+function pickOption(btn){
+  if(current.revealed)return;
+  const q=cur();revealAnswer();btn.classList.add("chosen");
+  let ok=false;
+  if(q.type==="choix")ok=(+btn.dataset.i===q.correct);
+  else if(q.type==="multi")ok=new Set(q.correct||[]).has(+btn.dataset.i);
+  else if(q.type==="vraifaux")ok=((btn.dataset.v==="true")===q.correct);
+  if(!ok){btn.classList.remove("dim");btn.classList.add("wrong");}
 }
+function showHint(){const q=cur();const hb=document.getElementById("hintBox");hb.textContent="💡 "+q.indice;hb.classList.remove("hidden");const b=document.getElementById("hintBtn");b.disabled=true;b.style.opacity=.5;}
 function answerText(q){
   if(q.type==="choix")return q.options[q.correct];
   if(q.type==="multi")return (q.correct||[]).map(i=>q.options[i]).join(", ");
@@ -691,16 +756,12 @@ function revealAnswer(){
   if(q.type==="choix")box.querySelectorAll(".opt").forEach(b=>{(+b.dataset.i===q.correct)?b.classList.add("correct"):b.classList.add("dim");});
   else if(q.type==="multi"){const set=new Set(q.correct||[]);box.querySelectorAll(".opt").forEach(b=>{set.has(+b.dataset.i)?b.classList.add("correct"):b.classList.add("dim");});}
   else if(q.type==="vraifaux")box.querySelectorAll(".opt").forEach(b=>{((b.dataset.v==="true")===q.correct)?b.classList.add("correct"):b.classList.add("dim");});
-  const ab=document.getElementById("answerBox");
-  const ansImg=safeUrl(q.imageReponse);
-  ab.innerHTML="✅ "+esc(answerText(q))+
-    (q.explication?'<span class="expl">'+esc(q.explication)+'</span>':'')+
-    (q.imageReponse&&ansImg?'<img src="'+esc(ansImg)+'" alt="">':'');
+  const ab=document.getElementById("answerBox"),ansImg=safeUrl(q.imageReponse);
+  ab.innerHTML="✅ "+esc(answerText(q))+(q.explication?'<span class="expl">'+esc(q.explication)+'</span>':'')+(q.imageReponse&&ansImg?'<img src="'+esc(ansImg)+'" alt="">':'');
   ab.classList.remove("hidden");
   document.getElementById("revealBtn").classList.add("hidden");
   document.getElementById("hintBtn").classList.add("hidden");
-  buildAwardGrid(q);
-  document.getElementById("awardZone").classList.remove("hidden");
+  buildAwardGrid(q);document.getElementById("awardZone").classList.remove("hidden");
 }
 
 /* =====================================================================
@@ -708,62 +769,47 @@ function revealAnswer(){
    ===================================================================== */
 let timerId=null;
 function clearTimer(){if(timerId){clearInterval(timerId);timerId=null;}}
-function updateTimerUI(left,dur,val){
-  document.getElementById("timerBar").style.width=(Math.max(0,left)/dur*100)+"%";
-  document.getElementById("timerNum").textContent=Math.ceil(Math.max(0,left))+"s · "+val+" pts";
-}
+function updateTimerUI(left,dur,val){document.getElementById("timerBar").style.width=(Math.max(0,left)/dur*100)+"%";document.getElementById("timerNum").textContent=Math.ceil(Math.max(0,left))+"s · "+val+" pts";}
 function setupTimer(q){
   clearTimer();
-  const qz=theme.questionnaires[current.qzi];
-  const dur=q.chrono!=null?q.chrono:(qz.chrono||0);
-  const wrap=document.getElementById("timerWrap");
+  const dur=q.chrono!=null?q.chrono:(curQz().chrono||0),wrap=document.getElementById("timerWrap");
   if(!dur||dur<=0){wrap.classList.add("hidden");current.liveValue=null;return;}
   wrap.classList.remove("hidden");
   const base=ptsFor(q);let left=dur;current.liveValue=base;updateTimerUI(left,dur,base);
-  timerId=setInterval(()=>{
-    left-=0.1;if(left<=0){left=0;clearTimer();}
-    const frac=left/dur;current.liveValue=Math.round(base*(0.5+0.5*frac));
-    updateTimerUI(left,dur,current.liveValue);
-  },100);
+  timerId=setInterval(()=>{left-=0.1;if(left<=0){left=0;clearTimer();}const frac=left/dur;current.liveValue=Math.round(base*(0.5+0.5*frac));updateTimerUI(left,dur,current.liveValue);},100);
 }
 function currentValue(q){return current.liveValue!=null?current.liveValue:ptsFor(q);}
 document.addEventListener("keydown",e=>{
   if(document.getElementById("game").classList.contains("hidden"))return;
   if(!buzzerOn||!current||current.revealed||current.buzz!=null)return;
   const n=parseInt(e.key);
-  if(n>=1&&n<=teams.length){
-    current.buzz=n-1;clearTimer();
-    const bn=document.getElementById("buzzBanner");bn.textContent="🔔 "+teams[n-1].name+" a buzzé en premier !";bn.classList.remove("hidden");
-  }
+  if(n>=1&&n<=teams.length){current.buzz=n-1;clearTimer();renderModeBadge(teams[n-1].name+" a buzzé en premier !");}
 });
 
 /* =====================================================================
-   9. SCORING (attribution) + progression
+   9. SCORING + progression
    ===================================================================== */
 function buildAwardGrid(q){
   const grid=document.getElementById("awardGrid");grid.innerHTML="";
   const val=currentValue(q);
   if(q.type==="estimation"){
     document.getElementById("awardTitle").textContent="Saisir les estimations (le plus proche gagne)";
-    teams.forEach((t,i)=>{
-      const row=document.createElement("div");row.className="est-row";
-      row.innerHTML='<span class="swatch" style="background:'+TEAM_COLORS[i%6]+'"></span><span class="est-name">'+esc(t.name)+'</span>';
-      const inp=document.createElement("input");inp.type="number";inp.className="fld est-in";inp.dataset.i=i;inp.placeholder="?";
-      row.appendChild(inp);grid.appendChild(row);
-    });
-    const btn=document.createElement("button");btn.className="award-calc";btn.textContent="🎯 Attribuer au plus proche (+"+val+")";
-    btn.onclick=()=>awardClosest(q,val);grid.appendChild(btn);
+    teams.forEach((t,i)=>{const row=document.createElement("div");row.className="est-row";row.innerHTML='<span class="swatch" style="background:'+TEAM_COLORS[i%6]+'"></span><span class="est-name">'+esc(t.name)+'</span>';const inp=document.createElement("input");inp.type="number";inp.className="fld est-in";inp.dataset.i=i;inp.placeholder="?";row.appendChild(inp);grid.appendChild(row);});
+    const btn=document.createElement("button");btn.className="award-calc";btn.textContent="🎯 Attribuer au plus proche (+"+val+")";btn.onclick=()=>awardClosest(q,val);grid.appendChild(btn);
     const none=document.createElement("button");none.className="award none";none.textContent="Personne / passer";none.onclick=()=>award(-1);grid.appendChild(none);
     return;
   }
+  // Tour par tour & Au choix : seule l'équipe active joue → choix ciblé.
+  if(gameMode==="tour"||gameMode==="pick"){
+    document.getElementById("awardTitle").textContent="Équipe « "+teams[activeTeam].name+" » — a-t-elle trouvé ?";
+    const yes=document.createElement("button");yes.className="award";yes.style.setProperty("--c",TEAM_COLORS[activeTeam%6]);yes.style.gridColumn="1/-1";
+    yes.textContent="✅ Oui  +"+val+" · "+teams[activeTeam].name;yes.onclick=()=>award(activeTeam);grid.appendChild(yes);
+    const no=document.createElement("button");no.className="award none";no.textContent="❌ Non / raté";no.onclick=()=>award(-1);grid.appendChild(no);
+    return;
+  }
+  // Buzzer : toutes les équipes, celle qui a buzzé est pré-sélectionnée.
   document.getElementById("awardTitle").textContent="Qui remporte les points ?";
-  const pre=current.buzz!=null?current.buzz:(gameMode==="tour"?activeTeam:null);
-  teams.forEach((t,i)=>{
-    const btn=document.createElement("button");btn.className="award";btn.style.setProperty("--c",TEAM_COLORS[i%6]);
-    btn.textContent="+"+val+" · "+t.name;btn.onclick=()=>award(i);
-    if(pre===i)btn.classList.add("buzzed");
-    grid.appendChild(btn);
-  });
+  teams.forEach((t,i)=>{const btn=document.createElement("button");btn.className="award";btn.style.setProperty("--c",TEAM_COLORS[i%6]);btn.textContent="+"+val+" · "+t.name;btn.onclick=()=>award(i);if(current.buzz===i)btn.classList.add("buzzed");grid.appendChild(btn);});
   const none=document.createElement("button");none.className="award none";none.textContent="Personne / passer";none.onclick=()=>award(-1);grid.appendChild(none);
 }
 function award(i){const q=cur();if(i>=0)teams[i].score+=currentValue(q);advancePlay();}
@@ -775,26 +821,27 @@ function awardClosest(q,val){
   inputs.filter(x=>Math.abs(x.v-q.valeur)===best&&Math.abs(x.v-q.valeur)<=tol).forEach(w=>teams[w.i].score+=val);
   advancePlay();
 }
-function skipQuestion(){clearTimer();advancePlay();}
+function skipQuestion(){
+  clearTimer();
+  if(gameMode==="pick"&&!document.getElementById("pickBoard").classList.contains("hidden")){nextQuestionnaire();saveGame();return;}
+  advancePlay();
+}
 function advancePlay(){
   clearTimer();
-  if(gameMode==="tour")activeTeam=(activeTeam+1)%teams.length;
-  prog.pos++;
-  while(prog.pos>=prog.order.length){
-    prog.qzi++;
-    if(prog.qzi>=theme.questionnaires.length){saveGame();endGame();return;}
-    prog.order=orderFor(prog.qzi);prog.pos=0;
-    if(!prog.order.length)continue;
+  if(gameMode==="tour"||gameMode==="pick")activeTeam=(activeTeam+1)%teams.length;
+  if(gameMode==="pick"){
+    if(prog.played.length>=curQz().questions.length)nextQuestionnaire();
+    else showPickBoard();
+  }else{
+    prog.pos++;
+    if(prog.pos>=prog.order.length)nextQuestionnaire();
+    else openQ(prog.order[prog.pos]);
   }
-  saveGame();openCurrent();
+  saveGame();
 }
 function renderScore(){
   const c=document.getElementById("scorebar");c.innerHTML="";
-  teams.forEach((t,i)=>{
-    const chip=document.createElement("div");chip.className="score-chip";chip.style.setProperty("--c",TEAM_COLORS[i%6]);
-    if(gameMode==="tour"&&i===activeTeam)chip.classList.add("active");
-    chip.innerHTML='<div class="n">'+esc(t.name)+'</div><div class="p">'+t.score+'</div>';c.appendChild(chip);
-  });
+  teams.forEach((t,i)=>{const chip=document.createElement("div");chip.className="score-chip";chip.style.setProperty("--c",TEAM_COLORS[i%6]);if((gameMode==="tour"||gameMode==="pick")&&i===activeTeam)chip.classList.add("active");chip.innerHTML='<div class="n">'+esc(t.name)+'</div><div class="p">'+t.score+'</div>';c.appendChild(chip);});
 }
 
 /* =====================================================================
@@ -805,8 +852,7 @@ function endGame(){
   const sorted=teams.map((t,i)=>({...t,c:TEAM_COLORS[i%6]})).sort((a,b)=>b.score-a.score);
   document.getElementById("winName").textContent=sorted[0].name+" — "+sorted[0].score+" pts";
   const medals=["🥇","🥈","🥉"];
-  document.getElementById("ranking").innerHTML=sorted.map((t,i)=>
-   '<div class="rank" style="border-left:6px solid '+t.c+'"><span><span class="medal">'+(medals[i]||"·")+'</span>'+esc(t.name)+'</span><span>'+t.score+' pts</span></div>').join("");
+  document.getElementById("ranking").innerHTML=sorted.map((t,i)=>'<div class="rank" style="border-left:6px solid '+t.c+'"><span><span class="medal">'+(medals[i]||"·")+'</span>'+esc(t.name)+'</span><span>'+t.score+' pts</span></div>').join("");
   show("winner");
 }
 
@@ -815,73 +861,67 @@ function endGame(){
    ===================================================================== */
 function showImport(){document.getElementById("importOverlay").classList.remove("hidden");}
 function hideImport(){document.getElementById("importOverlay").classList.add("hidden");}
-function loadFromInput(){parseTheme(document.getElementById("jsonInput").value);}
-function loadFromFile(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{document.getElementById("jsonInput").value=r.result;parseTheme(r.result);};r.readAsText(f);}
-function parseTheme(txt){
-  const msg=document.getElementById("importMsg");
-  let data;try{data=JSON.parse(txt);}catch(e){msg.className="msg err";msg.textContent="❌ JSON invalide : "+e.message;return;}
-  applyTheme(data,{msgEl:msg,onOk:()=>setTimeout(hideImport,900)});
-}
+function loadFromInput(){parseQuizText(document.getElementById("jsonInput").value);}
+function loadFromFile(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{document.getElementById("jsonInput").value=r.result;parseQuizText(r.result);};r.readAsText(f);}
+function parseQuizText(txt){const msg=document.getElementById("importMsg");let data;try{data=JSON.parse(txt);}catch(e){msg.className="msg err";msg.textContent="❌ JSON invalide : "+e.message;return;}applyQuiz(data,{msgEl:msg,onOk:()=>setTimeout(hideImport,900)});}
 
 /* =====================================================================
-   12. CRÉATEUR — thème → questionnaires → questions
+   12. CRÉATEUR — quiz → thèmes → questionnaires → questions
    ===================================================================== */
-let edTheme={titre:"",questionnaires:[]};
-let qedCtx=null; // {qzi, qi(-1=new), draft}
-
-function openCreator(){
-  edTheme=clone(theme);
-  document.getElementById("czTitle").value=edTheme.titre||"";
-  document.getElementById("czMsg").textContent="";
-  renderCreator();show("creator");
-}
+let edQuiz={titre:"",themes:[]};
+let qedCtx=null; // {ti, qzi, qi(-1=new), draft}
 function el(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e;}
+
+function openCreator(){edQuiz=clone(quiz);document.getElementById("czTitle").value=edQuiz.titre||"";document.getElementById("czMsg").textContent="";renderCreator();show("creator");}
 function renderCreator(){
+  document.getElementById("czCount").textContent=totalQuestions(edQuiz)+" questions au total";
   const c=document.getElementById("czList");c.innerHTML="";
-  edTheme.questionnaires.forEach((qz,qzi)=>{
-    const box=el("div","ed-qz");
-    // en-tête : icône + titre + supprimer
-    box.innerHTML='<div class="thead">'+
-      '<input class="fld emoji-in" value="'+esc(qz.icone||"")+'" placeholder="🎬" maxlength="2" oninput="edTheme.questionnaires['+qzi+'].icone=this.value">'+
-      '<input class="fld" value="'+esc(qz.titre||"")+'" placeholder="Titre du questionnaire" oninput="edTheme.questionnaires['+qzi+'].titre=this.value">'+
-      '<button class="icon-btn" onclick="czDelQuestionnaire('+qzi+')">✕</button></div>'+
-      '<div class="row2"><input class="fld" value="'+esc(qz.categorie||"")+'" placeholder="Catégorie" oninput="edTheme.questionnaires['+qzi+'].categorie=this.value">'+
-      '<input class="fld" type="number" min="0" value="'+(qz.chrono||0)+'" placeholder="Chrono (s)" oninput="edTheme.questionnaires['+qzi+'].chrono=parseInt(this.value)||0"></div>';
-    // sélecteur de mode (imposé aux joueurs)
-    const modeLbl=el("label","lbl","Mode de jeu (imposé aux joueurs)");box.appendChild(modeLbl);
-    const seg=el("div","seg");
-    ["libre","tour","buzzer"].forEach(m=>{
-      const b=el("button",qz.mode===m?"on":"",MODE_META[m].icon+" "+MODE_META[m].label);b.type="button";
-      b.onclick=()=>{edTheme.questionnaires[qzi].mode=m;renderCreator();};seg.appendChild(b);
-    });
-    box.appendChild(seg);
-    // liste des questions
-    qz.questions.forEach((q,qi)=>{
-      const m=(hasImage(q)?'🖼️':'')+(q.son?'🔊':'')+(hasVideo(q)?'🎬':'');
-      const ty=q.type&&q.type!=="reveal"?TYPE_META[q.type].icon:'🎙️';
-      const row=el("div","ed-q");
-      row.innerHTML='<span class="pip" style="background:'+DIFF_COLOR[q.difficulte||1]+'">'+ptsFor(q)+'</span>'+
-        '<span class="qt">'+ty+' '+esc(q.question||"(vide)")+'</span><span class="qm">'+m+'</span>'+
-        '<button class="mini" onclick="openQed('+qzi+','+qi+')">✎</button>'+
-        '<button class="mini del" onclick="czDelQ('+qzi+','+qi+')">✕</button>';
-      box.appendChild(row);
-    });
-    const add=el("button","ghost","＋ Ajouter une question");add.style.marginTop="6px";add.onclick=()=>openQed(qzi,-1);box.appendChild(add);
-    c.appendChild(box);
+  edQuiz.themes.forEach((th,ti)=>{
+    const tbox=el("div","ed-theme");
+    const thead=el("div","thead");
+    const tin=el("input","fld");tin.value=th.titre||"";tin.placeholder="Nom du thème (ex : Histoire des samouraïs)";tin.oninput=()=>th.titre=tin.value;
+    const tdel=el("button","icon-btn","✕");tdel.onclick=()=>{if(confirm("Supprimer ce thème ?")){edQuiz.themes.splice(ti,1);renderCreator();}};
+    thead.appendChild(tin);thead.appendChild(tdel);tbox.appendChild(thead);
+    tbox.appendChild(el("div","sub",themeQuestions(th)+" questions dans ce thème"));
+    th.questionnaires.forEach((qz,qzi)=>tbox.appendChild(renderQzEditor(ti,th,qzi,qz)));
+    const addQz=el("button","ghost","＋ Ajouter un questionnaire");addQz.style.marginTop="8px";addQz.onclick=()=>{th.questionnaires.push({titre:"",mode:"tour",chrono:0,questions:[]});renderCreator();};
+    tbox.appendChild(addQz);
+    c.appendChild(tbox);
   });
 }
-function czAddQuestionnaire(){edTheme.questionnaires.push({titre:"",categorie:"",icone:"❓",mode:"libre",chrono:0,questions:[]});renderCreator();}
-function czDelQuestionnaire(qzi){if(confirm("Supprimer ce questionnaire ?")){edTheme.questionnaires.splice(qzi,1);renderCreator();}}
-function czDelQ(qzi,qi){edTheme.questionnaires[qzi].questions.splice(qi,1);renderCreator();}
+function renderQzEditor(ti,th,qzi,qz){
+  const box=el("div","ed-qz");
+  const head=el("div","thead");
+  const tin=el("input","fld");tin.value=qz.titre||"";tin.placeholder="Titre du questionnaire";tin.oninput=()=>qz.titre=tin.value;
+  const del=el("button","icon-btn","✕");del.onclick=()=>{th.questionnaires.splice(qzi,1);renderCreator();};
+  head.appendChild(tin);head.appendChild(del);box.appendChild(head);
+  box.appendChild(el("label","lbl","Mode (imposé aux joueurs)"));
+  const seg=el("div","seg wrap");
+  ["tour","pick","buzzer"].forEach(m=>{const b=el("button",qz.mode===m?"on":"",MODE_META[m].icon+" "+MODE_META[m].label);b.type="button";b.onclick=()=>{qz.mode=m;renderCreator();};seg.appendChild(b);});
+  box.appendChild(seg);
+  const cw=el("div");cw.appendChild(el("label","lbl","Chrono par question (s, 0 = off)"));
+  const ci=el("input","fld");ci.type="number";ci.min="0";ci.value=qz.chrono||0;ci.oninput=()=>qz.chrono=parseInt(ci.value)||0;cw.appendChild(ci);box.appendChild(cw);
+  qz.questions.forEach((q,qi)=>{
+    const m=(hasImage(q)?'🖼️':'')+(q.son?'🔊':'')+(hasVideo(q)?'🎬':'');
+    const row=el("div","ed-q");
+    row.innerHTML='<span class="pip" style="background:'+DIFF_COLOR[q.difficulte||1]+'">'+ptsFor(q)+'</span><span class="qt">'+TYPE_META[q.type||'reveal'].icon+' '+esc(q.question||"(vide)")+'</span><span>'+m+'</span>';
+    const edit=el("button","mini","✎");edit.onclick=()=>openQed(ti,qzi,qi);
+    const dq=el("button","mini del","✕");dq.onclick=()=>{qz.questions.splice(qi,1);renderCreator();};
+    row.appendChild(edit);row.appendChild(dq);box.appendChild(row);
+  });
+  const addq=el("button","ghost","＋ Ajouter une question");addq.style.marginTop="6px";addq.onclick=()=>openQed(ti,qzi,-1);box.appendChild(addq);
+  return box;
+}
+function czAddTheme(){edQuiz.themes.push({titre:"",questionnaires:[{titre:"Questionnaire 1",mode:"tour",chrono:0,questions:[]}]});renderCreator();}
 
-/* ----- éditeur de question (adaptatif au type) ----- */
+/* ----- éditeur de question ----- */
 function field(label,control){const w=el("div");w.appendChild(el("label","lbl",label));w.appendChild(control);return w;}
 function inputEl(val,on){const i=el("input","fld");i.value=val||"";i.oninput=()=>on(i.value);return i;}
 function numEl(val,on){const i=el("input","fld");i.type="number";i.value=(val!=null&&!isNaN(val))?val:"";i.oninput=()=>on(i.value===""?null:parseFloat(i.value));return i;}
 const QED_TYPES=["reveal","choix","multi","vraifaux","texte","estimation"];
-function openQed(qzi,qi){
-  const src=qi>=0?edTheme.questionnaires[qzi].questions[qi]:{type:"reveal",difficulte:1,question:"",reponse:"",indice:""};
-  qedCtx={qzi,qi,draft:clone(src)};
+function openQed(ti,qzi,qi){
+  const src=qi>=0?edQuiz.themes[ti].questionnaires[qzi].questions[qi]:{type:"reveal",difficulte:1,question:"",reponse:"",indice:""};
+  qedCtx={ti,qzi,qi,draft:clone(src)};
   const d=qedCtx.draft;if(!d.type)d.type="reveal";
   document.getElementById("qedTitle").textContent=qi>=0?"Modifier la question":"Nouvelle question";
   document.getElementById("qedDiff").value=String(d.difficulte||1);
@@ -898,13 +938,7 @@ function openQed(qzi,qi){
   document.getElementById("qedOverlay").classList.remove("hidden");
 }
 function closeQed(){document.getElementById("qedOverlay").classList.add("hidden");qedCtx=null;}
-function renderQedTypeSel(){
-  const sel=document.getElementById("qedTypeSel");sel.innerHTML="";
-  QED_TYPES.forEach(t=>{
-    const b=el("button",qedCtx.draft.type===t?"on":"",TYPE_META[t].icon+" "+TYPE_META[t].label);b.type="button";
-    b.onclick=()=>{qedCtx.draft.type=t;renderQedTypeSel();renderQedType();};sel.appendChild(b);
-  });
-}
+function renderQedTypeSel(){const sel=document.getElementById("qedTypeSel");sel.innerHTML="";QED_TYPES.forEach(t=>{const b=el("button",qedCtx.draft.type===t?"on":"",TYPE_META[t].icon+" "+TYPE_META[t].label);b.type="button";b.onclick=()=>{qedCtx.draft.type=t;renderQedTypeSel();renderQedType();};sel.appendChild(b);});}
 function renderQedType(){
   const d=qedCtx.draft,t=d.type,wrap=document.getElementById("qedAnswer");wrap.innerHTML="";
   if(t==="reveal"||t==="texte"){
@@ -918,10 +952,8 @@ function renderQedType(){
   }else if(t==="vraifaux"){
     if(typeof d.correct!=="boolean")d.correct=true;
     const w=el("div");w.appendChild(el("label","lbl","Bonne réponse"));const seg=el("div","seg");
-    const bt=el("button",d.correct?"on":"","Vrai / Oui");bt.type="button";
-    const bf=el("button",!d.correct?"on":"","Faux / Non");bf.type="button";
-    bt.onclick=()=>{d.correct=true;bt.classList.add("on");bf.classList.remove("on");};
-    bf.onclick=()=>{d.correct=false;bf.classList.add("on");bt.classList.remove("on");};
+    const bt=el("button",d.correct?"on":"","Vrai / Oui");bt.type="button";const bf=el("button",!d.correct?"on":"","Faux / Non");bf.type="button";
+    bt.onclick=()=>{d.correct=true;bt.classList.add("on");bf.classList.remove("on");};bf.onclick=()=>{d.correct=false;bf.classList.add("on");bt.classList.remove("on");};
     seg.appendChild(bt);seg.appendChild(bf);w.appendChild(seg);wrap.appendChild(w);
   }else if(t==="estimation"){
     wrap.appendChild(field("Valeur exacte (nombre)",numEl(d.valeur,v=>d.valeur=v)));
@@ -936,12 +968,10 @@ function optionsEditor(d,t){
     wrap.innerHTML="";wrap.appendChild(el("label","lbl",t==="multi"?"Options (coche les bonnes)":"Options (coche la bonne)"));
     d.options.forEach((op,i)=>{
       const row=el("div","opt-row");
-      const sel=document.createElement("input");sel.type=(t==="multi")?"checkbox":"radio";sel.name="qedcorrect";
-      sel.checked=(t==="multi")?(d.correct||[]).includes(i):(d.correct===i);
+      const sel=document.createElement("input");sel.type=(t==="multi")?"checkbox":"radio";sel.name="qedcorrect";sel.checked=(t==="multi")?(d.correct||[]).includes(i):(d.correct===i);
       sel.onchange=()=>{if(t==="multi"){const s=new Set(d.correct||[]);sel.checked?s.add(i):s.delete(i);d.correct=[...s].sort((a,b)=>a-b);}else d.correct=i;};
       const inp=el("input","fld");inp.value=op;inp.placeholder="Option "+String.fromCharCode(65+i);inp.oninput=()=>d.options[i]=inp.value;
-      const del=el("button","clr","✕");del.type="button";
-      del.onclick=()=>{d.options.splice(i,1);if(t==="choix"){if(d.correct>=i&&d.correct>0)d.correct--;}else d.correct=(d.correct||[]).filter(x=>x!==i).map(x=>x>i?x-1:x);render();};
+      const del=el("button","clr","✕");del.type="button";del.onclick=()=>{d.options.splice(i,1);if(t==="choix"){if(d.correct>=i&&d.correct>0)d.correct--;}else d.correct=(d.correct||[]).filter(x=>x!==i).map(x=>x>i?x-1:x);render();};
       row.appendChild(sel);row.appendChild(inp);row.appendChild(del);wrap.appendChild(row);
     });
     const add=el("button","mini","＋ Ajouter une option");add.type="button";add.onclick=()=>{d.options.push("");render();};wrap.appendChild(add);
@@ -952,50 +982,31 @@ function saveQed(){
   const d=qedCtx.draft;
   d.difficulte=parseInt(document.getElementById("qedDiff").value);
   d.question=document.getElementById("qedQ").value.trim();
-  d.explication=document.getElementById("qedExpl").value.trim();
-  if(!d.explication)delete d.explication;
+  d.explication=document.getElementById("qedExpl").value.trim();if(!d.explication)delete d.explication;
   if(!d.question){alert("Il faut une question.");return;}
   if(d.type==="reveal"||d.type==="texte"){d.reponse=(d.reponse||"").trim();if(!d.reponse){alert("Il faut une réponse.");return;}}
-  else if(d.type==="choix"||d.type==="multi"){
-    d.options=(d.options||[]).map(s=>(s||"").trim());
-    if(d.options.length<2||d.options.some(o=>!o)){alert("Au moins 2 options, toutes remplies.");return;}
-    if(d.type==="choix"&&(d.correct==null||d.correct<0||d.correct>=d.options.length)){alert("Choisis la bonne réponse.");return;}
-    if(d.type==="multi"&&(!d.correct||!d.correct.length)){alert("Coche au moins une bonne réponse.");return;}
-  }else if(d.type==="estimation"){if(d.valeur==null||isNaN(d.valeur)){alert("Il faut une valeur numérique.");return;}}
+  else if(d.type==="choix"||d.type==="multi"){d.options=(d.options||[]).map(s=>(s||"").trim());if(d.options.length<2||d.options.some(o=>!o)){alert("Au moins 2 options, toutes remplies.");return;}if(d.type==="choix"&&(d.correct==null||d.correct<0||d.correct>=d.options.length)){alert("Choisis la bonne réponse.");return;}if(d.type==="multi"&&(!d.correct||!d.correct.length)){alert("Coche au moins une bonne réponse.");return;}}
+  else if(d.type==="estimation"){if(d.valeur==null||isNaN(d.valeur)){alert("Il faut une valeur numérique.");return;}}
   if(d.indice!=null&&!String(d.indice).trim())delete d.indice;
-  const qz=edTheme.questionnaires[qedCtx.qzi];
+  const qz=edQuiz.themes[qedCtx.ti].questionnaires[qedCtx.qzi];
   if(qedCtx.qi>=0)qz.questions[qedCtx.qi]=d;else qz.questions.push(d);
   closeQed();renderCreator();
 }
 
 /* ----- médias (éditeur) ----- */
-const MEDIA_UI={
-  image:{file:"imgFile",url:"imgUrl",prev:"imgPrev",img:"imgPrevImg"},
-  son:{file:"sndFile",url:"sndUrl",prev:"sndPrev",img:null},
-  video:{file:"vidFile",url:"vidUrl",prev:"vidPrev",img:null},
-  imageReponse:{file:"ansFile",url:"ansUrl",prev:"ansPrev",img:"ansPrevImg"}
-};
-function refreshMediaUI(k){
-  const u=MEDIA_UI[k],v=qedCtx.draft[k],prev=document.getElementById(u.prev);
-  if(v){prev.classList.remove("hidden");if(u.img){const im=safeUrl(v);document.getElementById(u.img).src=im||"";}}
-  else prev.classList.add("hidden");
-}
-function segPick(btn,grp,mode){
-  btn.parentElement.querySelectorAll("button").forEach(b=>b.classList.remove("on"));btn.classList.add("on");
-  const map={img:["imgFile","imgUrl","imgIa"],snd:["sndFile","sndUrl"],vid:["vidFile","vidUrl"],ans:["ansFile","ansUrl"]}[grp];
-  const want={file:map[0],url:map[1],ia:map[2]};
-  map.forEach(id=>{if(id)document.getElementById(id).classList.toggle("hidden",id!==want[mode]);});
-}
+const MEDIA_UI={image:{file:"imgFile",url:"imgUrl",prev:"imgPrev",img:"imgPrevImg"},son:{file:"sndFile",url:"sndUrl",prev:"sndPrev",img:null},video:{file:"vidFile",url:"vidUrl",prev:"vidPrev",img:null},imageReponse:{file:"ansFile",url:"ansUrl",prev:"ansPrev",img:"ansPrevImg"}};
+function refreshMediaUI(k){const u=MEDIA_UI[k],v=qedCtx.draft[k],prev=document.getElementById(u.prev);if(v){prev.classList.remove("hidden");if(u.img){const im=safeUrl(v);document.getElementById(u.img).src=im||"";}}else prev.classList.add("hidden");}
+function segPick(btn,grp,mode){btn.parentElement.querySelectorAll("button").forEach(b=>b.classList.remove("on"));btn.classList.add("on");const map={img:["imgFile","imgUrl","imgIa"],snd:["sndFile","sndUrl"],vid:["vidFile","vidUrl"],ans:["ansFile","ansUrl"]}[grp];const want={file:map[0],url:map[1],ia:map[2]};map.forEach(id=>{if(id)document.getElementById(id).classList.toggle("hidden",id!==want[mode]);});}
 function pickMedia(e,k){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{qedCtx.draft[k]=r.result;refreshMediaUI(k);};r.readAsDataURL(f);}
 function setUrl(k,v){v=v.trim();if(v)qedCtx.draft[k]=v;else delete qedCtx.draft[k];refreshMediaUI(k);}
 function clearMedia(k){delete qedCtx.draft[k];refreshMediaUI(k);const u=MEDIA_UI[k];const fi=document.getElementById(u.file).querySelector("input");if(fi)fi.value="";const ui=document.getElementById(u.url).querySelector("input");if(ui)ui.value="";}
 
 /* ----- validation + export créateur ----- */
 function validateCz(){
-  edTheme.titre=document.getElementById("czTitle").value.trim();
-  if(!edTheme.titre)return "Donne un titre au thème.";
-  const qz=edTheme.questionnaires.filter(q=>q.titre&&q.questions.length);
-  if(!qz.length)return "Ajoute au moins un questionnaire avec une question.";
+  edQuiz.titre=document.getElementById("czTitle").value.trim();
+  if(!edQuiz.titre)return "Donne un nom au quiz.";
+  const ok=edQuiz.themes.some(th=>th.questionnaires.some(qz=>qz.questions.length));
+  if(!ok)return "Ajoute au moins un thème → questionnaire → question.";
   return null;
 }
 function cleanQuestion(q){
@@ -1005,44 +1016,31 @@ function cleanQuestion(q){
   if(o.type==="multi"){o.options=q.options;o.correct=q.correct;}
   if(o.type==="vraifaux")o.correct=!!q.correct;
   if(o.type==="estimation"){o.valeur=q.valeur;if(q.unite)o.unite=q.unite;if(q.tolerance!=null)o.tolerance=q.tolerance;}
-  if(q.indice)o.indice=q.indice;
-  if(q.explication)o.explication=q.explication;
-  if(q.imagePrompt)o.imagePrompt=q.imagePrompt;
+  if(q.indice)o.indice=q.indice;if(q.explication)o.explication=q.explication;if(q.imagePrompt)o.imagePrompt=q.imagePrompt;if(q.imageQuery)o.imageQuery=q.imageQuery;
   ["image","imageReponse","son","video","youtube","lien"].forEach(k=>{if(q[k])o[k]=q[k];});
   if(q.ytStart)o.ytStart=q.ytStart;if(q.ytEnd)o.ytEnd=q.ytEnd;
   return o;
 }
-function cleanTheme(){
-  return {titre:edTheme.titre,questionnaires:edTheme.questionnaires.filter(qz=>qz.titre&&qz.questions.length).map(qz=>({
-    titre:qz.titre,categorie:qz.categorie||qz.titre,icone:qz.icone||"❓",mode:qz.mode||"libre",
-    chrono:qz.chrono||0,questions:qz.questions.map(cleanQuestion)
+function cleanQuiz(){
+  return {titre:edQuiz.titre,themes:edQuiz.themes.filter(th=>th.questionnaires.some(qz=>qz.questions.length)).map(th=>({
+    titre:th.titre||"Thème",
+    questionnaires:th.questionnaires.filter(qz=>qz.questions.length).map(qz=>({titre:qz.titre||"Questionnaire",mode:qz.mode||"tour",chrono:qz.chrono||0,questions:qz.questions.map(cleanQuestion)}))
   }))};
 }
-function czPlay(){const err=validateCz();if(err){czErr(err);return;}applyTheme(cleanTheme());openPlay();}
-function czExport(){
-  const err=validateCz();if(err){czErr(err);return;}
-  const blob=new Blob([JSON.stringify(cleanTheme(),null,2)],{type:"application/json"});
-  const url=URL.createObjectURL(blob);const a=document.createElement("a");
-  a.href=url;a.download=(edTheme.titre.replace(/[^a-z0-9]/gi,"_")||"theme")+".json";a.click();URL.revokeObjectURL(url);
-  czOk("💾 Thème exporté !");
-}
-function czReset(){if(confirm("Vider le créateur ?")){edTheme={titre:"",questionnaires:[]};document.getElementById("czTitle").value="";renderCreator();}}
+function czPlay(){const err=validateCz();if(err){czErr(err);return;}applyQuiz(cleanQuiz());openPlay();}
+function czExport(){const err=validateCz();if(err){czErr(err);return;}const blob=new Blob([JSON.stringify(cleanQuiz(),null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download=(edQuiz.titre.replace(/[^a-z0-9]/gi,"_")||"quiz")+".json";a.click();URL.revokeObjectURL(url);czOk("💾 Quiz exporté !");}
+function czReset(){if(confirm("Vider le créateur ?")){edQuiz={titre:"",themes:[]};document.getElementById("czTitle").value="";renderCreator();}}
 function czErr(m){const e=document.getElementById("czMsg");e.className="msg err";e.textContent="❌ "+m;}
 function czOk(m){const e=document.getElementById("czMsg");e.className="msg ok";e.textContent=m;}
 
 /* =====================================================================
-   13. IA — clé (.env / UI), texte (questionnaire + import) et image
+   13. IA — clé (.env/UI), questionnaire, import texte, image
    ===================================================================== */
-let envKey=null,envProvider=null;
+let envKey=null,envProvider=null,envOpenAI=null;
 async function loadEnv(){
   try{
     const r=await fetch(".env",{cache:"no-store"});if(!r.ok)return;
-    const env={};(await r.text()).split(/\r?\n/).forEach(line=>{
-      line=line.trim();if(!line||line[0]==="#")return;const i=line.indexOf("=");if(i<0)return;
-      let val=line.slice(i+1).trim();
-      if(val.length>=2&&((val[0]==='"'&&val.slice(-1)==='"')||(val[0]==="'"&&val.slice(-1)==="'")))val=val.slice(1,-1);
-      env[line.slice(0,i).trim()]=val;
-    });
+    const env={};(await r.text()).split(/\r?\n/).forEach(line=>{line=line.trim();if(!line||line[0]==="#")return;const i=line.indexOf("=");if(i<0)return;let val=line.slice(i+1).trim();if(val.length>=2&&((val[0]==='"'&&val.slice(-1)==='"')||(val[0]==="'"&&val.slice(-1)==="'")))val=val.slice(1,-1);env[line.slice(0,i).trim()]=val;});
     const anth=env.ANTHROPIC_API_KEY,oai=env.OPENAI_API_KEY;
     envProvider=env.AI_PROVIDER||(oai?"openai":(anth?"anthropic":null));
     envKey=envProvider==="anthropic"?anth:(envProvider==="openai"?oai:(oai||anth));
@@ -1050,167 +1048,161 @@ async function loadEnv(){
     envOpenAI=oai||(envProvider==="openai"?envKey:null);
   }catch(e){}
 }
-let envOpenAI=null;
 function getAIKey(){return envKey||localStorage.getItem("qp_ai_key")||"";}
 function getAIProvider(){return envKey?(envProvider||"openai"):(localStorage.getItem("qp_ai_provider")||"openai");}
-function getOpenAIKey(){return envOpenAI||(getAIProvider()==="openai"?getAIKey():"")||(localStorage.getItem("qp_ai_provider")==="openai"?localStorage.getItem("qp_ai_key"):"")||"";}
-
+function getOpenAIKey(){return envOpenAI||(getAIProvider()==="openai"?getAIKey():"")||"";}
 function openAI(){
   document.getElementById("aiProv").value=getAIProvider();
   document.getElementById("aiKey").placeholder=(envKey?"•••• (clé .env)":(localStorage.getItem("qp_ai_key")?"•••• (clé enregistrée)":"sk-..."));
-  const m=document.getElementById("aiMsg");
-  if(envKey){m.className="msg ok";m.textContent="🔑 Clé chargée depuis .env ("+getAIProvider()+").";}else m.textContent="";
+  const sel=document.getElementById("aiTheme");sel.innerHTML='<option value="__new">＋ Nouveau thème</option>';
+  edQuiz.themes.forEach((th,i)=>{const o=document.createElement("option");o.value=String(i);o.textContent=th.titre||("Thème "+(i+1));sel.appendChild(o);});
+  const m=document.getElementById("aiMsg");if(envKey){m.className="msg ok";m.textContent="🔑 Clé chargée depuis .env ("+getAIProvider()+").";}else m.textContent="";
   document.getElementById("aiOverlay").classList.remove("hidden");
 }
 function closeAI(){document.getElementById("aiOverlay").classList.add("hidden");}
 function vId(id){return (document.getElementById(id).value||"").trim();}
 function schemaBlock(){
   return [
-"Schéma d'une question selon son type (chaque question a une \"explication\" — le petit topo après la réponse) :",
+"Schéma d'une question selon son type (chaque question a une \"explication\" — le topo après la réponse) :",
 '- reveal : {"type":"reveal","difficulte":1-3,"question":"…","reponse":"…","explication":"…"}',
 '- choix : {"type":"choix","difficulte":1-3,"question":"…","options":["a","b","c","d"],"correct":<index 0-based>,"explication":"…"}',
 '- multi : {"type":"multi",…,"options":[…],"correct":[<indices>],"explication":"…"}',
 '- vraifaux : {"type":"vraifaux","question":"<affirmation>","correct":true|false,"explication":"…"}',
 '- texte : {"type":"texte",…,"reponse":"…","alt":["variantes"],"explication":"…"}',
-"Astuce style : varie les difficultés (1 facile, 2 moyen, 3 difficile), ajoute quelques questions « emoji-rebus » (type reveal dont la question est une suite d'emojis). N'invente AUCUNE URL de média."
+"Varie les difficultés (1 facile, 2 moyen, 3 difficile). Quelques emoji-rebus bienvenus (type reveal, question en emojis). N'invente AUCUNE URL de média.",
+'En plus, ajoute une clé optionnelle "imageQuery" à chaque question qui gagnerait à être illustrée : un terme de recherche COURT et CONCRET (lieu, personne, monument, animal, œuvre, objet) correspondant à la réponse — ex. "Tour Eiffel", "Léonard de Vinci", "girafe". Omets "imageQuery" pour les questions abstraites (dates, nombres, notions).'
   ].join("\n");
 }
 function buildAIPrompt(){
   const sujet=vId("aiSujet")||"culture générale",type=vId("aiType"),mode=vId("aiMode"),nQ=vId("aiNQ")||10,lang=vId("aiLang")||"français";
-  const typeInstr=type==="mixte"
-    ? "Varie les types (choix unique, vrai/faux, réponse libre, et quelques emoji-rebus)."
-    : 'Toutes les questions de type "'+type+'" ('+(TYPE_META[type]?TYPE_META[type].label:type)+").";
-  return [
-"Tu génères UN questionnaire de quiz de soirée. Réponds UNIQUEMENT avec un objet JSON valide, sans texte ni balises autour.",
-"Sujet/catégorie : "+sujet+". Langue : "+lang+". "+nQ+" questions au total, réparties sur des difficultés variées (1 facile, 2 moyen, 3 difficile).",
-typeInstr,
-schemaBlock(),
-"Structure attendue :",
-'{"titre":"'+sujet+'","categorie":"'+sujet+'","icone":"<emoji>","mode":"'+mode+'","questions":[ … ]}'
-  ].join("\n");
+  const typeInstr=type==="mixte"?"Varie les types (choix, vrai/faux, réponse libre, emoji-rebus).":'Toutes les questions de type "'+type+'" ('+(TYPE_META[type]?TYPE_META[type].label:type)+").";
+  return ["Tu génères UN questionnaire de quiz. Réponds UNIQUEMENT avec un objet JSON valide, sans texte ni balises autour.",
+"Sujet : "+sujet+". Langue : "+lang+". "+nQ+" questions au total, difficultés variées.",typeInstr,schemaBlock(),
+"Structure attendue :",'{"titre":"'+sujet+'","mode":"'+mode+'","questions":[ … ]}'].join("\n");
 }
-function aiCopyPrompt(){
-  const p=buildAIPrompt(),msg=document.getElementById("aiMsg");
-  navigator.clipboard.writeText(p).then(
-    ()=>{msg.className="msg ok";msg.textContent="📋 Prompt copié ! Colle-le dans ChatGPT/Claude, puis « Importer un JSON »… ou colle le questionnaire dans l'import.";},
-    ()=>{document.getElementById("jsonInput").value=p;showImport();}
-  );
-}
+function aiCopyPrompt(){const p=buildAIPrompt(),msg=document.getElementById("aiMsg");navigator.clipboard.writeText(p).then(()=>{msg.className="msg ok";msg.textContent="📋 Prompt copié ! Colle-le dans ChatGPT/Claude, puis « Importer un JSON ».";},()=>{document.getElementById("jsonInput").value=p;showImport();});}
 async function callAI(prompt){
-  const key=getAIKey(),prov=getAIProvider();
-  if(!key)throw new Error("Aucune clé API disponible (.env ou UI).");
-  if(prov==="anthropic"){
-    const r=await fetch("https://api.anthropic.com/v1/messages",{method:"POST",headers:{"content-type":"application/json","x-api-key":key,"anthropic-version":"2023-06-01","anthropic-dangerous-direct-browser-access":"true"},body:JSON.stringify({model:AI_MODELS.anthropic,max_tokens:4096,messages:[{role:"user",content:prompt}]})});
-    if(!r.ok)throw new Error("Erreur API Anthropic ("+r.status+").");
-    const j=await r.json();return (j.content||[]).map(c=>c.text||"").join("");
-  }else{
-    const r=await fetch("https://api.openai.com/v1/chat/completions",{method:"POST",headers:{"content-type":"application/json","authorization":"Bearer "+key},body:JSON.stringify({model:AI_MODELS.text,messages:[{role:"user",content:prompt}],response_format:{type:"json_object"}})});
-    if(!r.ok)throw new Error("Erreur API OpenAI ("+r.status+").");
-    const j=await r.json();return j.choices[0].message.content;
-  }
+  const key=getAIKey(),prov=getAIProvider();if(!key)throw new Error("Aucune clé API disponible (.env ou UI).");
+  if(prov==="anthropic"){const r=await fetch("https://api.anthropic.com/v1/messages",{method:"POST",headers:{"content-type":"application/json","x-api-key":key,"anthropic-version":"2023-06-01","anthropic-dangerous-direct-browser-access":"true"},body:JSON.stringify({model:AI_MODELS.anthropic,max_tokens:4096,messages:[{role:"user",content:prompt}]})});if(!r.ok)throw new Error("Erreur API Anthropic ("+r.status+").");const j=await r.json();return (j.content||[]).map(c=>c.text||"").join("");}
+  const r=await fetch("https://api.openai.com/v1/chat/completions",{method:"POST",headers:{"content-type":"application/json","authorization":"Bearer "+key},body:JSON.stringify({model:AI_MODELS.text,messages:[{role:"user",content:prompt}],response_format:{type:"json_object"}})});if(!r.ok)throw new Error("Erreur API OpenAI ("+r.status+").");const j=await r.json();return j.choices[0].message.content;
 }
-function extractJSON(txt){
-  let s=String(txt||"").trim();const m=s.match(/```(?:json)?\s*([\s\S]*?)```/);if(m)s=m[1].trim();
-  const a=s.indexOf("{"),b=s.lastIndexOf("}");if(a>=0&&b>a)s=s.slice(a,b+1);return s;
-}
-// Ajoute un questionnaire (objet unique) à edTheme après normalisation.
-function addQuestionnaireFromData(qzData){
-  const norm=normalizeTheme({questionnaires:[qzData]}).questionnaires[0];
-  if(!norm||!norm.questions.length)throw new Error("Questionnaire vide.");
-  edTheme.questionnaires.push(norm);renderCreator();
+function extractJSON(txt){let s=String(txt||"").trim();const m=s.match(/```(?:json)?\s*([\s\S]*?)```/);if(m)s=m[1].trim();const a=s.indexOf("{"),b=s.lastIndexOf("}");if(a>=0&&b>a)s=s.slice(a,b+1);return s;}
+function addQuestionnaireTo(target,qzData,newThemeTitle){
+  const nq=normQz(qzData);if(!nq.questions.length)throw new Error("Questionnaire vide.");
+  if(target==="__new"||target==null||!edQuiz.themes[+target])edQuiz.themes.push({titre:newThemeTitle||qzData.titre||"Thème IA",questionnaires:[nq]});
+  else edQuiz.themes[+target].questionnaires.push(nq);
+  renderCreator();
+  return nq;
 }
 async function aiGenerate(){
-  const msg=document.getElementById("aiMsg");
-  if(!getAIKey()){msg.className="msg err";msg.textContent="❌ Aucune clé. Ajoute-la dans .env, via « Clé API », ou « Copier le prompt ».";return;}
+  const msg=document.getElementById("aiMsg");if(!getAIKey()){msg.className="msg err";msg.textContent="❌ Aucune clé. Ajoute-la dans .env, via « Clé API », ou « Copier le prompt ».";return;}
   msg.className="msg";msg.textContent="⏳ Génération…";
-  try{
-    const data=JSON.parse(extractJSON(await callAI(buildAIPrompt())));
-    addQuestionnaireFromData(data);
-    msg.className="msg ok";msg.textContent="✅ Questionnaire ajouté !";setTimeout(closeAI,900);
-  }catch(e){msg.className="msg err";msg.textContent="❌ "+e.message;}
+  try{const data=JSON.parse(extractJSON(await callAI(buildAIPrompt())));addQuestionnaireTo(vId("aiTheme"),data,vId("aiSujet"));msg.className="msg ok";msg.textContent="✅ Questionnaire ajouté !";setTimeout(closeAI,900);}
+  catch(e){msg.className="msg err";msg.textContent="❌ "+e.message;}
 }
-function saveAIKey(){
-  const k=document.getElementById("aiKey").value.trim();if(k)localStorage.setItem("qp_ai_key",k);
-  localStorage.setItem("qp_ai_provider",document.getElementById("aiProv").value);
-  const m=document.getElementById("aiMsg");m.className="msg ok";m.textContent="🔑 Réglages enregistrés sur cet appareil.";
-  document.getElementById("aiKey").value="";document.getElementById("aiKey").placeholder="•••• (clé enregistrée)";
-}
+function saveAIKey(){const k=document.getElementById("aiKey").value.trim();if(k)localStorage.setItem("qp_ai_key",k);localStorage.setItem("qp_ai_provider",document.getElementById("aiProv").value);const m=document.getElementById("aiMsg");m.className="msg ok";m.textContent="🔑 Réglages enregistrés.";document.getElementById("aiKey").value="";document.getElementById("aiKey").placeholder="•••• (clé enregistrée)";}
 
-/* ----- import depuis texte (IA) ----- */
 function openTextImport(){document.getElementById("txtMsg").textContent="";document.getElementById("txtOverlay").classList.remove("hidden");}
 function closeTextImport(){document.getElementById("txtOverlay").classList.add("hidden");}
-function buildTextPrompt(txt){
-  return [
-"Transforme le quiz écrit ci-dessous en UN questionnaire JSON. Réponds UNIQUEMENT avec le JSON.",
-"Détecte pour chaque question : le type (reveal/choix/multi/vraifaux), la réponse, et l'\"explication\" (le texte après « — »). Les QCM sont notés a) b) c) d). Déduis la difficulté (1-3).",
-schemaBlock(),
-'Structure : {"titre":"…","categorie":"…","icone":"❓","mode":"libre","questions":[ … ]}',
-"—— QUIZ À STRUCTURER ——",
-txt
-  ].join("\n");
-}
-function txtCopyPrompt(){
-  const txt=document.getElementById("txtInput").value.trim();if(!txt){document.getElementById("txtMsg").textContent="Colle d'abord un texte.";return;}
-  navigator.clipboard.writeText(buildTextPrompt(txt)).then(()=>{const m=document.getElementById("txtMsg");m.className="msg ok";m.textContent="📋 Prompt copié.";});
-}
+function buildTextPrompt(txt){return ["Transforme le quiz écrit ci-dessous en UN questionnaire JSON. Réponds UNIQUEMENT avec le JSON.","Détecte type (reveal/choix/multi/vraifaux), réponse, et \"explication\" (texte après « — »). QCM notés a) b) c). Difficulté 1-3.",schemaBlock(),'Structure : {"titre":"…","mode":"tour","questions":[ … ]}',"—— QUIZ À STRUCTURER ——",txt].join("\n");}
+function txtCopyPrompt(){const txt=document.getElementById("txtInput").value.trim();if(!txt){document.getElementById("txtMsg").textContent="Colle d'abord un texte.";return;}navigator.clipboard.writeText(buildTextPrompt(txt)).then(()=>{const m=document.getElementById("txtMsg");m.className="msg ok";m.textContent="📋 Prompt copié.";});}
 async function txtGenerate(){
   const msg=document.getElementById("txtMsg"),txt=document.getElementById("txtInput").value.trim();
   if(!txt){msg.className="msg err";msg.textContent="Colle un texte.";return;}
   if(!getAIKey()){msg.className="msg err";msg.textContent="❌ Aucune clé. Utilise « Copier le prompt ».";return;}
   msg.className="msg";msg.textContent="⏳ Structuration…";
-  try{
-    const data=JSON.parse(extractJSON(await callAI(buildTextPrompt(txt))));
-    addQuestionnaireFromData(data);
-    msg.className="msg ok";msg.textContent="✅ Questionnaire ajouté !";setTimeout(closeTextImport,900);
-  }catch(e){msg.className="msg err";msg.textContent="❌ "+e.message;}
+  try{const data=JSON.parse(extractJSON(await callAI(buildTextPrompt(txt))));addQuestionnaireTo("__new",data,data.titre||"Import");msg.className="msg ok";msg.textContent="✅ Thème ajouté !";setTimeout(closeTextImport,900);}
+  catch(e){msg.className="msg err";msg.textContent="❌ "+e.message;}
 }
 
-/* ----- génération d'image (OpenAI Images) ----- */
 async function callImage(prompt){
-  const key=getOpenAIKey();
-  if(!key)throw new Error("Génération d'image : clé OpenAI requise (fournisseur OpenAI).");
-  const r=await fetch("https://api.openai.com/v1/images/generations",{method:"POST",
-    headers:{"content-type":"application/json","authorization":"Bearer "+key},
-    body:JSON.stringify({model:AI_MODELS.image,prompt,size:"1024x1024",n:1})});
+  const key=getOpenAIKey();if(!key)throw new Error("Image : clé OpenAI requise (fournisseur OpenAI).");
+  const r=await fetch("https://api.openai.com/v1/images/generations",{method:"POST",headers:{"content-type":"application/json","authorization":"Bearer "+key},body:JSON.stringify({model:AI_MODELS.image,prompt,size:"1024x1024",n:1})});
   if(!r.ok)throw new Error("API Images ("+r.status+").");
-  const j=await r.json();const d0=(j.data&&j.data[0])||{};
-  if(d0.b64_json)return "data:image/png;base64,"+d0.b64_json;
-  if(d0.url)return d0.url;
-  throw new Error("Réponse image vide.");
+  const j=await r.json(),d0=(j.data&&j.data[0])||{};if(d0.b64_json)return "data:image/png;base64,"+d0.b64_json;if(d0.url)return d0.url;throw new Error("Réponse image vide.");
 }
 async function genImage(){
-  if(!qedCtx)return;const d=qedCtx.draft;const msg=document.getElementById("imgIaMsg");
+  if(!qedCtx)return;const d=qedCtx.draft,msg=document.getElementById("imgIaMsg");
   const prompt=(d.imagePrompt&&d.imagePrompt.trim())||d.question||"";
   if(!prompt){msg.className="msg err";msg.textContent="Ajoute une description ou un énoncé.";return;}
-  msg.className="msg";msg.textContent="⏳ Génération de l'image… (peut prendre 10-20 s)";
+  msg.className="msg";msg.textContent="⏳ Génération de l'image… (10-20 s)";
   try{d.image=await callImage(prompt);refreshMediaUI("image");msg.className="msg ok";msg.textContent="✅ Image générée.";}
   catch(e){msg.className="msg err";msg.textContent="❌ "+e.message;}
 }
 
+/* ----- recherche d'image (Wikipédia : gratuit, sans clé, sans backend) ----- */
+async function wikiImageSearch(query){
+  // fr.wikipedia puis en.wikipedia en secours. origin=* active le CORS navigateur.
+  for(const lang of ["fr","en"]){
+    const url="https://"+lang+".wikipedia.org/w/api.php?action=query&format=json&origin=*"
+      +"&generator=search&gsrsearch="+encodeURIComponent(query)+"&gsrlimit=8&gsrnamespace=0"
+      +"&prop=pageimages&piprop=thumbnail&pithumbsize=800";
+    try{
+      const r=await fetch(url);if(!r.ok)continue;
+      const pages=((await r.json()).query||{}).pages;if(!pages)continue;
+      const out=Object.values(pages).filter(p=>p.thumbnail&&p.thumbnail.source)
+        .sort((a,b)=>(a.index||99)-(b.index||99))
+        .map(p=>({title:p.title,thumb:p.thumbnail.source}));
+      if(out.length)return out;
+    }catch(e){}
+  }
+  return [];
+}
+async function findWikiImage(){
+  if(!qedCtx)return;const d=qedCtx.draft;
+  const msg=document.getElementById("imgIaMsg"),box=document.getElementById("imgWikiResults");
+  const query=((d.imagePrompt&&d.imagePrompt.trim())||d.imageQuery||d.reponse||d.question||"").trim();
+  if(!query){msg.className="msg err";msg.textContent="Ajoute un sujet, une réponse ou un énoncé.";return;}
+  box.innerHTML="";msg.className="msg";msg.textContent="⏳ Recherche « "+query+" »…";
+  try{
+    const res=await wikiImageSearch(query);
+    if(!res.length){msg.className="msg err";msg.textContent="Aucune image trouvée. Essaie un autre sujet (ex. la réponse exacte).";return;}
+    res.forEach(it=>{
+      const fig=document.createElement("figure");
+      fig.innerHTML='<img loading="lazy" src="'+esc(it.thumb)+'" alt=""><figcaption>'+esc(it.title)+'</figcaption>';
+      fig.onclick=()=>pickWikiImage(it.thumb);
+      box.appendChild(fig);
+    });
+    msg.className="msg";msg.textContent="Clique une image pour la choisir ("+res.length+" trouvées).";
+  }catch(e){msg.className="msg err";msg.textContent="❌ "+e.message;}
+}
+function pickWikiImage(url){
+  if(!qedCtx)return;qedCtx.draft.image=url;refreshMediaUI("image");
+  document.getElementById("imgWikiResults").innerHTML="";
+  const msg=document.getElementById("imgIaMsg");msg.className="msg ok";msg.textContent="✅ Image choisie.";
+}
+// Illustre en lot les questions ayant un "imageQuery" (sans image), après génération IA.
+async function autoIllustrate(qz,msgEl){
+  const todo=(qz.questions||[]).filter(q=>!q.image&&(q.imageQuery||"").trim());
+  if(!todo.length)return 0;
+  let done=0,ok=0,i=0;
+  const worker=async()=>{
+    while(i<todo.length){
+      const q=todo[i++];
+      try{const res=await wikiImageSearch(q.imageQuery.trim());if(res[0]){q.image=res[0].thumb;ok++;}}catch(e){}
+      done++;if(msgEl){msgEl.className="msg";msgEl.textContent="🖼️ Illustration… "+done+"/"+todo.length;}
+    }
+  };
+  await Promise.all([worker(),worker(),worker()]); // 3 requêtes en parallèle max
+  return ok;
+}
+
 /* =====================================================================
-   14. GALERIE / URL / PARTAGE / REPRISE
+   14. BIBLIOTHÈQUE / URL / PARTAGE / REPRISE
    ===================================================================== */
-let library=[]; // {url, name, theme, checked}
+let library=[];
 function openGallery(){document.getElementById("galleryOverlay").classList.remove("hidden");scanLibrary();}
 function closeGallery(){document.getElementById("galleryOverlay").classList.add("hidden");}
-// Scanne un dossier : liste ses .json automatiquement (listing du serveur), sinon index.json.
 async function scanLibrary(){
   const folder=((document.getElementById("libFolder").value||"quizzes/").trim()).replace(/\/*$/,"/");
   const list=document.getElementById("libList"),msg=document.getElementById("galMsg");
   msg.textContent="";list.innerHTML="<div class='sub'>Scan…</div>";
   let files=[];
-  try{
-    const r=await fetch(folder,{cache:"no-store"});
-    if(r.ok){const html=await r.text();files=[...html.matchAll(/href="([^"?]+\.json)"/gi)].map(m=>decodeURIComponent(m[1].split("/").pop()));}
-  }catch(e){}
+  try{const r=await fetch(folder,{cache:"no-store"});if(r.ok){const html=await r.text();files=[...html.matchAll(/href="([^"?]+\.json)"/gi)].map(m=>decodeURIComponent(m[1].split("/").pop()));}}catch(e){}
   files=[...new Set(files)].filter(f=>f.toLowerCase()!=="index.json");
-  if(!files.length){ // fallback : manifest index.json
-    try{const r=await fetch(folder+"index.json",{cache:"no-store"});if(r.ok){const j=await r.json();files=(Array.isArray(j)?j:[]).map(x=>typeof x==="string"?x:(x.file||x.url||"")).filter(Boolean).map(f=>f.split("/").pop());}}catch(e){}
-  }
+  if(!files.length){try{const r=await fetch(folder+"index.json",{cache:"no-store"});if(r.ok){const j=await r.json();files=(Array.isArray(j)?j:[]).map(x=>typeof x==="string"?x:(x.file||x.url||"")).filter(Boolean).map(f=>f.split("/").pop());}}catch(e){}}
   if(!files.length){list.innerHTML="";msg.className="msg err";msg.textContent="❌ Aucun .json dans « "+folder+" » (lance en mode serveur : npm start).";return;}
-  const loaded=await Promise.all(files.map(async f=>{
-    try{const r=await fetch(folder+f,{cache:"no-store"});if(!r.ok)return null;const t=normalizeTheme(await r.json());if(validateTheme(t))return null;return {url:folder+f,name:f,theme:t,checked:false};}catch(e){return null;}
-  }));
+  const loaded=await Promise.all(files.map(async f=>{try{const r=await fetch(folder+f,{cache:"no-store"});if(!r.ok)return null;const q=normalizeQuiz(await r.json());if(validateQuiz(q))return null;return {url:folder+f,name:f,quiz:q,checked:false};}catch(e){return null;}}));
   library=loaded.filter(Boolean);
   if(!library.length){list.innerHTML="";msg.className="msg err";msg.textContent="❌ Fichiers trouvés mais aucun quiz valide.";return;}
   renderLibrary();
@@ -1218,62 +1210,43 @@ async function scanLibrary(){
 function renderLibrary(){
   const list=document.getElementById("libList");list.innerHTML="";
   library.forEach(it=>{
-    const nq=totalQuestions(it.theme);
-    const cats=[...new Set(it.theme.questionnaires.map(q=>q.categorie).filter(Boolean))].join(", ");
-    const modes=[...new Set(it.theme.questionnaires.map(q=>MODE_META[q.mode].icon))].join("");
+    const modes=[...new Set([].concat(...it.quiz.themes.map(th=>th.questionnaires.map(qz=>MODE_META[qz.mode].icon))))].join("");
     const row=el("div","gal-item");
-    const cb=document.createElement("input");cb.type="checkbox";cb.checked=it.checked;cb.style.cssText="width:22px;height:22px;flex:0 0 auto";
-    cb.onchange=()=>{it.checked=cb.checked;updateLibTotal();};
-    const info=el("div");info.style.flex="1";
-    info.innerHTML="<b>"+esc(it.theme.titre)+"</b> "+modes+"<div class='sub'>"+it.theme.questionnaires.length+" questionnaires · "+nq+" questions"+(cats?" · "+esc(cats):"")+"</div>";
-    row.appendChild(cb);row.appendChild(info);
-    row.onclick=e=>{if(e.target!==cb){cb.checked=!cb.checked;it.checked=cb.checked;updateLibTotal();}};
+    const cb=document.createElement("input");cb.type="checkbox";cb.checked=it.checked;cb.style.cssText="width:22px;height:22px;flex:0 0 auto";cb.onchange=()=>{it.checked=cb.checked;updateLibTotal();};
+    const info=el("div");info.style.flex="1";info.innerHTML="<b>"+esc(it.quiz.titre)+"</b> "+modes+"<div class='sub'>"+it.quiz.themes.length+" thèmes · "+totalQuestions(it.quiz)+" questions</div>";
+    row.appendChild(cb);row.appendChild(info);row.onclick=e=>{if(e.target!==cb){cb.checked=!cb.checked;it.checked=cb.checked;updateLibTotal();}};
     list.appendChild(row);
   });
   updateLibTotal();
 }
-function updateLibTotal(){
-  const sel=library.filter(it=>it.checked),nq=sel.reduce((n,it)=>n+totalQuestions(it.theme),0);
-  document.getElementById("libTotal").textContent=sel.length?("✅ "+sel.length+" quiz cochés · "+nq+" questions dans le parcours"):"Coche des quiz pour composer un parcours.";
-}
+function updateLibTotal(){const sel=library.filter(it=>it.checked),nq=sel.reduce((n,it)=>n+totalQuestions(it.quiz),0);document.getElementById("libTotal").textContent=sel.length?("✅ "+sel.length+" quiz cochés · "+nq+" questions dans le parcours"):"Coche des quiz pour composer un parcours.";}
 function composeParcours(){
   const sel=library.filter(it=>it.checked),msg=document.getElementById("galMsg");
   if(!sel.length){msg.className="msg err";msg.textContent="❌ Coche au moins un quiz.";return;}
-  const questionnaires=[];sel.forEach(it=>it.theme.questionnaires.forEach(qz=>questionnaires.push(clone(qz))));
-  theme={titre:sel.length===1?sel[0].theme.titre:"Parcours ("+sel.length+" quiz · "+questionnaires.reduce((n,q)=>n+q.questions.length,0)+" questions)",questionnaires};
+  const themes=[];sel.forEach(it=>it.quiz.themes.forEach(th=>themes.push(clone(th))));
+  const nq=themes.reduce((n,th)=>n+themeQuestions(th),0);
+  quiz={titre:sel.length===1?sel[0].quiz.titre:"Parcours ("+sel.length+" quiz · "+nq+" questions)",themes};
   renderThemeInfo();closeGallery();
 }
 async function loadFromUrl(u){
   const url=(typeof u==="string"?u:vId("galUrl")).trim(),msg=document.getElementById("galMsg");
   if(!url){msg.className="msg err";msg.textContent="❌ Indique une URL.";return;}
   msg.className="msg";msg.textContent="⏳ Chargement…";
-  try{const r=await fetch(url);if(!r.ok)throw new Error("HTTP "+r.status);applyTheme(await r.json(),{msgEl:msg,onOk:()=>setTimeout(closeGallery,800)});}
+  try{const r=await fetch(url);if(!r.ok)throw new Error("HTTP "+r.status);applyQuiz(await r.json(),{msgEl:msg,onOk:()=>setTimeout(closeGallery,800)});}
   catch(e){msg.className="msg err";msg.textContent="❌ "+e.message+" (CORS ?)";}
 }
 function b64enc(str){return btoa(unescape(encodeURIComponent(str)));}
 function b64dec(str){return decodeURIComponent(escape(atob(str)));}
-function czShareLink(){
-  const err=validateCz();if(err){czErr(err);return;}
-  const link=location.origin+location.pathname+"#q="+b64enc(JSON.stringify(cleanTheme()));
-  if(link.length>16000){czErr("Thème trop lourd pour un lien (médias embarqués). Exporte le .json.");return;}
-  navigator.clipboard.writeText(link).then(()=>czOk("🔗 Lien copié ! ("+link.length+" caractères)"),()=>prompt("Copie ce lien :",link));
-}
-function loadFromHash(){
-  if(location.hash.startsWith("#q=")){
-    try{applyTheme(JSON.parse(b64dec(location.hash.slice(3))));}catch(e){}
-    history.replaceState(null,"",location.pathname+location.search);
-  }
-}
-function checkResume(){
-  const s=readState(),card=document.getElementById("resumeCard");if(!card)return;
-  if(s&&s.inGame&&s.theme){card.classList.remove("hidden");document.getElementById("resumeInfo").textContent="Partie « "+(s.theme.titre||"")+" » en cours.";}
-  else card.classList.add("hidden");
-}
+function czShareLink(){const err=validateCz();if(err){czErr(err);return;}const link=location.origin+location.pathname+"#q="+b64enc(JSON.stringify(cleanQuiz()));if(link.length>16000){czErr("Quiz trop lourd pour un lien (médias embarqués). Exporte le .json.");return;}navigator.clipboard.writeText(link).then(()=>czOk("🔗 Lien copié ! ("+link.length+" car.)"),()=>prompt("Copie ce lien :",link));}
+function loadFromHash(){if(location.hash.startsWith("#q=")){try{applyQuiz(JSON.parse(b64dec(location.hash.slice(3))));}catch(e){}history.replaceState(null,"",location.pathname+location.search);}}
+function checkResume(){const s=readState(),card=document.getElementById("resumeCard");if(!card)return;if(s&&s.inGame&&s.quiz){card.classList.remove("hidden");document.getElementById("resumeInfo").textContent="Partie « "+(s.quiz.titre||"")+" » en cours.";}else card.classList.add("hidden");}
 function resumeGame(){
-  const s=readState();if(!s||!s.theme)return;
-  theme=s.theme;teams=s.teams||teams;prog=s.prog;gameMode=s.gameMode||"libre";activeTeam=s.activeTeam||0;
+  const s=readState();if(!s||!s.quiz)return;
+  quiz=s.quiz;teams=s.teams||teams;prog=s.prog;activeTeam=s.activeTeam||0;
   if(!prog){startPlay();return;}
-  show("game");openCurrent();
+  gameMode=curQz().mode;buzzerOn=(gameMode==="buzzer");show("game");
+  if(gameMode==="pick")showPickBoard();
+  else openQ((prog.order&&prog.order[prog.pos]!=null)?prog.order[prog.pos]:orderFor(prog.ti,prog.qzi)[0]);
 }
 function discardResume(){clearState();document.getElementById("resumeCard").classList.add("hidden");}
 
@@ -1285,10 +1258,10 @@ function goLanding(){clearTimer();show("landing");}
 function openPlay(){renderThemeInfo();renderTeams();checkResume();show("play");}
 
 document.getElementById("schemaExample").textContent=JSON.stringify({
-  titre:"Soirée culture",
-  questionnaires:[{titre:"Scandales",categorie:"Culture G",icone:"🕵️",mode:"buzzer",chrono:0,questions:[
-    {type:"choix",difficulte:1,question:"En 1986, quelle centrale a explosé en Ukraine ?",options:["Fukushima","Tchernobyl","Three Mile Island"],correct:1,explication:"Pire catastrophe nucléaire civile."},
-    {type:"reveal",difficulte:2,question:"🕵️‍♂️📜🇺🇸",reponse:"Watergate",explication:"A mené à la chute de Nixon."}
+  titre:"Soirée anniversaire",
+  themes:[{titre:"Histoire des samouraïs",questionnaires:[
+    {titre:"Échauffement",mode:"tour",questions:[{type:"choix",difficulte:1,question:"…",options:["a","b","c"],correct:0,explication:"…"}]},
+    {titre:"Au choix",mode:"pick",questions:[{type:"reveal",difficulte:2,question:"…",reponse:"…",explication:"…"}]}
   ]}]
 },null,2);
 

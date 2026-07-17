@@ -15,21 +15,33 @@ Une partie se joue sur **un écran partagé** (TV ou laptop), l'hôte anime.
 
 ---
 
-## 🧩 Le modèle : thème → questionnaires → questions
+## 🧩 Le modèle : quiz → thèmes → questionnaires → questions
 
-- Un **fichier = un thème** (ex. « Soirée culture »).
-- Un thème contient plusieurs **questionnaires**, chacun avec sa **catégorie**, son **mode de jeu**
-  et ses questions.
+Quatre niveaux :
+
+```
+QUIZ  « Soirée anniversaire »
+ └ THÈME  « Histoire des samouraïs »
+     └ Questionnaire 1  — un mode + des questions
+     └ Questionnaire 2  — un mode + des questions
+ └ THÈME  « Films des années 90 »
+     └ Questionnaire 1 …
+```
+
+- Un **fichier = un quiz** qui contient plusieurs **thèmes** (topics).
+- Chaque thème contient plusieurs **questionnaires** ; chaque questionnaire a **un mode de jeu** et
+  peut mélanger plusieurs **types** de questions.
 - Chaque **question** a une **difficulté** (qui fixe les points), un **type**, d'éventuels médias,
-  et une **explication** (le petit topo affiché après la réponse).
+  et une **explication** (le topo affiché après la réponse).
 
-**Le mode de jeu est fixé par le créateur, par questionnaire** (les joueurs ne le choisissent pas) :
+**Le mode est fixé par le créateur, par questionnaire** (les joueurs ne le choisissent pas) :
 
-- **🎲 Libre** — l'hôte attribue les points à l'équipe de son choix.
-- **🔄 Tour par tour** — l'équipe active est mise en avant ; le tour tourne après chaque question.
+- **🔄 Tour par tour** — on fait le tour de table ; l'équipe active est mise en avant.
+- **🔢 Au choix** — l'équipe active choisit un **numéro** dans une grille et on lui pose la
+  question attribuée à ce numéro, puis c'est au tour de l'équipe suivante.
 - **🔔 Buzzer** — la première équipe à appuyer sur sa touche (`1` à `6`) répond.
 
-**Points** = difficulté : 🎈 Facile 10 · 🎯 Moyen 20 · 🧠 Difficile 30 · 🔥 Expert 40.
+**Points par difficulté** : 🎈 Facile **2** · 🎯 Moyen **5** · 🧠 Difficile **10** · 🔥 Expert **20**.
 Avec un **timer** actif, la valeur décroît de 100 % à 50 % pendant le décompte.
 
 ---
@@ -52,8 +64,9 @@ et il apparaît tout seul.
 
 ## ✍️ Créer un quiz (mode Créateur)
 
-Dans **🛠️ Créateur** : donne un titre au thème, ajoute des **questionnaires** (titre, catégorie,
-icône, **mode**, chrono), puis des **questions**. Trois façons de remplir un questionnaire :
+Dans **🛠️ Créateur** : nomme le **quiz**, ajoute des **thèmes**, et dans chaque thème ajoute des
+**questionnaires** (titre, **mode**, chrono) puis des **questions**. Trois façons de remplir un
+questionnaire :
 
 1. **À la main** — éditeur de question : type, difficulté, réponse, **explication**, options,
    médias (image / son / vidéo / **YouTube** / lien).
@@ -106,7 +119,7 @@ OPENAI_API_KEY=sk-...
 1. **▶️ Jouer** → charge un thème (galerie, fichier, URL, ou celui que tu viens de créer).
 2. Nomme tes équipes (jusqu'à 6).
 3. **Commencer** : on joue questionnaire par questionnaire, questions **regroupées par difficulté**.
-   Selon le **mode du questionnaire** : attribution libre, tour par tour, ou buzzer.
+   Selon le **mode du questionnaire** : tour par tour, au choix (grille de numéros), ou buzzer.
 4. Pour chaque question : média + réponse → **Révéler** (réponse + **explication**) → attribuer.
 5. Le classement final s'affiche à la fin. La partie en cours est **sauvegardée** (reprise possible).
 
@@ -132,20 +145,23 @@ questions cochées s'affiche en direct.
 
 ```json
 {
-  "titre": "Soirée culture & scandales",
-  "questionnaires": [
+  "titre": "Soirée anniversaire",
+  "themes": [
     {
-      "titre": "Scandales & histoire",
-      "categorie": "Culture générale",
-      "icone": "🕵️",
-      "mode": "libre",
-      "chrono": 0,
-      "questions": [
-        { "type": "choix", "difficulte": 1, "question": "Quelle centrale a explosé en 1986 ?",
-          "options": ["Fukushima", "Tchernobyl", "Three Mile Island"], "correct": 1,
-          "explication": "La pire catastrophe nucléaire civile." },
-        { "type": "reveal", "difficulte": 2, "question": "🕵️‍♂️📜🇺🇸",
-          "reponse": "Watergate", "explication": "A mené à la chute de Nixon." }
+      "titre": "Histoire des samouraïs",
+      "questionnaires": [
+        {
+          "titre": "Échauffement",
+          "mode": "tour",
+          "chrono": 0,
+          "questions": [
+            { "type": "choix", "difficulte": 1, "question": "Arme emblématique du samouraï ?",
+              "options": ["Katana", "Nunchaku", "Fléau"], "correct": 0,
+              "explication": "Le sabre courbe japonais." },
+            { "type": "reveal", "difficulte": 2, "question": "🕵️‍♂️📜🇺🇸",
+              "reponse": "Watergate", "explication": "A mené à la chute de Nixon." }
+          ]
+        }
       ]
     }
   ]
@@ -154,20 +170,23 @@ questions cochées s'affiche en direct.
 
 | Niveau        | Champ         | Description                                                                 |
 |---------------|---------------|-----------------------------------------------------------------------------|
-| Thème         | `titre`       | Titre du thème (obligatoire).                                               |
-| Thème         | `questionnaires` | Liste des questionnaires (obligatoire).                                  |
-| Questionnaire | `titre` · `categorie` · `icone` | Identité du questionnaire.                                |
-| Questionnaire | `mode`        | `libre` (défaut) · `tour` · `buzzer` — **imposé aux joueurs**.              |
+| Quiz          | `titre`       | Nom du quiz (obligatoire).                                                  |
+| Quiz          | `themes`      | Liste des thèmes (obligatoire).                                             |
+| Thème         | `titre`       | Nom du thème (topic).                                                       |
+| Thème         | `questionnaires` | Liste des questionnaires du thème.                                       |
+| Questionnaire | `titre`       | Nom du questionnaire.                                                       |
+| Questionnaire | `mode`        | `tour` (défaut) · `pick` (au choix) · `buzzer` — **imposé aux joueurs**.    |
 | Questionnaire | `chrono`      | Timer par défaut en secondes (0 = off).                                    |
 | Question      | `type`        | `reveal` (défaut) · `choix` · `multi` · `vraifaux` · `texte` · `estimation`.|
-| Question      | `difficulte`  | 1-4 → points (10/20/30/40).                                                |
+| Question      | `difficulte`  | 1-4 → points (2/5/10/20).                                                  |
 | Question      | `question`    | L'énoncé (texte ou emojis).                                                |
 | Question      | `explication` | Le topo affiché après la réponse.                                          |
 | Question      | `reponse` / `options`+`correct` / `valeur` | Selon le type.                                |
 | Question      | `image` · `son` · `video` · `youtube` (+`ytStart`/`ytEnd`) · `lien` · `imageReponse` | Médias. |
 
-> **Rétro-compatible** : les anciens fichiers `{ "themes": [...] }` (v2/v3) sont **migrés
-> automatiquement** — chaque ancien thème devient un questionnaire en mode libre.
+> **Rétro-compatible** : les anciens formats sont **migrés automatiquement** au chargement —
+> un fichier v4 `{ "questionnaires": [...] }` est regroupé par catégorie en thèmes ; un fichier
+> v2/v3 `{ "themes": [{ "nom", "questions" }] }` devient un thème à un questionnaire (mode tour).
 
 Des exemples sont dans [`examples/`](./examples), dont
 [`theme-scandales.json`](./examples/theme-scandales.json) (3 questionnaires, modes variés,
