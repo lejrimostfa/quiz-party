@@ -933,6 +933,7 @@ function openQed(ti,qzi,qi){
   document.getElementById("qedLien").value=d.lien||"";
   document.getElementById("qedImgPrompt").value=d.imagePrompt||"";
   document.getElementById("imgIaMsg").textContent="";
+  document.getElementById("imgWikiResults").innerHTML="";
   renderQedTypeSel();renderQedType();
   ["image","son","video","imageReponse"].forEach(refreshMediaUI);
   document.getElementById("qedOverlay").classList.remove("hidden");
@@ -1097,7 +1098,13 @@ function addQuestionnaireTo(target,qzData,newThemeTitle){
 async function aiGenerate(){
   const msg=document.getElementById("aiMsg");if(!getAIKey()){msg.className="msg err";msg.textContent="❌ Aucune clé. Ajoute-la dans .env, via « Clé API », ou « Copier le prompt ».";return;}
   msg.className="msg";msg.textContent="⏳ Génération…";
-  try{const data=JSON.parse(extractJSON(await callAI(buildAIPrompt())));addQuestionnaireTo(vId("aiTheme"),data,vId("aiSujet"));msg.className="msg ok";msg.textContent="✅ Questionnaire ajouté !";setTimeout(closeAI,900);}
+  try{
+    const data=JSON.parse(extractJSON(await callAI(buildAIPrompt())));
+    const nq=addQuestionnaireTo(vId("aiTheme"),data,vId("aiSujet"));
+    if(document.getElementById("aiIllus").checked){const n=await autoIllustrate(nq,msg);renderCreator();msg.className="msg ok";msg.textContent="✅ Questionnaire ajouté !"+(n?" ("+n+" image"+(n>1?"s":"")+")":"");}
+    else{msg.className="msg ok";msg.textContent="✅ Questionnaire ajouté !";}
+    setTimeout(closeAI,1100);
+  }
   catch(e){msg.className="msg err";msg.textContent="❌ "+e.message;}
 }
 function saveAIKey(){const k=document.getElementById("aiKey").value.trim();if(k)localStorage.setItem("qp_ai_key",k);localStorage.setItem("qp_ai_provider",document.getElementById("aiProv").value);const m=document.getElementById("aiMsg");m.className="msg ok";m.textContent="🔑 Réglages enregistrés.";document.getElementById("aiKey").value="";document.getElementById("aiKey").placeholder="•••• (clé enregistrée)";}
@@ -1111,7 +1118,12 @@ async function txtGenerate(){
   if(!txt){msg.className="msg err";msg.textContent="Colle un texte.";return;}
   if(!getAIKey()){msg.className="msg err";msg.textContent="❌ Aucune clé. Utilise « Copier le prompt ».";return;}
   msg.className="msg";msg.textContent="⏳ Structuration…";
-  try{const data=JSON.parse(extractJSON(await callAI(buildTextPrompt(txt))));addQuestionnaireTo("__new",data,data.titre||"Import");msg.className="msg ok";msg.textContent="✅ Thème ajouté !";setTimeout(closeTextImport,900);}
+  try{
+    const data=JSON.parse(extractJSON(await callAI(buildTextPrompt(txt))));
+    const nq=addQuestionnaireTo("__new",data,data.titre||"Import");
+    const n=await autoIllustrate(nq,msg);if(n)renderCreator();
+    msg.className="msg ok";msg.textContent="✅ Thème ajouté !"+(n?" ("+n+" image"+(n>1?"s":"")+")":"");setTimeout(closeTextImport,1100);
+  }
   catch(e){msg.className="msg err";msg.textContent="❌ "+e.message;}
 }
 
