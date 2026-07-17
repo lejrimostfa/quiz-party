@@ -171,6 +171,18 @@
   .opt-row input[type=radio],.opt-row input[type=checkbox]{width:22px;height:22px;flex:0 0 auto;}
   .gal-item{display:flex;gap:10px;align-items:center;background:#fafaff;border:2px solid #ececf5;border-radius:12px;padding:12px;margin-bottom:8px;cursor:pointer;}
   .gal-item:hover{border-color:var(--accent);}
+  /* créateur : navigation par profondeur */
+  .crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-bottom:12px;}
+  .crumb{background:rgba(255,255,255,.15);color:#fff;padding:8px 12px;border-radius:10px;font-size:13px;font-weight:700;max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .crumb.active{background:var(--accent);color:var(--bg1);}
+  .crumb-sep{color:#fff;opacity:.6;font-weight:800;}
+  .cz-section{color:#fff;font-weight:800;font-size:14px;margin:6px 2px 8px;}
+  .cz-card{display:flex;align-items:center;gap:10px;background:#fff;border-radius:14px;padding:14px;margin-bottom:10px;box-shadow:0 6px 18px rgba(0,0,0,.18);cursor:pointer;border:2px solid transparent;}
+  .cz-card:hover{border-color:var(--accent);}
+  .cz-card .cz-main{flex:1;min-width:0;}
+  .cz-card .cz-main b{font-size:16px;}
+  .cz-add{width:100%;padding:15px;font-size:15px;background:rgba(255,255,255,.12);color:#fff;border:2px dashed rgba(255,255,255,.45);border-radius:14px;margin-bottom:10px;}
+  .cz-fields{background:#fff;border-radius:16px;padding:14px;margin-bottom:12px;box-shadow:0 6px 18px rgba(0,0,0,.18);}
 </style>
 </head>
 <body>
@@ -264,22 +276,25 @@
 <div id="creator" class="screen hidden">
   <div class="card">
     <h2>🛠️ Créateur de quiz</h2>
+    <div id="czPicker"></div>
     <label class="lbl">Nom du quiz</label>
-    <input class="fld" id="czTitle" placeholder="Ex : Soirée anniversaire" oninput="edQuiz.titre=this.value">
+    <input class="fld" id="czTitle" placeholder="Ex : Soirée anniversaire" oninput="edQuiz.titre=this.value;renderBreadcrumb()">
     <div class="sub" id="czCount" style="margin-top:8px"></div>
     <div class="row2" style="margin-top:12px">
       <button class="ghost" onclick="openAI()">🤖 Générer un questionnaire (IA)</button>
       <button class="ghost" onclick="openTextImport()">📝 Importer depuis texte (IA)</button>
     </div>
   </div>
+  <div id="czBreadcrumb" class="crumbs"></div>
   <div id="czList"></div>
-  <button class="ghost" onclick="czAddTheme()">＋ Ajouter un thème</button>
-  <button class="cta" style="margin-top:12px" onclick="czPlay()">▶️ Jouer ce quiz</button>
-  <div class="row2">
-    <button class="ghost" onclick="czExport()">💾 Exporter (.json)</button>
-    <button class="ghost" onclick="czShareLink()">🔗 Lien de partage</button>
+  <div id="czActions">
+    <button class="cta" style="margin-top:12px" onclick="czPlay()">▶️ Jouer ce quiz</button>
+    <div class="row2">
+      <button class="ghost" onclick="czExport()">💾 Exporter (.json)</button>
+      <button class="ghost" onclick="czShareLink()">🔗 Lien de partage</button>
+    </div>
+    <button class="ghost" onclick="czReset()">🗑️ Vider</button>
   </div>
-  <button class="ghost" onclick="czReset()">🗑️ Vider</button>
   <div id="czMsg" class="msg"></div>
   <button class="link" onclick="goLanding()">↩︎ Accueil</button>
 </div>
@@ -872,47 +887,96 @@ let edQuiz={titre:"",themes:[]};
 let qedCtx=null; // {ti, qzi, qi(-1=new), draft}
 function el(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e;}
 
-function openCreator(){edQuiz=clone(quiz);document.getElementById("czTitle").value=edQuiz.titre||"";document.getElementById("czMsg").textContent="";renderCreator();show("creator");}
+let czNav={level:"quiz"};   // {level:'quiz'|'theme'|'questionnaire', ti, qzi}
+let czLibrary=[];
+function openCreator(){
+  edQuiz=clone(quiz);czNav={level:"quiz"};
+  document.getElementById("czTitle").value=edQuiz.titre||"";
+  document.getElementById("czMsg").textContent="";
+  document.getElementById("czPicker").innerHTML="";
+  renderCreator();show("creator");
+  discoverQuizzes("quizzes/").then(list=>{czLibrary=list;renderPicker();});
+}
+function renderPicker(){
+  const box=document.getElementById("czPicker");box.innerHTML="";
+  if(!czLibrary.length)return;
+  box.appendChild(el("label","lbl","Partir d'un quiz existant"));
+  const sel=document.createElement("select");sel.className="fld";
+  sel.innerHTML='<option value="">— Quiz courant —</option>'+czLibrary.map((it,i)=>'<option value="'+i+'">'+esc(it.quiz.titre)+' ('+totalQuestions(it.quiz)+' q)</option>').join("");
+  sel.onchange=()=>{const i=sel.value;if(i===""){return;}if(!confirm("Charger « "+czLibrary[i].quiz.titre+" » ? Le travail non exporté sera remplacé.")){sel.value="";return;}edQuiz=clone(czLibrary[i].quiz);czNav={level:"quiz"};document.getElementById("czTitle").value=edQuiz.titre||"";renderCreator();};
+  box.appendChild(sel);
+}
 function renderCreator(){
   document.getElementById("czCount").textContent=totalQuestions(edQuiz)+" questions au total";
+  renderBreadcrumb();
+  document.getElementById("czActions").classList.toggle("hidden",czNav.level!=="quiz");
   const c=document.getElementById("czList");c.innerHTML="";
-  edQuiz.themes.forEach((th,ti)=>{
-    const tbox=el("div","ed-theme");
-    const thead=el("div","thead");
-    const tin=el("input","fld");tin.value=th.titre||"";tin.placeholder="Nom du thème (ex : Histoire des samouraïs)";tin.oninput=()=>th.titre=tin.value;
-    const tdel=el("button","icon-btn","✕");tdel.onclick=()=>{if(confirm("Supprimer ce thème ?")){edQuiz.themes.splice(ti,1);renderCreator();}};
-    thead.appendChild(tin);thead.appendChild(tdel);tbox.appendChild(thead);
-    tbox.appendChild(el("div","sub",themeQuestions(th)+" questions dans ce thème"));
-    th.questionnaires.forEach((qz,qzi)=>tbox.appendChild(renderQzEditor(ti,th,qzi,qz)));
-    const addQz=el("button","ghost","＋ Ajouter un questionnaire");addQz.style.marginTop="8px";addQz.onclick=()=>{th.questionnaires.push({titre:"",mode:"tour",chrono:0,questions:[]});renderCreator();};
-    tbox.appendChild(addQz);
-    c.appendChild(tbox);
-  });
+  if(czNav.level==="quiz")renderQuizLevel(c);
+  else if(czNav.level==="theme")renderThemeLevel(c);
+  else renderQuestionnaireLevel(c);
 }
-function renderQzEditor(ti,th,qzi,qz){
-  const box=el("div","ed-qz");
-  const head=el("div","thead");
-  const tin=el("input","fld");tin.value=qz.titre||"";tin.placeholder="Titre du questionnaire";tin.oninput=()=>qz.titre=tin.value;
-  const del=el("button","icon-btn","✕");del.onclick=()=>{th.questionnaires.splice(qzi,1);renderCreator();};
-  head.appendChild(tin);head.appendChild(del);box.appendChild(head);
-  box.appendChild(el("label","lbl","Mode (imposé aux joueurs)"));
-  const seg=el("div","seg wrap");
-  ["tour","pick","buzzer"].forEach(m=>{const b=el("button",qz.mode===m?"on":"",MODE_META[m].icon+" "+MODE_META[m].label);b.type="button";b.onclick=()=>{qz.mode=m;renderCreator();};seg.appendChild(b);});
-  box.appendChild(seg);
-  const cw=el("div");cw.appendChild(el("label","lbl","Chrono par question (s, 0 = off)"));
-  const ci=el("input","fld");ci.type="number";ci.min="0";ci.value=qz.chrono||0;ci.oninput=()=>qz.chrono=parseInt(ci.value)||0;cw.appendChild(ci);box.appendChild(cw);
+function renderBreadcrumb(){
+  const bc=document.getElementById("czBreadcrumb");if(!bc)return;bc.innerHTML="";
+  const mk=(label,onClick,active)=>{const b=el("button","crumb"+(active?" active":""),label);if(onClick&&!active)b.onclick=onClick;else b.disabled=true;return b;};
+  bc.appendChild(mk("📋 "+(edQuiz.titre||"Quiz"),()=>{czNav={level:"quiz"};renderCreator();},czNav.level==="quiz"));
+  const th=czNav.ti!=null?edQuiz.themes[czNav.ti]:null;
+  if(th){bc.appendChild(el("span","crumb-sep","›"));bc.appendChild(mk("📗 "+(th.titre||"Thème"),()=>{czNav={level:"theme",ti:czNav.ti};renderCreator();},czNav.level==="theme"));}
+  if(czNav.level==="questionnaire"&&th&&th.questionnaires[czNav.qzi]){bc.appendChild(el("span","crumb-sep","›"));bc.appendChild(mk("🗂️ "+(th.questionnaires[czNav.qzi].titre||"Questionnaire"),null,true));}
+}
+function czCard(title,meta,badge,onOpen,onDel){
+  const card=el("div","cz-card");
+  const main=el("div","cz-main");main.innerHTML="<b>"+esc(title||"(sans nom)")+"</b>"+(badge||"")+"<div class='sub'>"+esc(meta)+"</div>";
+  card.appendChild(main);card.onclick=onOpen;
+  const d=el("button","icon-btn","✕");d.onclick=e=>{e.stopPropagation();onDel();};card.appendChild(d);
+  return card;
+}
+function czAddBtn(label,on){const b=el("button","cz-add",label);b.onclick=on;return b;}
+function labeledInput(label,val,on){const w=el("div");w.appendChild(el("label","lbl",label));const i=el("input","fld");i.value=val||"";i.oninput=()=>on(i.value);w.appendChild(i);return w;}
+function labeledNum(label,val,on){const w=el("div");w.appendChild(el("label","lbl",label));const i=el("input","fld");i.type="number";i.min="0";i.value=(val!=null?val:0);i.oninput=()=>on(i.value);w.appendChild(i);return w;}
+
+function renderQuizLevel(c){
+  c.appendChild(el("div","cz-section","📗 Thèmes ("+edQuiz.themes.length+")"));
+  edQuiz.themes.forEach((th,ti)=>{
+    c.appendChild(czCard(th.titre,th.questionnaires.length+" questionnaires · "+themeQuestions(th)+" questions","",
+      ()=>{czNav={level:"theme",ti};renderCreator();},
+      ()=>{if(confirm("Supprimer ce thème ?")){edQuiz.themes.splice(ti,1);renderCreator();}}));
+  });
+  if(!edQuiz.themes.length)c.appendChild(el("div","sub","Aucun thème — ajoute-en un pour commencer."));
+  c.appendChild(czAddBtn("＋ Ajouter un thème",()=>{edQuiz.themes.push({titre:"Nouveau thème",questionnaires:[]});czNav={level:"theme",ti:edQuiz.themes.length-1};renderCreator();}));
+}
+function renderThemeLevel(c){
+  const th=edQuiz.themes[czNav.ti];if(!th){czNav={level:"quiz"};return renderCreator();}
+  const f=el("div","cz-fields");f.appendChild(labeledInput("Nom du thème",th.titre,v=>{th.titre=v;renderBreadcrumb();}));c.appendChild(f);
+  c.appendChild(el("div","cz-section","🗂️ Questionnaires ("+th.questionnaires.length+")"));
+  th.questionnaires.forEach((qz,qzi)=>{
+    c.appendChild(czCard(qz.titre,qz.questions.length+" questions"+(qz.chrono?" · ⏱️ "+qz.chrono+"s":""),' <span class="badge mode">'+MODE_META[qz.mode].icon+" "+MODE_META[qz.mode].label+"</span>",
+      ()=>{czNav={level:"questionnaire",ti:czNav.ti,qzi};renderCreator();},
+      ()=>{if(confirm("Supprimer ce questionnaire ?")){th.questionnaires.splice(qzi,1);renderCreator();}}));
+  });
+  if(!th.questionnaires.length)c.appendChild(el("div","sub","Aucun questionnaire."));
+  c.appendChild(czAddBtn("＋ Ajouter un questionnaire",()=>{th.questionnaires.push({titre:"Nouveau questionnaire",mode:"tour",chrono:0,questions:[]});czNav={level:"questionnaire",ti:czNav.ti,qzi:th.questionnaires.length-1};renderCreator();}));
+}
+function renderQuestionnaireLevel(c){
+  const th=edQuiz.themes[czNav.ti],qz=th&&th.questionnaires[czNav.qzi];if(!qz){czNav={level:"theme",ti:czNav.ti};return renderCreator();}
+  const f=el("div","cz-fields");
+  f.appendChild(labeledInput("Titre du questionnaire",qz.titre,v=>{qz.titre=v;renderBreadcrumb();}));
+  f.appendChild(el("label","lbl","Mode (imposé aux joueurs)"));
+  const seg=el("div","seg wrap");["tour","pick","buzzer"].forEach(m=>{const b=el("button",qz.mode===m?"on":"",MODE_META[m].icon+" "+MODE_META[m].label);b.type="button";b.onclick=()=>{qz.mode=m;renderCreator();};seg.appendChild(b);});
+  f.appendChild(seg);
+  f.appendChild(labeledNum("Chrono par question (s, 0 = off)",qz.chrono,v=>qz.chrono=parseInt(v)||0));
+  c.appendChild(f);
+  c.appendChild(el("div","cz-section","❓ Questions ("+qz.questions.length+")"));
   qz.questions.forEach((q,qi)=>{
     const m=(hasImage(q)?'🖼️':'')+(q.son?'🔊':'')+(hasVideo(q)?'🎬':'');
     const row=el("div","ed-q");
     row.innerHTML='<span class="pip" style="background:'+DIFF_COLOR[q.difficulte||1]+'">'+ptsFor(q)+'</span><span class="qt">'+TYPE_META[q.type||'reveal'].icon+' '+esc(q.question||"(vide)")+'</span><span>'+m+'</span>';
-    const edit=el("button","mini","✎");edit.onclick=()=>openQed(ti,qzi,qi);
+    const edit=el("button","mini","✎");edit.onclick=()=>openQed(czNav.ti,czNav.qzi,qi);
     const dq=el("button","mini del","✕");dq.onclick=()=>{qz.questions.splice(qi,1);renderCreator();};
-    row.appendChild(edit);row.appendChild(dq);box.appendChild(row);
+    row.appendChild(edit);row.appendChild(dq);c.appendChild(row);
   });
-  const addq=el("button","ghost","＋ Ajouter une question");addq.style.marginTop="6px";addq.onclick=()=>openQed(ti,qzi,-1);box.appendChild(addq);
-  return box;
+  if(!qz.questions.length)c.appendChild(el("div","sub","Aucune question."));
+  c.appendChild(czAddBtn("＋ Ajouter une question",()=>openQed(czNav.ti,czNav.qzi,-1)));
 }
-function czAddTheme(){edQuiz.themes.push({titre:"",questionnaires:[{titre:"Questionnaire 1",mode:"tour",chrono:0,questions:[]}]});renderCreator();}
 
 /* ----- éditeur de question ----- */
 function field(label,control){const w=el("div");w.appendChild(el("label","lbl",label));w.appendChild(control);return w;}
@@ -1205,18 +1269,23 @@ async function autoIllustrate(qz,msgEl){
 let library=[];
 function openGallery(){document.getElementById("galleryOverlay").classList.remove("hidden");scanLibrary();}
 function closeGallery(){document.getElementById("galleryOverlay").classList.add("hidden");}
-async function scanLibrary(){
-  const folder=((document.getElementById("libFolder").value||"quizzes/").trim()).replace(/\/*$/,"/");
-  const list=document.getElementById("libList"),msg=document.getElementById("galMsg");
-  msg.textContent="";list.innerHTML="<div class='sub'>Scan…</div>";
+// Découvre les quiz d'un dossier (listing serveur, sinon index.json). Réutilisé par la bibliothèque et le créateur.
+async function discoverQuizzes(folder){
+  folder=((folder||"quizzes/").trim()).replace(/\/*$/,"/");
   let files=[];
   try{const r=await fetch(folder,{cache:"no-store"});if(r.ok){const html=await r.text();files=[...html.matchAll(/href="([^"?]+\.json)"/gi)].map(m=>decodeURIComponent(m[1].split("/").pop()));}}catch(e){}
   files=[...new Set(files)].filter(f=>f.toLowerCase()!=="index.json");
   if(!files.length){try{const r=await fetch(folder+"index.json",{cache:"no-store"});if(r.ok){const j=await r.json();files=(Array.isArray(j)?j:[]).map(x=>typeof x==="string"?x:(x.file||x.url||"")).filter(Boolean).map(f=>f.split("/").pop());}}catch(e){}}
-  if(!files.length){list.innerHTML="";msg.className="msg err";msg.textContent="❌ Aucun .json dans « "+folder+" » (lance en mode serveur : npm start).";return;}
-  const loaded=await Promise.all(files.map(async f=>{try{const r=await fetch(folder+f,{cache:"no-store"});if(!r.ok)return null;const q=normalizeQuiz(await r.json());if(validateQuiz(q))return null;return {url:folder+f,name:f,quiz:q,checked:false};}catch(e){return null;}}));
-  library=loaded.filter(Boolean);
-  if(!library.length){list.innerHTML="";msg.className="msg err";msg.textContent="❌ Fichiers trouvés mais aucun quiz valide.";return;}
+  const loaded=await Promise.all(files.map(async f=>{try{const r=await fetch(folder+f,{cache:"no-store"});if(!r.ok)return null;const q=normalizeQuiz(await r.json());if(validateQuiz(q))return null;return {url:folder+f,name:f,quiz:q};}catch(e){return null;}}));
+  return loaded.filter(Boolean);
+}
+async function scanLibrary(){
+  const folder=((document.getElementById("libFolder").value||"quizzes/").trim()).replace(/\/*$/,"/");
+  const list=document.getElementById("libList"),msg=document.getElementById("galMsg");
+  msg.textContent="";list.innerHTML="<div class='sub'>Scan…</div>";
+  const found=await discoverQuizzes(folder);
+  if(!found.length){list.innerHTML="";msg.className="msg err";msg.textContent="❌ Aucun quiz valide dans « "+folder+" » (lance en mode serveur : npm start).";return;}
+  library=found.map(x=>({...x,checked:false}));
   renderLibrary();
 }
 function renderLibrary(){

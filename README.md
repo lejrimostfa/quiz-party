@@ -64,9 +64,17 @@ et il apparaît tout seul.
 
 ## ✍️ Créer un quiz (mode Créateur)
 
-Dans **🛠️ Créateur** : nomme le **quiz**, ajoute des **thèmes**, et dans chaque thème ajoute des
-**questionnaires** (titre, **mode**, chrono) puis des **questions**. Trois façons de remplir un
-questionnaire :
+Dans **🛠️ Créateur**, on navigue **par profondeur** (fil d'Ariane en haut) — à chaque niveau on ne
+voit que ce niveau, sous forme de cards :
+
+```
+📋 Mon quiz         → cards des THÈMES         + ＋ thème
+📋 › 📗 Thème        → cards des QUESTIONNAIRES + ＋ questionnaire
+📋 › 📗 › 🗂️ Quest.  → liste des QUESTIONS      + ＋ question
+```
+
+On peut aussi **partir d'un quiz existant** (menu déroulant alimenté par le dossier `quizzes/`).
+Chaque questionnaire a un **titre**, un **mode** et un **chrono**. Trois façons de le remplir :
 
 1. **À la main** — éditeur de question : type, difficulté, réponse, **explication**, options,
    médias (image / son / vidéo / **YouTube** / lien).
