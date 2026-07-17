@@ -1246,7 +1246,7 @@ async function scanLibrary(){
   const list=document.getElementById("libList"),msg=document.getElementById("galMsg");
   msg.textContent="";list.innerHTML="<div class='sub'>Scan…</div>";
   const found=await discoverQuizzes(folder);
-  if(!found.length){list.innerHTML="";msg.className="msg err";msg.textContent="❌ Aucun quiz valide dans « "+folder+" » (lance en mode serveur : npm start).";return;}
+  if(!found.length){list.innerHTML="";msg.className="msg";msg.textContent="📭 Bibliothèque vide — dépose tes fichiers .json dans « "+folder+" » (mode serveur requis).";return;}
   library=found.map(x=>({...x,checked:false}));
   renderLibrary();
 }

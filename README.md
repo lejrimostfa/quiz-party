@@ -188,8 +188,9 @@ questions cochées s'affiche en direct.
 > un fichier avec `questionnaires` est aplati (chaque questionnaire devient un thème) ; un
 > fichier v2/v3 `{ "themes": [{ "nom", "questions" }] }` devient un thème en mode tour.
 
-Des exemples sont dans [`examples/`](./examples) et surtout le dossier
-[`quizzes/`](./quizzes) (bibliothèque : `scandales.json` avec les 3 modes).
+La **bibliothèque** [`quizzes/`](./quizzes) est vide au départ : dépose tes propres `.json`
+dedans (au format ci-dessus) et ils apparaissent automatiquement. Des exemples de format sont
+dans [`examples/`](./examples).
 
 ---
 
