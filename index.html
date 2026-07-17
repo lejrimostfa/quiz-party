@@ -193,7 +193,7 @@
     <h2>🎲 Le thème</h2>
     <div id="themeInfo" class="sub"></div>
     <div class="row2" style="margin-top:12px">
-      <button class="ghost" onclick="openGallery()">📚 Galerie</button>
+      <button class="ghost" onclick="openGallery()">📚 Bibliothèque</button>
       <button class="ghost" onclick="showImport()">📥 Charger un JSON</button>
     </div>
   </div>
@@ -264,10 +264,7 @@
     <button class="ghost" onclick="czExport()">💾 Exporter (.json)</button>
     <button class="ghost" onclick="czShareLink()">🔗 Lien de partage</button>
   </div>
-  <div class="row2">
-    <button class="ghost" onclick="openGallery()">📚 Galerie</button>
-    <button class="ghost" onclick="czReset()">🗑️ Vider</button>
-  </div>
+  <button class="ghost" onclick="czReset()">🗑️ Vider</button>
   <div id="czMsg" class="msg"></div>
   <button class="link" onclick="goLanding()">↩︎ Accueil</button>
 </div>
@@ -311,17 +308,18 @@
 <div id="aiOverlay" class="overlay hidden">
   <div class="modal">
     <h2>🤖 Générer un questionnaire (IA)</h2>
-    <label class="lbl">Sujet / catégorie</label>
+    <label class="lbl">Thème / sujet</label>
     <input class="fld" id="aiSujet" placeholder="Ex : scandales politiques & histoire">
     <div class="row2">
-      <div><label class="lbl">Mode de jeu</label>
+      <div><label class="lbl">Type</label>
+        <select class="fld" id="aiType"><option value="mixte">🎲 Mixte</option><option value="choix">🔘 Choix unique</option><option value="vraifaux">⚖️ Vrai / Faux</option><option value="reveal">🎙️ Réponse libre</option><option value="multi">☑️ Choix multiples</option><option value="estimation">🔢 Estimation</option></select></div>
+      <div><label class="lbl">Mode</label>
         <select class="fld" id="aiMode"><option value="libre">🎲 Libre</option><option value="tour">🔄 Tour par tour</option><option value="buzzer">🔔 Buzzer</option></select></div>
-      <div><label class="lbl">Questions / palier</label><input class="fld" id="aiNQ" type="number" value="3" min="1" max="8"></div>
     </div>
-    <label class="lbl">Types de questions</label>
-    <div id="aiTypes" class="ai-types"></div>
-    <label class="lbl">Langue</label>
-    <input class="fld" id="aiLang" value="français">
+    <div class="row2">
+      <div><label class="lbl">Nombre de questions</label><input class="fld" id="aiNQ" type="number" value="10" min="1" max="40"></div>
+      <div><label class="lbl">Langue</label><input class="fld" id="aiLang" value="français"></div>
+    </div>
     <div id="aiMsg" class="msg"></div>
     <div class="row2" style="margin:12px 0">
       <button class="ghost" onclick="aiCopyPrompt()">📋 Copier le prompt</button>
@@ -343,20 +341,23 @@
 <!-- ================= GALLERY MODAL ================= -->
 <div id="galleryOverlay" class="overlay hidden">
   <div class="modal">
-    <h2>📚 Galerie de thèmes</h2>
-    <p class="sub">Charge un thème public, ou colle l'URL d'un fichier JSON (lien « raw » GitHub/Gist).</p>
-    <label class="lbl">Charger depuis une URL</label>
-    <div class="row2" style="margin-bottom:10px">
-      <input class="fld" id="galUrl" placeholder="https://.../mon-theme.json">
-      <button class="cta" style="box-shadow:none;margin:0" onclick="loadFromUrl()">Charger</button>
-    </div>
-    <label class="lbl">Index de galerie</label>
+    <h2>📚 Bibliothèque</h2>
+    <p class="sub">Coche les quiz à enchaîner dans le parcours. Dépose simplement tes fichiers <code>.json</code> dans le dossier ci-dessous — ils apparaissent automatiquement (mode serveur requis).</p>
     <div class="row2" style="margin-bottom:8px">
-      <input class="fld" id="galIndex" placeholder="examples/gallery.json">
-      <button class="ghost" style="margin:0" onclick="loadGalleryIndex()">Actualiser</button>
+      <input class="fld" id="libFolder" value="quizzes/" placeholder="quizzes/">
+      <button class="ghost" style="margin:0" onclick="scanLibrary()">🔄 Scanner</button>
     </div>
-    <div id="galList"></div>
+    <div id="libList"></div>
+    <div id="libTotal" class="sub" style="margin-top:6px"></div>
     <div id="galMsg" class="msg"></div>
+    <button class="cta" style="margin-top:10px;box-shadow:none" onclick="composeParcours()">✅ Composer le parcours</button>
+    <details>
+      <summary>Charger un seul fichier depuis une URL</summary>
+      <div class="row2" style="margin-top:8px">
+        <input class="fld" id="galUrl" placeholder="https://.../theme.json">
+        <button class="ghost" style="margin:0" onclick="loadFromUrl()">Charger</button>
+      </div>
+    </details>
     <button class="ghost" style="margin-top:8px" onclick="closeGallery()">Fermer</button>
   </div>
 </div>
@@ -1062,14 +1063,6 @@ function openAI(){
   document.getElementById("aiOverlay").classList.remove("hidden");
 }
 function closeAI(){document.getElementById("aiOverlay").classList.add("hidden");}
-function buildAITypes(){
-  const c=document.getElementById("aiTypes");c.innerHTML="";
-  Object.entries(TYPE_META).forEach(([k,m])=>{
-    const l=document.createElement("label");const cb=document.createElement("input");cb.type="checkbox";cb.value=k;cb.checked=["reveal","choix","vraifaux"].includes(k);
-    l.appendChild(cb);l.appendChild(document.createTextNode(" "+m.icon+" "+m.label));c.appendChild(l);
-  });
-}
-function aiGetTypes(){const t=[...document.querySelectorAll("#aiTypes input:checked")].map(c=>c.value);return t.length?t:["reveal"];}
 function vId(id){return (document.getElementById(id).value||"").trim();}
 function schemaBlock(){
   return [
@@ -1083,11 +1076,14 @@ function schemaBlock(){
   ].join("\n");
 }
 function buildAIPrompt(){
-  const sujet=vId("aiSujet")||"culture générale",mode=vId("aiMode"),nQ=vId("aiNQ")||3,lang=vId("aiLang")||"français";
+  const sujet=vId("aiSujet")||"culture générale",type=vId("aiType"),mode=vId("aiMode"),nQ=vId("aiNQ")||10,lang=vId("aiLang")||"français";
+  const typeInstr=type==="mixte"
+    ? "Varie les types (choix unique, vrai/faux, réponse libre, et quelques emoji-rebus)."
+    : 'Toutes les questions de type "'+type+'" ('+(TYPE_META[type]?TYPE_META[type].label:type)+").";
   return [
 "Tu génères UN questionnaire de quiz de soirée. Réponds UNIQUEMENT avec un objet JSON valide, sans texte ni balises autour.",
-"Sujet/catégorie : "+sujet+". Langue : "+lang+". Environ "+nQ+" questions par palier de difficulté (facile/moyen/difficile).",
-"Types autorisés (varie-les) : "+aiGetTypes().join(", ")+".",
+"Sujet/catégorie : "+sujet+". Langue : "+lang+". "+nQ+" questions au total, réparties sur des difficultés variées (1 facile, 2 moyen, 3 difficile).",
+typeInstr,
 schemaBlock(),
 "Structure attendue :",
 '{"titre":"'+sujet+'","categorie":"'+sujet+'","icone":"<emoji>","mode":"'+mode+'","questions":[ … ]}'
@@ -1194,21 +1190,58 @@ async function genImage(){
 /* =====================================================================
    14. GALERIE / URL / PARTAGE / REPRISE
    ===================================================================== */
-function openGallery(){document.getElementById("galleryOverlay").classList.remove("hidden");loadGalleryIndex();}
+let library=[]; // {url, name, theme, checked}
+function openGallery(){document.getElementById("galleryOverlay").classList.remove("hidden");scanLibrary();}
 function closeGallery(){document.getElementById("galleryOverlay").classList.add("hidden");}
-async function loadGalleryIndex(){
-  const url=vId("galIndex")||"examples/gallery.json",msg=document.getElementById("galMsg"),list=document.getElementById("galList");
-  msg.textContent="";list.innerHTML="<div class='sub'>Chargement…</div>";
+// Scanne un dossier : liste ses .json automatiquement (listing du serveur), sinon index.json.
+async function scanLibrary(){
+  const folder=((document.getElementById("libFolder").value||"quizzes/").trim()).replace(/\/*$/,"/");
+  const list=document.getElementById("libList"),msg=document.getElementById("galMsg");
+  msg.textContent="";list.innerHTML="<div class='sub'>Scan…</div>";
+  let files=[];
   try{
-    const r=await fetch(url);if(!r.ok)throw new Error("HTTP "+r.status);
-    const items=await r.json();list.innerHTML="";
-    if(!Array.isArray(items)||!items.length){list.innerHTML="<div class='sub'>Galerie vide.</div>";return;}
-    items.forEach(it=>{
-      const d=document.createElement("div");d.className="gal-item";
-      d.innerHTML='<div style="flex:1"><b>'+esc(it.titre||"Thème")+'</b>'+(it.description?'<div class="sub">'+esc(it.description)+'</div>':'')+'</div>'+(it.categorie?'<span class="gcat">'+esc(it.categorie)+'</span>':'');
-      d.onclick=()=>loadFromUrl(it.url);list.appendChild(d);
-    });
-  }catch(e){list.innerHTML="";msg.className="msg err";msg.textContent="❌ Index introuvable ("+e.message+"). Vérifie l'URL / CORS.";}
+    const r=await fetch(folder,{cache:"no-store"});
+    if(r.ok){const html=await r.text();files=[...html.matchAll(/href="([^"?]+\.json)"/gi)].map(m=>decodeURIComponent(m[1].split("/").pop()));}
+  }catch(e){}
+  files=[...new Set(files)].filter(f=>f.toLowerCase()!=="index.json");
+  if(!files.length){ // fallback : manifest index.json
+    try{const r=await fetch(folder+"index.json",{cache:"no-store"});if(r.ok){const j=await r.json();files=(Array.isArray(j)?j:[]).map(x=>typeof x==="string"?x:(x.file||x.url||"")).filter(Boolean).map(f=>f.split("/").pop());}}catch(e){}
+  }
+  if(!files.length){list.innerHTML="";msg.className="msg err";msg.textContent="❌ Aucun .json dans « "+folder+" » (lance en mode serveur : npm start).";return;}
+  const loaded=await Promise.all(files.map(async f=>{
+    try{const r=await fetch(folder+f,{cache:"no-store"});if(!r.ok)return null;const t=normalizeTheme(await r.json());if(validateTheme(t))return null;return {url:folder+f,name:f,theme:t,checked:false};}catch(e){return null;}
+  }));
+  library=loaded.filter(Boolean);
+  if(!library.length){list.innerHTML="";msg.className="msg err";msg.textContent="❌ Fichiers trouvés mais aucun quiz valide.";return;}
+  renderLibrary();
+}
+function renderLibrary(){
+  const list=document.getElementById("libList");list.innerHTML="";
+  library.forEach(it=>{
+    const nq=totalQuestions(it.theme);
+    const cats=[...new Set(it.theme.questionnaires.map(q=>q.categorie).filter(Boolean))].join(", ");
+    const modes=[...new Set(it.theme.questionnaires.map(q=>MODE_META[q.mode].icon))].join("");
+    const row=el("div","gal-item");
+    const cb=document.createElement("input");cb.type="checkbox";cb.checked=it.checked;cb.style.cssText="width:22px;height:22px;flex:0 0 auto";
+    cb.onchange=()=>{it.checked=cb.checked;updateLibTotal();};
+    const info=el("div");info.style.flex="1";
+    info.innerHTML="<b>"+esc(it.theme.titre)+"</b> "+modes+"<div class='sub'>"+it.theme.questionnaires.length+" questionnaires · "+nq+" questions"+(cats?" · "+esc(cats):"")+"</div>";
+    row.appendChild(cb);row.appendChild(info);
+    row.onclick=e=>{if(e.target!==cb){cb.checked=!cb.checked;it.checked=cb.checked;updateLibTotal();}};
+    list.appendChild(row);
+  });
+  updateLibTotal();
+}
+function updateLibTotal(){
+  const sel=library.filter(it=>it.checked),nq=sel.reduce((n,it)=>n+totalQuestions(it.theme),0);
+  document.getElementById("libTotal").textContent=sel.length?("✅ "+sel.length+" quiz cochés · "+nq+" questions dans le parcours"):"Coche des quiz pour composer un parcours.";
+}
+function composeParcours(){
+  const sel=library.filter(it=>it.checked),msg=document.getElementById("galMsg");
+  if(!sel.length){msg.className="msg err";msg.textContent="❌ Coche au moins un quiz.";return;}
+  const questionnaires=[];sel.forEach(it=>it.theme.questionnaires.forEach(qz=>questionnaires.push(clone(qz))));
+  theme={titre:sel.length===1?sel[0].theme.titre:"Parcours ("+sel.length+" quiz · "+questionnaires.reduce((n,q)=>n+q.questions.length,0)+" questions)",questionnaires};
+  renderThemeInfo();closeGallery();
 }
 async function loadFromUrl(u){
   const url=(typeof u==="string"?u:vId("galUrl")).trim(),msg=document.getElementById("galMsg");
@@ -1259,7 +1292,6 @@ document.getElementById("schemaExample").textContent=JSON.stringify({
   ]}]
 },null,2);
 
-buildAITypes();
 loadEnv();
 loadFromHash();
 renderThemeInfo();

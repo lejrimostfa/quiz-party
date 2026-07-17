@@ -39,13 +39,14 @@ Avec un **timer** actif, la valeur décroît de 100 % à 50 % pendant le décomp
 ### Le plus simple
 Double-clique sur `index.html`. Le jeu marche **hors ligne** si tes médias sont embarqués.
 
-### Via un petit serveur (recommandé pour l'IA et la galerie)
+### Via un petit serveur (recommandé)
 ```bash
-npm start                       # http://localhost:3000
-# ou
-python3 -m http.server 8000     # http://localhost:8000
+npm start                       # http://localhost:3000 (python, liste le dossier quizzes/)
 ```
-Le mode serveur est **nécessaire** pour lire `.env` (clé IA) et charger des quiz par lien.
+Le mode serveur est **nécessaire** pour : lire `.env` (clé IA), charger des quiz par lien, et
+surtout **lister automatiquement le dossier `quizzes/`** (la bibliothèque). `npm start` utilise
+`python3 -m http.server`, qui expose le listing du dossier — dépose un `.json` dans `quizzes/`
+et il apparaît tout seul.
 
 ---
 
@@ -56,9 +57,10 @@ icône, **mode**, chrono), puis des **questions**. Trois façons de remplir un q
 
 1. **À la main** — éditeur de question : type, difficulté, réponse, **explication**, options,
    médias (image / son / vidéo / **YouTube** / lien).
-2. **🤖 Générer un questionnaire (IA)** — donne un sujet, un mode, le nombre de questions et les
-   types voulus. L'IA produit un questionnaire **dans le bon style** (paliers de difficulté,
-   explications, quelques emoji-rebus). Elle **n'invente pas d'URL** de média.
+2. **🤖 Générer un questionnaire (IA)** — c'est volontairement minimal : choisis un **sujet**, un
+   **type** (mixte ou un type précis), un **mode** et le **nombre de questions**, puis « ✨ Générer ».
+   Le questionnaire s'ajoute au thème ; tu peux ensuite **modifier ou supprimer** chaque question.
+   L'IA produit le bon style (paliers, explications, emoji-rebus) et **n'invente pas d'URL** de média.
 3. **📝 Importer depuis texte (IA)** — colle un quiz écrit à la main (réponses + explication après
    « — », QCM `a) b) c)`, Vrai/Faux) → l'IA le **structure** en un questionnaire.
 
@@ -110,10 +112,18 @@ OPENAI_API_KEY=sk-...
 
 ---
 
-## 📚 Galerie, URL et partage
+## 📚 Bibliothèque & parcours (50-100 questions)
 
-- **📚 Galerie** — thèmes publics depuis un index JSON ([`examples/gallery.json`](./examples/gallery.json)).
-- **URL** — colle le lien « raw » d'un `.json` (CORS requis côté serveur distant).
+Dans **▶️ Jouer → 📚 Bibliothèque** : l'app **liste automatiquement** tous les `.json` du dossier
+[`quizzes/`](./quizzes) (aucun ajout manuel). **Coche** les quiz que tu veux enchaîner, puis
+**« ✅ Composer le parcours »** : leurs questionnaires sont mis bout à bout pour former une session
+de la longueur que tu veux (par ex. 50 à 100 questions, de catégories et modes variés). Le total de
+questions cochées s'affiche en direct.
+
+- Pour ajouter un quiz : dépose son `.json` dans `quizzes/` — il apparaît au prochain scan.
+- Fallback : si le serveur ne liste pas les dossiers, l'app lit `quizzes/index.json` (liste de
+  fichiers). En double-clic (`file://`), utilise plutôt « Charger un JSON » ou l'URL.
+- **URL** — dans la bibliothèque, « Charger un seul fichier depuis une URL » (lien « raw » ; CORS requis).
 - **🔗 Lien de partage** — encode le thème dans l'URL (`#q=…`) ; idéal pour les thèmes légers.
 
 ---
@@ -170,11 +180,15 @@ emoji-rebus, blind test).
 ```
 quiz-party/
 ├── index.html                     # L'application complète (Créateur + Jouer)
-├── examples/
-│   ├── theme-scandales.json       # Thème v4 de référence (3 questionnaires)
-│   ├── quiz-apero.json            # Ancien format (migré auto)
-│   ├── quiz-types-demo.json       # Démo des types de questions
-│   └── gallery.json               # Index de la galerie
+├── quizzes/                       # 📚 Bibliothèque : dépose tes .json ici (listés auto)
+│   ├── scandales.json
+│   ├── cinema-musique.json
+│   ├── geo-histoire.json
+│   └── index.json                 # Fallback si le serveur ne liste pas les dossiers
+├── examples/                      # Exemples / démos (formats v2/v3/v4)
+│   ├── theme-scandales.json
+│   ├── quiz-apero.json
+│   └── quiz-types-demo.json
 ├── .env.example                   # Modèle pour .env (clé IA locale)
 ├── package.json
 ├── .gitignore                     # .env est ignoré
