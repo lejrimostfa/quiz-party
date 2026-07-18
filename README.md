@@ -83,6 +83,9 @@ Chaque thème a un **titre**, un **mode** et un **chrono**. Trois façons de le 
    niveau imposé) et le **nombre de questions**, puis « ✨ Générer ».
    Le thème s'ajoute au quiz ; tu peux ensuite **modifier ou supprimer** chaque question — dont sa
    **difficulté**, via un sélecteur **coloré** (🟢 Facile / 🔵 Moyen / 🟠 Difficile / 🔴 Expert).
+   Les questions générées qui **existent déjà** dans le quiz en cours sont **filtrées automatiquement**
+   (comparaison de texte normalisée, côté navigateur, **sans coût de tokens**) ; le nombre de doublons
+   ignorés est indiqué.
    L'IA produit le bon style (paliers, explications, emoji-rebus) et **n'invente pas d'URL** de média.
    Types spéciaux « à deviner » : **🧩 Rébus emoji**, **📸 Image** (l'IA fournit un `imageQuery` →
    l'image Wikipédia sert d'énigme), **🎧 Son / blind test** et **🎬 Vidéo** (l'IA donne la réponse

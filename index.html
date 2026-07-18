@@ -1252,15 +1252,28 @@ function addThemeFromData(data,titre){
   edQuiz.themes.push(th);renderCreator();
   return th;
 }
+// Signature d'une question pour détecter les doublons (accents/ponctuation/casse ignorés, emojis conservés). 0 token.
+function qSig(txt){return String(txt||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[\s.,;:!?¿¡'"«»“”’()\[\]{}\-–—…]/g,"");}
+function existingQSigs(){const s=new Set();(edQuiz.themes||[]).forEach(th=>(th.questions||[]).forEach(q=>{const k=qSig(q.question);if(k)s.add(k);}));return s;}
+// Retire les questions déjà présentes dans le quiz en cours + les doublons internes au lot.
+function dedupeQuestions(questions){
+  const seen=existingQSigs(),kept=[];let removed=0;
+  (questions||[]).forEach(q=>{const k=qSig(q&&q.question);if(k&&seen.has(k)){removed++;return;}if(k)seen.add(k);kept.push(q);});
+  return {kept,removed};
+}
 async function aiGenerate(){
   const msg=document.getElementById("aiMsg");if(!getAIKey()){msg.className="msg err";msg.textContent="❌ Aucune clé. Ajoute-la dans .env, via « Clé API », ou « Copier le prompt ».";return;}
   msg.className="msg";msg.textContent="⏳ Génération…";
   try{
     const data=JSON.parse(extractJSON(await callAI(buildAIPrompt())));
+    const {kept,removed}=dedupeQuestions(data.questions);   // filtre les doublons côté client (0 token)
+    data.questions=kept;
+    if(!kept.length)throw new Error("Toutes les questions générées existaient déjà dans le quiz. Relance avec un sujet plus précis.");
+    const dupNote=removed?" ("+removed+" doublon"+(removed>1?"s":"")+" ignoré"+(removed>1?"s":"")+")":"";
     const nq=addThemeFromData(data,vId("aiSujet"));
-    if(document.getElementById("aiIllus").checked){const n=await autoIllustrate(nq,msg);renderCreator();msg.className="msg ok";msg.textContent="✅ Thème ajouté !"+(n?" ("+n+" image"+(n>1?"s":"")+")":"");}
-    else{msg.className="msg ok";msg.textContent="✅ Thème ajouté !";}
-    setTimeout(closeAI,1100);
+    if(document.getElementById("aiIllus").checked){const n=await autoIllustrate(nq,msg);renderCreator();msg.className="msg ok";msg.textContent="✅ Thème ajouté !"+(n?" ("+n+" image"+(n>1?"s":"")+")":"")+dupNote;}
+    else{msg.className="msg ok";msg.textContent="✅ Thème ajouté !"+dupNote;}
+    setTimeout(closeAI,1400);
   }
   catch(e){msg.className="msg err";msg.textContent="❌ "+e.message;}
 }
