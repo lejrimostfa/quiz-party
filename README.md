@@ -79,8 +79,11 @@ Chaque thème a un **titre**, un **mode** et un **chrono**. Trois façons de le 
 1. **À la main** — éditeur de question : type, difficulté, réponse, **explication**, options,
    médias (image / son / vidéo / **YouTube** / lien).
 2. **🤖 Générer un thème (IA)** — c'est volontairement minimal : choisis un **sujet**, un
-   **type** (mixte ou un type précis), un **mode**, une **difficulté** (variées en paliers, ou un
-   niveau imposé) et le **nombre de questions**, puis « ✨ Générer ».
+   **type** (mixte ou un type précis), un **mode**, une **difficulté** (variées en paliers,
+   **🎲 aléatoire/surprise**, ou un niveau imposé) et le **nombre de questions**, puis « ✨ Générer ».
+   Le prompt inclut une **liste compressée** des énoncés déjà présents pour que l'IA **évite les
+   redondances** (en plus du filtre client). En mode **surprise**, la difficulté reste **cachée
+   jusqu'à l'ouverture** de la question (voir plus bas).
    Le thème s'ajoute au quiz ; tu peux ensuite **modifier ou supprimer** chaque question — dont sa
    **difficulté**, via un sélecteur **coloré** (🟢 Facile / 🔵 Moyen / 🟠 Difficile / 🔴 Expert).
    Les questions générées qui **existent déjà** dans le quiz en cours sont **filtrées automatiquement**
@@ -134,10 +137,18 @@ OPENAI_API_KEY=sk-...
 
 1. **▶️ Jouer** → charge un thème (galerie, fichier, URL, ou celui que tu viens de créer).
 2. Nomme tes équipes (jusqu'à 6).
-3. **Commencer** : on joue thème par thème, questions **regroupées par difficulté**.
-   Selon le **mode du thème** : tour par tour, au choix (grille de numéros), ou buzzer.
+3. **Commencer** : on joue thème par thème, questions **regroupées par difficulté** (sauf en
+   mode **🎲 surprise** — voir ci-dessous). Selon le **mode du thème** : tour par tour, au choix
+   (grille de numéros), ou buzzer.
 4. Pour chaque question : média + réponse → **Révéler** (réponse + **explication**) → attribuer.
-5. Le classement final s'affiche à la fin. La partie en cours est **sauvegardée** (reprise possible).
+5. Le **⏱️ chrono est réglable en direct** (boutons **−/＋**, `↺` pour revenir au réglage du thème) :
+   l'hôte peut durcir ou faciliter le temps de réponse en cours de partie, même si le thème n'avait
+   pas de chrono. Le réglage vaut pour les questions suivantes et survit à une reprise.
+6. **🎲 Difficulté surprise** (option du thème, activable à la création ou via la difficulté
+   « aléatoire » de l'IA) : les questions **ne sont pas rangées** du plus facile au plus difficile,
+   les **points sont masqués** sur le plateau « au choix », et **la couleur/le niveau ne se révèlent
+   qu'à l'ouverture** de la question. Les joueurs ne savent pas à l'avance ce qui est difficile.
+7. Le classement final s'affiche à la fin. La partie en cours est **sauvegardée** (reprise possible).
 
 ---
 
@@ -186,7 +197,8 @@ questions cochées s'affiche en direct.
 | Quiz     | `themes`      | Liste des thèmes (obligatoire).                                             |
 | Thème    | `titre`       | Nom du thème / sujet (histoire, géo, films…).                              |
 | Thème    | `mode`        | `tour` (défaut) · `pick` (au choix) · `buzzer` — **imposé aux joueurs**.    |
-| Thème    | `chrono`      | Timer par défaut en secondes (0 = off).                                    |
+| Thème    | `chrono`      | Timer par défaut en secondes (0 = off) — **réglable en direct** en partie.  |
+| Thème    | `surprise`    | `true` = difficulté masquée jusqu'à l'ouverture (pas de tri, points cachés). |
 | Thème    | `questions`   | Liste des questions du thème.                                              |
 | Question | `type`        | `reveal` (défaut) · `choix` · `multi` · `vraifaux` · `texte` · `estimation`.|
 | Question | `difficulte`  | 1-4 → points (2/5/10/20).                                                  |
