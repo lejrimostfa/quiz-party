@@ -79,8 +79,10 @@ Chaque thème a un **titre**, un **mode** et un **chrono**. Trois façons de le 
 1. **À la main** — éditeur de question : type, difficulté, réponse, **explication**, options,
    médias (image / son / vidéo / **YouTube** / lien).
 2. **🤖 Générer un thème (IA)** — c'est volontairement minimal : choisis un **sujet**, un
-   **type** (mixte ou un type précis), un **mode** et le **nombre de questions**, puis « ✨ Générer ».
-   Le thème s'ajoute au quiz ; tu peux ensuite **modifier ou supprimer** chaque question.
+   **type** (mixte ou un type précis), un **mode**, une **difficulté** (variées en paliers, ou un
+   niveau imposé) et le **nombre de questions**, puis « ✨ Générer ».
+   Le thème s'ajoute au quiz ; tu peux ensuite **modifier ou supprimer** chaque question — dont sa
+   **difficulté**, via un sélecteur **coloré** (🟢 Facile / 🔵 Moyen / 🟠 Difficile / 🔴 Expert).
    L'IA produit le bon style (paliers, explications, emoji-rebus) et **n'invente pas d'URL** de média.
 3. **📝 Importer depuis texte (IA)** — colle un quiz écrit à la main (réponses + explication après
    « — », QCM `a) b) c)`, Vrai/Faux) → l'IA le **structure** en un thème.

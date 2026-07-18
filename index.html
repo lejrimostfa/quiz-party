@@ -184,6 +184,7 @@
   .seg button.on{background:#fff;color:var(--ink);box-shadow:0 2px 6px rgba(0,0,0,.1);}
   .seg.wrap{flex-wrap:wrap;}
   .seg.wrap button{flex:1 1 30%;min-width:90px;}
+  .seg.diff-seg button{flex:1 1 42%;min-width:0;font-weight:800;}
   .opt-row{display:flex;gap:8px;align-items:center;margin-bottom:6px;}
   .opt-row input[type=radio],.opt-row input[type=checkbox]{width:22px;height:22px;flex:0 0 auto;}
   .gal-item{display:flex;gap:10px;align-items:center;background:#fafaff;border:2px solid #ececf5;border-radius:12px;padding:12px;margin-bottom:8px;cursor:pointer;}
@@ -383,9 +384,12 @@
         <select class="fld" id="aiMode"><option value="tour">🔄 Tour par tour</option><option value="pick">🔢 Au choix</option><option value="buzzer">🔔 Buzzer</option></select></div>
     </div>
     <div class="row2">
+      <div><label class="lbl">Difficulté</label>
+        <select class="fld" id="aiDiff"><option value="mixte">🎚️ Variées (paliers)</option><option value="1">🎈 Facile</option><option value="2">🎯 Moyen</option><option value="3">🧠 Difficile</option><option value="4">🔥 Expert</option></select></div>
       <div><label class="lbl">Nombre de questions</label><input class="fld" id="aiNQ" type="number" value="10" min="1" max="40"></div>
-      <div><label class="lbl">Langue</label><input class="fld" id="aiLang" value="français"></div>
     </div>
+    <label class="lbl">Langue</label>
+    <input class="fld" id="aiLang" value="français">
     <label class="lbl" style="display:flex;align-items:center;gap:8px;cursor:pointer">
       <input type="checkbox" id="aiIllus" checked style="width:auto;flex:0 0 auto"> 🖼️ Illustrer automatiquement (Wikipédia, gratuit)
     </label>
@@ -438,12 +442,7 @@
     <label class="lbl">Type de question</label>
     <div class="seg wrap" id="qedTypeSel"></div>
     <label class="lbl">Difficulté</label>
-    <select class="fld" id="qedDiff">
-      <option value="1">🎈 Facile — 2 pts</option>
-      <option value="2">🎯 Moyen — 5 pts</option>
-      <option value="3">🧠 Difficile — 10 pts</option>
-      <option value="4">🔥 Expert — 20 pts</option>
-    </select>
+    <div class="seg wrap diff-seg" id="qedDiffSel"></div>
     <label class="lbl">Question (texte ou emojis 🕵️‍♂️📜)</label>
     <textarea class="fld" id="qedQ" style="min-height:70px" placeholder="L'énoncé — peut être une suite d'emojis"></textarea>
 
@@ -1063,7 +1062,7 @@ function openQed(ti,qi){
   qedCtx={ti,qi,draft:clone(src)};
   const d=qedCtx.draft;if(!d.type)d.type="reveal";
   document.getElementById("qedTitle").textContent=qi>=0?"Modifier la question":"Nouvelle question";
-  document.getElementById("qedDiff").value=String(d.difficulte||1);
+  renderQedDiffSel();
   document.getElementById("qedQ").value=d.question||"";
   document.getElementById("qedExpl").value=d.explication||"";
   document.getElementById("qedYt").value=d.youtube||"";
@@ -1079,6 +1078,18 @@ function openQed(ti,qi){
 }
 function closeQed(){document.getElementById("qedOverlay").classList.add("hidden");qedCtx=null;}
 function renderQedTypeSel(){const sel=document.getElementById("qedTypeSel");sel.innerHTML="";QED_TYPES.forEach(t=>{const b=el("button",qedCtx.draft.type===t?"on":"",TYPE_META[t].icon+" "+TYPE_META[t].label);b.type="button";b.onclick=()=>{qedCtx.draft.type=t;renderQedTypeSel();renderQedType();};sel.appendChild(b);});}
+const DIFF_ICON={1:"🎈",2:"🎯",3:"🧠",4:"🔥"};
+function renderQedDiffSel(){
+  const sel=document.getElementById("qedDiffSel");sel.innerHTML="";
+  const cur=qedCtx.draft.difficulte||1;
+  [1,2,3,4].forEach(d=>{
+    const on=cur===d;
+    const b=el("button",on?"on":"",DIFF_ICON[d]+" "+DIFF_LABEL[d]+" · "+DIFF_POINTS[d]+" pts");b.type="button";
+    if(on){b.style.background=DIFF_COLOR[d];b.style.color="#fff";}else{b.style.color=DIFF_COLOR[d];}
+    b.onclick=()=>{qedCtx.draft.difficulte=d;renderQedDiffSel();};
+    sel.appendChild(b);
+  });
+}
 function renderQedType(){
   const d=qedCtx.draft,t=d.type,wrap=document.getElementById("qedAnswer");wrap.innerHTML="";
   if(t==="reveal"||t==="texte"){
@@ -1120,7 +1131,7 @@ function optionsEditor(d,t){
 }
 function saveQed(){
   const d=qedCtx.draft;
-  d.difficulte=parseInt(document.getElementById("qedDiff").value);
+  d.difficulte=Math.min(4,Math.max(1,parseInt(d.difficulte)||1));
   d.question=document.getElementById("qedQ").value.trim();
   d.explication=document.getElementById("qedExpl").value.trim();if(!d.explication)delete d.explication;
   if(!d.question){alert("Il faut une question.");return;}
@@ -1212,10 +1223,13 @@ function schemaBlock(){
   ].join("\n");
 }
 function buildAIPrompt(){
-  const sujet=vId("aiSujet")||"culture générale",type=vId("aiType"),mode=vId("aiMode"),nQ=vId("aiNQ")||10,lang=vId("aiLang")||"français";
+  const sujet=vId("aiSujet")||"culture générale",type=vId("aiType"),mode=vId("aiMode"),nQ=vId("aiNQ")||10,lang=vId("aiLang")||"français",diff=vId("aiDiff")||"mixte";
   const typeInstr=type==="mixte"?"Varie les types (choix, vrai/faux, réponse libre, emoji-rebus).":'Toutes les questions de type "'+type+'" ('+(TYPE_META[type]?TYPE_META[type].label:type)+").";
+  const diffInstr=diff==="mixte"
+    ?'Difficultés variées, réparties en paliers du plus facile au plus difficile (champ "difficulte" de 1 à 4).'
+    :'Toutes les questions au niveau '+DIFF_LABEL[diff]+' : mets "difficulte":'+diff+' pour chacune, et calibre réellement la difficulté à ce niveau.';
   return ["Tu génères UN questionnaire de quiz. Réponds UNIQUEMENT avec un objet JSON valide, sans texte ni balises autour.",
-"Sujet : "+sujet+". Langue : "+lang+". "+nQ+" questions au total, difficultés variées.",typeInstr,schemaBlock(),
+"Sujet : "+sujet+". Langue : "+lang+". "+nQ+" questions au total.",diffInstr,typeInstr,schemaBlock(),
 "Structure attendue :",'{"titre":"'+sujet+'","mode":"'+mode+'","questions":[ … ]}'].join("\n");
 }
 function aiCopyPrompt(){const p=buildAIPrompt(),msg=document.getElementById("aiMsg");navigator.clipboard.writeText(p).then(()=>{msg.className="msg ok";msg.textContent="📋 Prompt copié ! Colle-le dans ChatGPT/Claude, puis « Importer un JSON ».";},()=>{document.getElementById("jsonInput").value=p;showImport();});}
