@@ -379,7 +379,7 @@
     <input class="fld" id="aiSujet" placeholder="Ex : histoire des samouraïs">
     <div class="row2">
       <div><label class="lbl">Type</label>
-        <select class="fld" id="aiType"><option value="mixte">🎲 Mixte</option><option value="choix">🔘 Choix unique</option><option value="vraifaux">⚖️ Vrai / Faux</option><option value="reveal">🎙️ Réponse libre</option><option value="multi">☑️ Choix multiples</option><option value="estimation">🔢 Estimation</option></select></div>
+        <select class="fld" id="aiType" onchange="if(this.value==='image')document.getElementById('aiIllus').checked=true"><option value="mixte">🎲 Mixte</option><option value="choix">🔘 Choix unique</option><option value="vraifaux">⚖️ Vrai / Faux</option><option value="reveal">🎙️ Réponse libre</option><option value="emoji">🧩 Rébus emoji</option><option value="image">📸 Image (à deviner)</option><option value="son">🎧 Son / blind test</option><option value="video">🎬 Vidéo (à deviner)</option><option value="multi">☑️ Choix multiples</option><option value="estimation">🔢 Estimation</option></select></div>
       <div><label class="lbl">Mode</label>
         <select class="fld" id="aiMode"><option value="tour">🔄 Tour par tour</option><option value="pick">🔢 Au choix</option><option value="buzzer">🔔 Buzzer</option></select></div>
     </div>
@@ -1224,7 +1224,14 @@ function schemaBlock(){
 }
 function buildAIPrompt(){
   const sujet=vId("aiSujet")||"culture générale",type=vId("aiType"),mode=vId("aiMode"),nQ=vId("aiNQ")||10,lang=vId("aiLang")||"français",diff=vId("aiDiff")||"mixte";
-  const typeInstr=type==="mixte"?"Varie les types (choix, vrai/faux, réponse libre, emoji-rebus).":'Toutes les questions de type "'+type+'" ('+(TYPE_META[type]?TYPE_META[type].label:type)+").";
+  const SPECIAL_INSTR={
+    emoji:'Toutes les questions en RÉBUS EMOJI : type "reveal", le champ "question" est UNIQUEMENT une suite d\'emojis qui évoque la réponse (ex : "🕵️‍♂️📜🇺🇸" → Watergate ; "🎨🕰️🇪🇸" → Salvador Dalí). Fournis "reponse" et "explication" (ce que signifient les emojis).',
+    image:'Toutes les questions en DEVINETTE IMAGE : type "reveal". Le champ "question" pose la devinette de façon neutre (ex : "📸 Quel est ce monument ?", "Quelle est cette personnalité ?", "Quel est cet animal ?") SANS révéler la réponse. Ajoute "imageQuery" = terme de recherche Wikipédia COURT et CONCRET pointant vers LA RÉPONSE (ex : "Tour Eiffel", "Léonard de Vinci"). Donne "reponse" et "explication". N\'invente AUCUNE URL.',
+    son:'Toutes les questions en BLIND TEST AUDIO : type "reveal". Le champ "question" = une consigne d\'écoute neutre (ex : "🎧 Quel est ce morceau ?", "🎧 De quel film vient cette musique ?", "🎧 Quelle est cette réplique culte ?"). Donne "reponse" et "explication". Ajoute la clé "youtube":"" (vide — l\'hôte collera le lien). N\'invente AUCUNE URL.',
+    video:'Toutes les questions en DEVINETTE VIDÉO : type "reveal". Le champ "question" = une consigne neutre (ex : "🎬 De quel film vient cet extrait ?", "🎬 Quel est ce clip ?"). Donne "reponse" et "explication". Ajoute la clé "youtube":"" (vide — l\'hôte collera le lien). N\'invente AUCUNE URL.'
+  };
+  const typeInstr=type==="mixte"?"Varie les types (choix, vrai/faux, réponse libre, rébus emoji)."
+    :SPECIAL_INSTR[type]||('Toutes les questions de type "'+type+'" ('+(TYPE_META[type]?TYPE_META[type].label:type)+").");
   const diffInstr=diff==="mixte"
     ?'Difficultés variées, réparties en paliers du plus facile au plus difficile (champ "difficulte" de 1 à 4).'
     :'Toutes les questions au niveau '+DIFF_LABEL[diff]+' : mets "difficulte":'+diff+' pour chacune, et calibre réellement la difficulté à ce niveau.';

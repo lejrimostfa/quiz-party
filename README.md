@@ -84,6 +84,9 @@ Chaque thème a un **titre**, un **mode** et un **chrono**. Trois façons de le 
    Le thème s'ajoute au quiz ; tu peux ensuite **modifier ou supprimer** chaque question — dont sa
    **difficulté**, via un sélecteur **coloré** (🟢 Facile / 🔵 Moyen / 🟠 Difficile / 🔴 Expert).
    L'IA produit le bon style (paliers, explications, emoji-rebus) et **n'invente pas d'URL** de média.
+   Types spéciaux « à deviner » : **🧩 Rébus emoji**, **📸 Image** (l'IA fournit un `imageQuery` →
+   l'image Wikipédia sert d'énigme), **🎧 Son / blind test** et **🎬 Vidéo** (l'IA donne la réponse
+   et un `youtube` **vide** que l'hôte complète). Tous sont des questions `reveal` avec média.
 3. **📝 Importer depuis texte (IA)** — colle un quiz écrit à la main (réponses + explication après
    « — », QCM `a) b) c)`, Vrai/Faux) → l'IA le **structure** en un thème.
 
