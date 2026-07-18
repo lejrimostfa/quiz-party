@@ -36,6 +36,8 @@
   .big-card{padding:40px 18px;border-radius:24px;font-size:28px;font-weight:900;color:var(--bg1);
     background:linear-gradient(120deg,var(--accent),var(--accent2));box-shadow:0 12px 30px rgba(251,133,0,.35);line-height:1.25;}
   .big-card.play{background:linear-gradient(120deg,#4361ee,#7209b7);color:#fff;box-shadow:0 12px 30px rgba(67,97,238,.4);}
+  .big-card.board{background:linear-gradient(120deg,#f9c80e,#fb8500);color:#3a2a00;box-shadow:0 12px 30px rgba(249,200,14,.4);}
+  @media(min-width:560px){.big-card.board{grid-column:1 / -1;padding:28px 18px;}.big-card.board .ic{font-size:40px;}}
   .big-card .ic{font-size:52px;display:block;margin-bottom:6px;}
   .big-card span.d{display:block;font-size:14px;font-weight:600;opacity:.85;margin-top:8px;}
 
@@ -134,6 +136,20 @@
   .rank{display:flex;justify-content:space-between;background:#f4f4fb;color:var(--ink);border-radius:12px;padding:12px 16px;margin-bottom:8px;font-weight:700;}
   .rank .medal{margin-right:8px;}
 
+  .hof-head,.hof-row{display:grid;grid-template-columns:1fr 3em 4.2em 4.2em 4.2em;gap:4px;align-items:center;padding:10px 12px;color:var(--ink);}
+  .hof-head{font-size:11px;font-weight:800;color:var(--muted);}
+  .hof-head span:not(:first-child),.hof-row span:not(:first-child){text-align:center;}
+  .hof-row{background:#f4f4fb;border-radius:12px;margin-bottom:6px;font-weight:700;}
+  .hof-name{display:flex;align-items:center;gap:6px;min-width:0;}
+  .hof-name span,.hof-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .hof-name .medal{flex:0 0 auto;}
+  .hist-row{background:#f4f4fb;border-radius:12px;padding:10px 14px;margin-bottom:8px;color:var(--ink);}
+  .hist-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:2px;}
+
+  .picker-row{display:flex;gap:8px;align-items:stretch;}
+  .picker-row .fld{flex:1;min-width:0;}
+  .picker-new{flex:0 0 auto;width:auto;white-space:nowrap;margin:0;}
+
   textarea.code{width:100%;min-height:150px;border-radius:12px;border:2px solid #ececf5;padding:12px;font-family:ui-monospace,Menlo,monospace;font-size:13px;color:var(--ink);}
   .msg{font-size:13px;font-weight:700;margin-top:8px;}
   .msg.err{color:var(--bad);} .msg.ok{color:#12813f;}
@@ -197,6 +213,7 @@
   <div class="landing-cards">
     <button class="big-card" onclick="openCreator()"><span class="ic">🛠️</span>Créateur<span class="d">Créer des quiz — à la main ou avec l'IA</span></button>
     <button class="big-card play" onclick="openPlay()"><span class="ic">▶️</span>Jouer<span class="d">Équipes, questions, points, buzzer</span></button>
+    <button class="big-card board" onclick="openBoard()"><span class="ic">🏆</span>Classement<span class="d">Palmarès des équipes au fil des parties</span></button>
   </div>
 </div>
 
@@ -269,6 +286,21 @@
   </div>
   <div class="card" style="margin-top:18px"><h2>Classement</h2><div id="ranking"></div></div>
   <button class="cta" onclick="openPlay()">🔄 Rejouer</button>
+  <button class="link" onclick="goLanding()">↩︎ Accueil</button>
+</div>
+
+<!-- ================= LEADERBOARD ================= -->
+<div id="board" class="screen hidden">
+  <div class="card">
+    <h2>🏆 Palmarès des équipes</h2>
+    <div class="sub">Cumul de toutes les parties terminées sur cet appareil.</div>
+    <div id="boardHof" style="margin-top:14px"></div>
+  </div>
+  <div class="card">
+    <h2>🕘 Dernières parties</h2>
+    <div id="boardHistory"></div>
+  </div>
+  <button class="ghost" onclick="clearBoard()">🗑️ Réinitialiser le classement</button>
   <button class="link" onclick="goLanding()">↩︎ Accueil</button>
 </div>
 
@@ -851,8 +883,61 @@ function endGame(){
   document.getElementById("winName").textContent=sorted[0].name+" — "+sorted[0].score+" pts";
   const medals=["🥇","🥈","🥉"];
   document.getElementById("ranking").innerHTML=sorted.map((t,i)=>'<div class="rank" style="border-left:6px solid '+t.c+'"><span><span class="medal">'+(medals[i]||"·")+'</span>'+esc(t.name)+'</span><span>'+t.score+' pts</span></div>').join("");
+  recordGame(sorted);
   show("winner");
 }
+
+/* =====================================================================
+   10b. CLASSEMENT (palmarès persistant)
+   ===================================================================== */
+function readBoard(){try{return JSON.parse(localStorage.getItem("qp_board"))||[];}catch(e){return [];}}
+function writeBoard(g){try{localStorage.setItem("qp_board",JSON.stringify(g));}catch(e){}}
+function recordGame(sorted){
+  // sorted = équipes déjà triées par score décroissant ; on ignore les parties « vides » (0 point partout).
+  if(!sorted.length||sorted.every(t=>t.score===0))return;
+  const board=readBoard();
+  board.unshift({
+    date:new Date().toISOString(),
+    quiz:(quiz&&quiz.titre)||"Quiz",
+    teams:sorted.map(t=>({name:t.name,score:t.score})),
+    winner:sorted[0].name
+  });
+  if(board.length>200)board.length=200;   // garde-fou
+  writeBoard(board);
+}
+function aggregateBoard(board){
+  const map={};
+  board.forEach(g=>{
+    const top=g.teams.length?g.teams[0].score:0;
+    g.teams.forEach(t=>{
+      const k=t.name.trim()||"(sans nom)";
+      const s=map[k]||(map[k]={name:k,games:0,wins:0,total:0,best:0});
+      s.games++;s.total+=t.score;if(t.score>s.best)s.best=t.score;
+      if(t.score===top&&top>0)s.wins++;   // victoire (ex æquo comptés gagnants tous les deux)
+    });
+  });
+  return Object.values(map).sort((a,b)=>b.wins-a.wins||b.total-a.total||b.best-a.best);
+}
+function openBoard(){renderBoard();show("board");}
+function renderBoard(){
+  const board=readBoard();
+  const hof=document.getElementById("boardHof");
+  const hist=document.getElementById("boardHistory");
+  if(!board.length){
+    hof.innerHTML='<div class="sub">Aucune partie enregistrée pour l\'instant. Joue une partie jusqu\'au bout et le palmarès se remplira ici. 🎉</div>';
+    hist.innerHTML="";return;
+  }
+  const agg=aggregateBoard(board);
+  const medals=["🥇","🥈","🥉"];
+  hof.innerHTML='<div class="hof-head"><span>Équipe</span><span>🏆</span><span>Parties</span><span>Total</span><span>Record</span></div>'+
+    agg.map((s,i)=>'<div class="hof-row"><span class="hof-name"><span class="medal">'+(medals[i]||(i+1+"."))+'</span>'+esc(s.name)+'</span><span>'+s.wins+'</span><span>'+s.games+'</span><span>'+s.total+'</span><span>'+s.best+'</span></div>').join("");
+  hist.innerHTML=board.slice(0,12).map(g=>{
+    const d=new Date(g.date),dd=isNaN(d)?"":d.toLocaleDateString('fr-FR',{day:'2-digit',month:'short'})+" "+d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
+    const line=g.teams.map((t,i)=>(i===0?"🥇 ":"")+esc(t.name)+" ("+t.score+")").join(" · ");
+    return '<div class="hist-row"><div class="hist-top"><b>'+esc(g.quiz)+'</b><span class="sub">'+dd+'</span></div><div class="sub">'+line+'</div></div>';
+  }).join("");
+}
+function clearBoard(){if(confirm("Effacer tout le palmarès enregistré ?")){try{localStorage.removeItem("qp_board");}catch(e){}renderBoard();}}
 
 /* =====================================================================
    11. IMPORT (texte / fichier)
@@ -890,12 +975,24 @@ function openCreator(){
 }
 function renderPicker(){
   const box=document.getElementById("czPicker");box.innerHTML="";
-  if(!czLibrary.length)return;
   box.appendChild(el("label","lbl","Partir d'un quiz existant"));
-  const sel=document.createElement("select");sel.className="fld";
-  sel.innerHTML='<option value="">— Quiz courant —</option>'+czLibrary.map((it,i)=>'<option value="'+i+'">'+esc(it.quiz.titre)+' ('+totalQuestions(it.quiz)+' q)</option>').join("");
-  sel.onchange=()=>{const i=sel.value;if(i===""){return;}if(czDirty()&&!confirm("Charger « "+czLibrary[i].quiz.titre+" » ? Des modifications non enregistrées seront remplacées.")){sel.value="";return;}edQuiz=clone(czLibrary[i].quiz);czNav={level:"quiz"};czMarkSaved();document.getElementById("czTitle").value=edQuiz.titre||"";renderCreator();};
-  box.appendChild(sel);
+  const row=el("div","picker-row");
+  const newBtn=el("button","ghost picker-new","🆕 Nouveau quiz");newBtn.type="button";newBtn.onclick=czNew;
+  if(czLibrary.length){
+    const sel=document.createElement("select");sel.className="fld";
+    sel.innerHTML='<option value="">— Quiz courant —</option>'+czLibrary.map((it,i)=>'<option value="'+i+'">'+esc(it.quiz.titre)+' ('+totalQuestions(it.quiz)+' q)</option>').join("");
+    sel.onchange=()=>{const i=sel.value;if(i===""){return;}if(czDirty()&&!confirm("Charger « "+czLibrary[i].quiz.titre+" » ? Des modifications non enregistrées seront remplacées.")){sel.value="";return;}edQuiz=clone(czLibrary[i].quiz);czNav={level:"quiz"};czMarkSaved();document.getElementById("czTitle").value=edQuiz.titre||"";renderCreator();};
+    row.appendChild(sel);
+  }
+  row.appendChild(newBtn);
+  box.appendChild(row);
+}
+function czNew(){
+  if(czDirty()&&!confirm("Commencer un nouveau quiz vierge ? Des modifications non enregistrées seront perdues."))return;
+  edQuiz={titre:"",themes:[]};czNav={level:"quiz"};czMarkSaved();
+  document.getElementById("czTitle").value="";
+  document.getElementById("czMsg").textContent="";document.getElementById("czMsg").className="msg";
+  renderCreator();document.getElementById("czTitle").focus();
 }
 function renderCreator(){
   document.getElementById("czCount").textContent=totalQuestions(edQuiz)+" questions au total";
@@ -1308,7 +1405,7 @@ function discardResume(){clearState();document.getElementById("resumeCard").clas
 /* =====================================================================
    15. NAVIGATION + INIT
    ===================================================================== */
-function show(id){["landing","play","creator","game","winner"].forEach(s=>document.getElementById(s).classList.add("hidden"));document.getElementById(id).classList.remove("hidden");window.scrollTo(0,0);}
+function show(id){["landing","play","creator","game","winner","board"].forEach(s=>document.getElementById(s).classList.add("hidden"));document.getElementById(id).classList.remove("hidden");window.scrollTo(0,0);}
 function goLanding(){clearTimer();show("landing");}
 function openPlay(){renderThemeInfo();renderTeams();checkResume();show("play");}
 

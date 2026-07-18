@@ -4,12 +4,15 @@ Un **créateur et jeu de quiz** en équipes, pour les soirées entre amis.
 Toute l'application tient dans **un seul fichier** : [`index.html`](./index.html) — aucune
 installation, aucune base de données, aucun serveur obligatoire.
 
-Deux entrées, une UX simple :
+Trois entrées, une UX simple :
 
 - **🛠️ Créateur** — crée des quiz **à la main ou avec l'IA** (texte **et génération d'images**),
-  organisés en thèmes.
+  organisés en thèmes. Un bouton **💾 Enregistrer** garde le brouillon dans le navigateur.
 - **▶️ Jouer** — crée les équipes, joue les questions **en linéaire par difficulté**, compte les
   points, avec **buzzer** et **timer**.
+- **🏆 Classement** — le **palmarès des équipes** au fil des parties : chaque partie terminée est
+  enregistrée localement (victoires, parties jouées, total de points, record), avec l'historique
+  des dernières parties.
 
 Une partie se joue sur **un écran partagé** (TV ou laptop), l'hôte anime.
 
