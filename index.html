@@ -908,6 +908,16 @@ document.addEventListener("keydown",e=>{
   const n=parseInt(e.key);
   if(n>=1&&n<=teams.length){current.buzz=n-1;clearTimer();renderModeBadge(teams[n-1].name+" a buzzé en premier !");}
 });
+// Échap ferme le modal ouvert (le plus au-dessus), via sa vraie fonction de fermeture (nettoyage inclus).
+const OVERLAY_CLOSE={importOverlay:hideImport,txtOverlay:closeTextImport,aiOverlay:closeAI,galleryOverlay:closeGallery,qedOverlay:closeQed};
+document.addEventListener("keydown",e=>{
+  if(e.key!=="Escape"&&e.key!=="Esc")return;
+  const open=[...document.querySelectorAll(".overlay:not(.hidden)")];
+  if(!open.length)return;
+  const top=open[open.length-1];const fn=OVERLAY_CLOSE[top.id];
+  if(fn)fn();else top.classList.add("hidden");
+  e.preventDefault();
+});
 
 /* =====================================================================
    9. SCORING + progression
