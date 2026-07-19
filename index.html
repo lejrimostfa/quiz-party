@@ -449,7 +449,7 @@
       <button class="ghost" onclick="document.getElementById('fileInput').click()">📂 Fichier .json</button>
       <button class="cta" style="box-shadow:none;margin:0" onclick="loadFromInput()">✅ Charger</button>
     </div>
-    <input type="file" id="fileInput" accept=".json,application/json" class="hidden" onchange="loadFromFile(event)">
+    <input type="file" id="fileInput" accept=".json,.txt" class="hidden" onchange="loadFromFile(event)">
     <button class="ghost" onclick="hideImport()">Fermer</button>
     <details>
       <summary>📖 Format JSON</summary>
