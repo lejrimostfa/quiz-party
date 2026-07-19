@@ -127,8 +127,25 @@
   .qmedia img{max-width:100%;max-height:300px;border-radius:14px;box-shadow:0 6px 18px rgba(0,0,0,.2);}
   .qmedia audio{width:100%;margin-top:6px;}
   .qmedia video{max-width:100%;max-height:300px;border-radius:14px;margin-top:6px;}
-  .qmedia .yt{position:relative;padding-bottom:56.25%;height:0;margin:6px auto 0;max-width:100%;}
-  .qmedia .yt iframe{position:absolute;inset:0;width:100%;height:100%;border-radius:14px;}
+  .ytwrap{position:relative;padding-bottom:56.25%;height:0;margin:6px auto 0;max-width:100%;border-radius:14px;overflow:hidden;background:#000;}
+  .ytwrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:0;}
+  .ytwrap .yt-catch{position:absolute;inset:0;z-index:1;cursor:pointer;}
+  .ytwrap .yt-strip{position:absolute;top:0;left:0;right:0;height:14%;background:#000;z-index:2;pointer-events:none;}
+  .ytwrap.audio .yt-strip{display:none;}
+  .ytwrap .yt-mini{position:absolute;bottom:8px;right:8px;z-index:4;width:40px;height:40px;border-radius:50%;background:rgba(0,0,0,.6);color:#fff;font-size:15px;display:none;}
+  .ytwrap.on:not(.audio) .yt-mini{display:block;}
+  .ytwrap .yt-shield{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;cursor:pointer;}
+  .ytwrap .yt-ic{font-size:52px;line-height:1;}
+  .ytwrap .yt-btn{background:rgba(0,0,0,.55);color:#fff;border-radius:30px;padding:10px 22px;font-size:16px;font-weight:800;}
+  .ytwrap .yt-eq{display:none;gap:5px;height:32px;align-items:flex-end;}
+  .ytwrap .yt-eq span{width:7px;background:#fff;border-radius:3px;height:30%;}
+  .ytwrap.audio.on .yt-eq{display:flex;}
+  .ytwrap.audio.on .yt-ic{display:none;}
+  .ytwrap.audio.on .yt-eq span{animation:eqbar .9s ease-in-out infinite;}
+  .ytwrap.audio.on .yt-eq span:nth-child(2){animation-delay:.15s;}
+  .ytwrap.audio.on .yt-eq span:nth-child(3){animation-delay:.3s;}
+  .ytwrap.audio.on .yt-eq span:nth-child(4){animation-delay:.45s;}
+  @keyframes eqbar{0%,100%{height:25%}50%{height:95%}}
   .qlink{display:inline-block;margin-top:8px;background:rgba(255,255,255,.06);border:1px solid var(--glass-border);color:#fff;padding:10px 16px;border-radius:12px;font-weight:700;text-decoration:none;}
 
   .qinteract{display:grid;gap:8px;margin:12px 0;}
@@ -749,13 +766,45 @@ function removeTeam(i){teams.splice(i,1);renderTeams();}
    6. MÉDIAS
    ===================================================================== */
 function safeUrl(u){u=String(u||"").trim();if(/^(https?:|data:|blob:)/i.test(u))return u;if(/^[\w.\-/]+$/.test(u))return u;return "";}
+function isAudioQ(q){const t=q.question||"";return ["🎧","🔊","🎵","🎶"].some(e=>t.includes(e))||!!q.son;}
+// Lecteur YouTube « anti-spoiler » : masque le titre (et la vidéo si c'est une question audio). Contrôlé par postMessage.
+function initYtPlayers(root){
+  (root||document).querySelectorAll(".ytwrap").forEach(w=>{
+    if(w.__yt)return;w.__yt=true;
+    const iframe=w.querySelector("iframe"),shield=w.querySelector(".yt-shield"),catcher=w.querySelector(".yt-catch"),btn=w.querySelector(".yt-btn"),mini=w.querySelector(".yt-mini"),audio=w.dataset.audio==="1";
+    let playing=false;
+    const cmd=f=>{try{iframe.contentWindow.postMessage(JSON.stringify({event:"command",func:f,args:[]}),"*");}catch(e){}};
+    const showShield=s=>{shield.style.display=s?"flex":"none";};
+    // audio → le cache reste (vidéo jamais montrée) ; vidéo → on révèle l'image, le bandeau titre reste couvert par .yt-strip.
+    const play=()=>{playing=true;cmd("playVideo");btn.textContent="⏸️ Pause";w.classList.add("on");if(!audio)showShield(false);};
+    const pause=()=>{playing=false;cmd("pauseVideo");showShield(true);btn.textContent=(audio?"▶️ Écouter":"▶️ Regarder");w.classList.remove("on");};
+    const toggle=()=>{playing?pause():play();};
+    btn.onclick=e=>{e.stopPropagation();toggle();};
+    if(mini)mini.onclick=e=>{e.stopPropagation();pause();};
+    catcher.onclick=toggle;   // clic sur la vidéo = play/pause (bloque toute interaction directe avec YouTube → pas de titre au survol)
+  });
+}
 function ytId(u){u=String(u||"").trim();if(/^[\w-]{11}$/.test(u))return u;const m=u.match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([\w-]{11})/);return m?m[1]:"";}
 function mediaHTML(q){
   let h="";
   const im=safeUrl(q.image);   if(q.image&&im)h+='<img src="'+esc(im)+'" alt="">';
   const so=safeUrl(q.son);     if(q.son&&so)h+='<audio controls src="'+esc(so)+'"></audio>';
   const vi=safeUrl(q.video);   if(q.video&&vi)h+='<video controls src="'+esc(vi)+'"></video>';
-  if(q.youtube){const id=ytId(q.youtube);if(id){let src='https://www.youtube.com/embed/'+id+'?rel=0';if(q.ytStart)src+='&start='+parseInt(q.ytStart);if(q.ytEnd)src+='&end='+parseInt(q.ytEnd);h+='<div class="yt"><iframe src="'+esc(src)+'" allow="autoplay; encrypted-media" allowfullscreen frameborder="0"></iframe></div>';}}
+  if(q.youtube){const id=ytId(q.youtube);if(id){
+    const audio=isAudioQ(q);   // audio → on masque la vidéo (juste play) ; vidéo → on masque le titre
+    let p="enablejsapi=1&controls=0&rel=0&modestbranding=1&iv_load_policy=3&disablekb=1&playsinline=1&fs=0";
+    if(q.ytStart)p+="&start="+parseInt(q.ytStart);
+    if(q.ytEnd)p+="&end="+parseInt(q.ytEnd);
+    const src="https://www.youtube.com/embed/"+id+"?"+p;
+    h+='<div class="ytwrap'+(audio?" audio":"")+'" data-audio="'+(audio?1:0)+'">'
+      +'<iframe src="'+esc(src)+'" allow="autoplay; encrypted-media" frameborder="0"></iframe>'
+      +'<div class="yt-catch"></div><div class="yt-strip"></div>'
+      +'<button class="yt-mini" type="button" title="Pause">⏸️</button>'
+      +'<div class="yt-shield"><div class="yt-ic">'+(audio?"🎧":"🎬")+'</div>'
+      +'<div class="yt-eq"><span></span><span></span><span></span><span></span></div>'
+      +'<button class="yt-btn" type="button">▶️ '+(audio?"Écouter":"Regarder")+'</button></div>'
+      +'</div>';
+  }}
   const li=safeUrl(q.lien);    if(q.lien&&li)h+='<a class="qlink" href="'+esc(li)+'" target="_blank" rel="noopener">🔗 Ouvrir le lien</a>';
   return h;
 }
@@ -821,7 +870,7 @@ function openQ(qi){
   document.getElementById("qMeta").innerHTML=esc(th.titre)+" · <span class='dpip' style='background:"+DIFF_COLOR[d]+"'>"+DIFF_ICON[d]+" "+DIFF_LABEL[d]+"</span> · "+esc(TYPE_META[q.type].label);
   document.getElementById("qPts").textContent=ptsFor(q)+" pts";
   const qt=document.getElementById("qText");qt.textContent=q.question;qt.classList.toggle("emoji",isEmojiQuestion(q.question));
-  document.getElementById("qMedia").innerHTML=mediaHTML(q);
+  document.getElementById("qMedia").innerHTML=mediaHTML(q);initYtPlayers(document.getElementById("qMedia"));
   renderInteract(q);
   const hb=document.getElementById("hintBox");hb.classList.add("hidden");hb.textContent="";
   document.getElementById("answerBox").classList.add("hidden");
