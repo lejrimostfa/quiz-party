@@ -4,7 +4,7 @@
     {
       "titre": "Culture & scandales",
       "mode": "tour",
-      "chrono": 0,
+      "chrono": 60,
       "questions": [
         {
           "type": "reveal",
@@ -334,7 +334,7 @@
     {
       "titre": "Bonus — devinettes",
       "mode": "buzzer",
-      "chrono": 20,
+      "chrono": 40,
       "questions": [
         {
           "type": "reveal",
@@ -364,7 +364,7 @@
     {
       "titre": "Blind test (sons & répliques)",
       "mode": "buzzer",
-      "chrono": 15,
+      "chrono": 30,
       "questions": [
         {
           "type": "reveal",
@@ -427,6 +427,485 @@
           "question": "🎧 De quel film vient cet extrait ?",
           "reponse": "Snatch (Guy Ritchie)",
           "youtube": "https://youtu.be/cEj5PE5rXas?si=1y-nZ4Xd_BnMtpVC"
+        }
+      ]
+    },
+    {
+      "titre": "histoire de la tunisie",
+      "mode": "pick",
+      "chrono": 0,
+      "questions": [
+        {
+          "type": "vraifaux",
+          "difficulte": 1,
+          "question": "La Tunisie a été le premier pays africain à obtenir son indépendance en 1956.",
+          "correct": true,
+          "explication": "La Tunisie a en effet été le premier pays africain à obtenir son indépendance, se libérant du protectorat français en 1956."
+        },
+        {
+          "type": "vraifaux",
+          "difficulte": 1,
+          "question": "L'empire carthaginois était principalement basé sur la culture grecque.",
+          "correct": false,
+          "explication": "L'empire carthaginois était en réalité influencé par la culture phénicienne, bien que des échanges culturels aient eu lieu avec les Grecs."
+        },
+        {
+          "type": "vraifaux",
+          "difficulte": 1,
+          "question": "Le désert du Sahara couvre une grande partie de la Tunisie.",
+          "correct": true,
+          "explication": "Une grande partie de la Tunisie est en effet couverte par le désert du Sahara."
+        },
+        {
+          "type": "vraifaux",
+          "difficulte": 1,
+          "question": "La révolution de 2011 en Tunisie a été connue sous le nom de Révolution de Jasmin.",
+          "correct": true,
+          "explication": "La révolution tunisienne de 2011 est souvent appelée Révolution de Jasmin en raison de l'importance de cette fleur dans le pays."
+        },
+        {
+          "type": "vraifaux",
+          "difficulte": 1,
+          "question": "La capitale de la Tunisie est Tunis.",
+          "correct": true,
+          "explication": "Tunis est la capitale et la plus grande ville de la Tunisie."
+        },
+        {
+          "type": "vraifaux",
+          "difficulte": 1,
+          "question": "Les Romains n'ont jamais établi de colonie en Tunisie.",
+          "correct": false,
+          "explication": "Les Romains ont en fait établi de nombreuses colonies en Tunisie, notamment Carthage."
+        },
+        {
+          "type": "vraifaux",
+          "difficulte": 1,
+          "question": "Hannibal Barca, célèbre général carthaginois, a affronté Rome lors de la deuxième guerre punique.",
+          "correct": true,
+          "explication": "Hannibal Barca est connu pour sa lutte contre Rome pendant la deuxième guerre punique."
+        },
+        {
+          "type": "vraifaux",
+          "difficulte": 1,
+          "question": "La Tunisie est le plus petit pays d'Afrique.",
+          "correct": false,
+          "explication": "La Tunisie n'est pas le plus petit pays d'Afrique; le pays le plus petit est les Seychelles."
+        },
+        {
+          "type": "vraifaux",
+          "difficulte": 1,
+          "question": "La musique malouf est un genre musical traditionnel en Tunisie.",
+          "correct": true,
+          "explication": "Le malouf est en effet un genre de musique traditionnelle tunisienne, influencé par diverses cultures."
+        },
+        {
+          "type": "vraifaux",
+          "difficulte": 1,
+          "question": "La Tunisie a un climat tropical dans la majorité de son territoire.",
+          "correct": false,
+          "explication": "La Tunisie a un climat méditerranéen sur la côte et un climat désertique à l'intérieur des terres."
+        }
+      ]
+    },
+    {
+      "titre": "Animés et Mangas",
+      "mode": "tour",
+      "chrono": 0,
+      "questions": [
+        {
+          "type": "multi",
+          "difficulte": 2,
+          "question": "Quel personnage principal de l'anime 'Naruto' rêve de devenir Hokage ?",
+          "options": [
+            "Sasuke Uchiha",
+            "Sakura Haruno",
+            "Naruto Uzumaki",
+            "Kakashi Hatake"
+          ],
+          "correct": [
+            2
+          ],
+          "explication": "Naruto Uzumaki est le personnage principal qui souhaite devenir Hokage, le chef de son village."
+        },
+        {
+          "type": "multi",
+          "difficulte": 2,
+          "question": "Dans l'anime 'One Piece', quel est le but de Monkey D. Luffy ?",
+          "options": [
+            "Devenir le Roi des Pirates",
+            "Trouver une île au trésor",
+            "Devenir un Maître en arts martiaux",
+            "Avoir le plus grand équipage"
+          ],
+          "correct": [
+            0
+          ],
+          "explication": "Monkey D. Luffy rêve de devenir le Roi des Pirates en trouvant le One Piece, le plus grand trésor du monde."
+        },
+        {
+          "type": "multi",
+          "difficulte": 2,
+          "question": "Quel est le pouvoir de l'ami de Luffy, Portgas D. Ace, dans 'One Piece' ?",
+          "options": [
+            "Gomme-gomme",
+            "Flamme-flamme",
+            "Glace-glace",
+            "Terre-terre"
+          ],
+          "correct": [
+            1
+          ],
+          "explication": "Portgas D. Ace possède le fruit du démon Mera Mera no Mi qui lui permet de contrôler le feu."
+        },
+        {
+          "type": "multi",
+          "difficulte": 2,
+          "question": "Dans 'Attack on Titan', quels sont les géants appelés Titans ?",
+          "options": [
+            "Des créatures magiques",
+            "Des humains transformés",
+            "Des robots",
+            "Des dieux"
+          ],
+          "correct": [
+            1
+          ],
+          "explication": "Les Titans sont en réalité des humains qui ont été transformés en monstres géants."
+        },
+        {
+          "type": "multi",
+          "difficulte": 2,
+          "question": "Quel anime met en scène des détectives juvéniles résolvant des mystères ?",
+          "options": [
+            "Death Note",
+            "Detective Conan",
+            "Bleach",
+            "Naruto"
+          ],
+          "correct": [
+            1
+          ],
+          "explication": "Detective Conan est un anime qui suit un jeune détective résolvant des affaires criminelles."
+        },
+        {
+          "type": "multi",
+          "difficulte": 2,
+          "question": "Qui est le créateur de l'univers 'My Hero Academia' ?",
+          "options": [
+            "Eiichiro Oda",
+            "Yoshihiro Togashi",
+            "Kohei Horikoshi",
+            "Masashi Kishimoto"
+          ],
+          "correct": [
+            2
+          ],
+          "explication": "Kohei Horikoshi est l'auteur de 'My Hero Academia', un manga très populaire sur les héros."
+        },
+        {
+          "type": "multi",
+          "difficulte": 2,
+          "question": "Dans 'Fullmetal Alchemist', quel est l'objectif principal d'Edward Elric ?",
+          "options": [
+            "Devenir le soldat le plus puissant",
+            "Trouver la pierre philosophale",
+            "Sauver son frère",
+            "Reconstituer son corps"
+          ],
+          "correct": [
+            1
+          ],
+          "explication": "Edward Elric cherche la pierre philosophale pour retrouver son corps après une alchimie ratée."
+        },
+        {
+          "type": "multi",
+          "difficulte": 2,
+          "question": "Quel est le thème principal de l'anime 'Death Note' ?",
+          "options": [
+            "L'amitié",
+            "La guerre",
+            "Le crime et la justice",
+            "L'amour"
+          ],
+          "correct": [
+            2
+          ],
+          "explication": "Death Note explore les thèmes du crime et de la justice à travers le conflit entre Kira et L."
+        },
+        {
+          "type": "multi",
+          "difficulte": 2,
+          "question": "Quel est le nom du pays fictif où se déroule 'Final Fantasy VII' ?",
+          "options": [
+            "Hyrule",
+            "Zelda",
+            "Midgar",
+            "Spira"
+          ],
+          "correct": [
+            2
+          ],
+          "explication": "Midgar est la ville principale dans 'Final Fantasy VII', un jeu vidéo devenu anime."
+        },
+        {
+          "type": "multi",
+          "difficulte": 2,
+          "question": "Quel studio a produit l'anime 'Your Name' ?",
+          "options": [
+            "Studio Ghibli",
+            "Kyoto Animation",
+            "Toho Animation",
+            "CoMix Wave Films"
+          ],
+          "correct": [
+            3
+          ],
+          "explication": "'Your Name' a été produit par CoMix Wave Films et a connu un immense succès mondial."
+        }
+      ]
+    },
+    {
+      "titre": "Grand Theft Auto",
+      "mode": "pick",
+      "chrono": 0,
+      "questions": [
+        {
+          "type": "vraifaux",
+          "difficulte": 3,
+          "question": "Dans Grand Theft Auto V, le joueur peut incarner trois personnages principaux.",
+          "correct": true,
+          "explication": "Les trois personnages principaux sont Michael, Franklin et Trevor."
+        },
+        {
+          "type": "vraifaux",
+          "difficulte": 2,
+          "question": "Le jeu Grand Theft Auto San Andreas se déroule à Los Santos.",
+          "correct": false,
+          "explication": "San Andreas est un état fictif dans lequel se déroulent plusieurs villes, dont Los Santos."
+        },
+        {
+          "type": "vraifaux",
+          "difficulte": 4,
+          "question": "Le personnage de Trevor Philips est basé sur un acteur réel.",
+          "correct": false,
+          "explication": "Trevor est un personnage fictif, bien que sa personnalité et son comportement soient inspirés de divers stéréotypes."
+        },
+        {
+          "type": "vraifaux",
+          "difficulte": 1,
+          "question": "GTA III a été le premier jeu de la série à passer en 3D.",
+          "correct": true,
+          "explication": "Grand Theft Auto III a effectivement introduit une vue en 3D pour la première fois dans la série."
+        },
+        {
+          "type": "vraifaux",
+          "difficulte": 2,
+          "question": "Dans GTA Vice City, le joueur peut acheter des propriétés.",
+          "correct": true,
+          "explication": "Le joueur a la possibilité d'acheter diverses propriétés et entreprises."
+        },
+        {
+          "type": "vraifaux",
+          "difficulte": 3,
+          "question": "Le personnage principal de GTA IV est nommé Niko Bellic.",
+          "correct": true,
+          "explication": "Niko Bellic est le protagoniste et l'un des personnages notables de Grand Theft Auto IV."
+        },
+        {
+          "type": "vraifaux",
+          "difficulte": 4,
+          "question": "GTA V permet aux joueurs de personnaliser leurs véhicules complètement.",
+          "correct": true,
+          "explication": "Les joueurs peuvent personnaliser des voitures, des motos et même des avions dans GTA V."
+        },
+        {
+          "type": "vraifaux",
+          "difficulte": 1,
+          "question": "Rockstar Games a créé la série Grand Theft Auto.",
+          "correct": true,
+          "explication": "Rockstar Games est le développeur de la franchise Grand Theft Auto."
+        },
+        {
+          "type": "vraifaux",
+          "difficulte": 3,
+          "question": "Dans GTA IV, le mode multijoueur est complètement séparé du mode solo.",
+          "correct": false,
+          "explication": "Le mode multijoueur de GTA IV est accessible à partir du mode solo, permettant une connexion fluide."
+        },
+        {
+          "type": "vraifaux",
+          "difficulte": 2,
+          "question": "Il est impossible de tuer des personnages non-jouables dans GTA.",
+          "correct": false,
+          "explication": "Le joueur peut interagir avec et tuer de nombreux personnages non-jouables dans la franchise."
+        }
+      ]
+    },
+    {
+      "titre": "Les Samuraîs et le japon médiéval",
+      "mode": "buzzer",
+      "chrono": 0,
+      "questions": [
+        {
+          "type": "vraifaux",
+          "difficulte": 2,
+          "question": "Les samouraïs étaient exclusivement des guerriers issus de la noblesse japonaise.",
+          "correct": false,
+          "explication": "Bien que beaucoup de samouraïs provenaient de familles nobles, il y avait aussi des samouraïs issus de classes inférieures qui ont gagné leur statut par leurs compétences en combat."
+        },
+        {
+          "type": "vraifaux",
+          "difficulte": 3,
+          "question": "Le code d'honneur des samouraïs est connu sous le nom de Bushido.",
+          "correct": true,
+          "explication": "Le Bushido est effectivement le code moral des samouraïs, qui valorise la loyauté, le courage et l'honneur."
+        },
+        {
+          "type": "vraifaux",
+          "difficulte": 1,
+          "question": "Les samouraïs utilisaient principalement des épées katana.",
+          "correct": true,
+          "explication": "Le katana est effectivement l'arme emblématique des samouraïs, réputée pour sa finesse et son efficacité."
+        },
+        {
+          "type": "vraifaux",
+          "difficulte": 4,
+          "question": "Le système féodal japonais a perduré jusqu'à la restauration Meiji en 1868.",
+          "correct": true,
+          "explication": "La restauration Meiji a marqué la fin officielle du système féodal japonais et le début de la modernisation du pays."
+        },
+        {
+          "type": "vraifaux",
+          "difficulte": 2,
+          "question": "Les samouraïs avaient le droit de porter plusieurs armes en public.",
+          "correct": true,
+          "explication": "Les samouraïs avaient le droit de porter deux sabres, le katana et le wakizashi, symbolisant leur statut."
+        },
+        {
+          "type": "vraifaux",
+          "difficulte": 3,
+          "question": "L'usage du seppuku était un acte de déshonneur pour les samouraïs.",
+          "correct": false,
+          "explication": "Le seppuku, ou suicide rituel, était en réalité considéré comme un acte honorable pour un samouraï qui voulait restaurer son honneur."
+        },
+        {
+          "type": "vraifaux",
+          "difficulte": 1,
+          "question": "Les samouraïs étaient les combattants de l'armée impériale japonaise.",
+          "correct": false,
+          "explication": "Les samouraïs étaient des guerriers féodaux qui servaient des seigneurs (daimyos) et non l'armée impériale, qui a émergé plus tard."
+        },
+        {
+          "type": "vraifaux",
+          "difficulte": 4,
+          "question": "Le shogun était le chef militaire du Japon et pouvait également s'opposer à l'empereur.",
+          "correct": true,
+          "explication": "Le shogun avait un pouvoir militaire significatif et pouvait agir indépendamment de l'empereur, surtout durant les périodes de pouvoir féodal."
+        },
+        {
+          "type": "vraifaux",
+          "difficulte": 3,
+          "question": "Tous les samouraïs savaient lire et écrire.",
+          "correct": false,
+          "explication": "Bien que beaucoup de samouraïs aient reçu une éducation, tous ne savaient pas nécessairement lire et écrire, surtout dans les classes inférieures."
+        },
+        {
+          "type": "vraifaux",
+          "difficulte": 2,
+          "question": "Les samouraïs étaient souvent en guerre entre eux pendant la période Sengoku.",
+          "correct": true,
+          "explication": "La période Sengoku, ou période des États combattants, était marquée par des luttes internes entre seigneurs féodaux et leurs armées de samouraïs."
+        }
+      ]
+    },
+    {
+      "titre": "les animeaux",
+      "mode": "tour",
+      "chrono": 0,
+      "questions": [
+        {
+          "type": "vraifaux",
+          "difficulte": 3,
+          "question": "Le rhinocéros a une peau qui peut atteindre une épaisseur de 5 centimètres.",
+          "correct": true,
+          "explication": "La peau du rhinocéros est effectivement très épaisse, ce qui lui permet de se protéger des prédateurs et des blessures."
+        },
+        {
+          "type": "vraifaux",
+          "difficulte": 3,
+          "question": "Les dauphins sont des poissons.",
+          "correct": false,
+          "explication": "Les dauphins sont des mammifères marins et non des poissons, ce qui signifie qu'ils respirent de l'air et allaitent leurs petits."
+        },
+        {
+          "type": "vraifaux",
+          "difficulte": 3,
+          "question": "Les perroquets peuvent imiter le langage humain de manière précise et détaillée.",
+          "correct": true,
+          "explication": "Les perroquets ont une capacité exceptionnelle à imiter les sons, y compris la parole humaine, grâce à leur structure vocal unique."
+        },
+        {
+          "type": "vraifaux",
+          "difficulte": 3,
+          "question": "Les caméléons changent de couleur uniquement pour se camoufler.",
+          "correct": false,
+          "explication": "Les caméléons changent de couleur pour diverses raisons, y compris pour communiquer, réguler leur température et non seulement pour se camoufler."
+        },
+        {
+          "type": "vraifaux",
+          "difficulte": 3,
+          "question": "Les abeilles peuvent reconnaître les visages humains.",
+          "correct": true,
+          "explication": "Des études ont montré que les abeilles peuvent apprendre à reconnaître des visages, ce qui témoigne de leur niveau de cognition."
+        },
+        {
+          "type": "vraifaux",
+          "difficulte": 3,
+          "question": "Tous les félins peuvent grimper aux arbres.",
+          "correct": false,
+          "explication": "Bien que de nombreux félins soient des grimpeurs nés, certaines espèces comme les lions préfèrent rester au sol."
+        },
+        {
+          "type": "vraifaux",
+          "difficulte": 3,
+          "question": "Les éléphants sont les seuls animaux qui ne peuvent pas sauter.",
+          "correct": true,
+          "explication": "Les éléphants sont trop lourds pour sauter en raison de leur taille et de leur structure corporelle."
+        },
+        {
+          "type": "vraifaux",
+          "difficulte": 3,
+          "question": "Les pieuvres ont trois cœurs.",
+          "correct": true,
+          "explication": "Les pieuvres possèdent trois cœurs : deux pompent le sang vers les branchies et un vers le reste du corps."
+        },
+        {
+          "type": "vraifaux",
+          "difficulte": 3,
+          "question": "Les grenouilles peuvent respirer à travers leur peau.",
+          "correct": true,
+          "explication": "Les grenouilles absorbent une partie de l'oxygène à travers leur peau, ce qui est essentiel pour leur respiration, surtout lorsqu'elles sont sous l'eau."
+        },
+        {
+          "type": "vraifaux",
+          "difficulte": 3,
+          "question": "Les crocodiles peuvent rester immergés sous l'eau pendant plusieurs heures sans respirer.",
+          "correct": true,
+          "explication": "Les crocodiles peuvent retenir leur souffle pendant jusqu'à une heure en étant immergés, ce qui leur permet de chasser discrètement."
+        },
+        {
+          "type": "vraifaux",
+          "difficulte": 3,
+          "question": "Les kangourous peuvent marcher en arrière.",
+          "correct": false,
+          "explication": "En raison de leur physique, les kangourous ne peuvent pas marcher en arrière, ce qui est un aspect unique de leur locomotion."
+        },
+        {
+          "type": "vraifaux",
+          "difficulte": 3,
+          "question": "Les hiboux sont les seuls oiseaux qui peuvent tourner leur tête à 360 degrés.",
+          "correct": false,
+          "explication": "Les hiboux peuvent tourner leur tête à environ 270 degrés, mais pas à 360 degrés."
         }
       ]
     }
