@@ -1021,6 +1021,7 @@ function renderChronoCtl(){
   box.appendChild(el("span","chrono-val",v>0?v+" s":"Off"));
   box.appendChild(mk("＋",()=>setChrono(v+5)));
   if(chronoOverride!=null){const r=mk("↺",()=>{chronoOverride=null;renderChronoCtl();saveGame();if(current&&!current.revealed&&!document.getElementById("qcard").classList.contains("hidden"))setupTimer(cur());});r.title="Revenir à la valeur du thème";box.appendChild(r);}
+  const sfx=mk(sfxOn?"🔊":"🔇",toggleSfx);sfx.title="Sons : applaudissements si bonne réponse, buzz si ratée";sfx.style.marginLeft="6px";box.appendChild(sfx);
 }
 function setupTimer(q){
   clearTimer();
@@ -1051,6 +1052,25 @@ document.addEventListener("keydown",e=>{
 /* =====================================================================
    9. SCORING + progression
    ===================================================================== */
+/* ===== Effets sonores — synthétisés via Web Audio (aucun fichier, hors-ligne) ===== */
+let sfxCtx=null,sfxOn=(localStorage.getItem("qp_sfx")!=="0");
+function sfxAudio(){if(!sfxCtx){try{sfxCtx=new (window.AudioContext||window.webkitAudioContext)();}catch(e){}}if(sfxCtx&&sfxCtx.state==="suspended")sfxCtx.resume();return sfxCtx;}
+function playApplause(){
+  if(!sfxOn)return;const ctx=sfxAudio();if(!ctx)return;
+  const dur=1.6,n=Math.floor(ctx.sampleRate*dur),buf=ctx.createBuffer(1,n,ctx.sampleRate),d=buf.getChannelData(0);
+  for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*0.12;                                  // crépitement de fond
+  for(let c=0;c<120;c++){const s=Math.floor(Math.random()*n*0.92),len=Math.floor(ctx.sampleRate*0.018);for(let j=0;j<len&&s+j<n;j++)d[s+j]+=(Math.random()*2-1)*Math.exp(-j/(len*0.3))*0.5;}  // « claps » discrets
+  for(let i=0;i<n;i++){const t=i/n;d[i]*=Math.min(1,t*10)*(1-t*t)*0.9;}               // attaque rapide + longue décroissance
+  const src=ctx.createBufferSource();src.buffer=buf;
+  const bp=ctx.createBiquadFilter();bp.type="bandpass";bp.frequency.value=1800;bp.Q.value=0.5;
+  const g=ctx.createGain();g.gain.value=0.9;src.connect(bp);bp.connect(g);g.connect(ctx.destination);src.start();
+}
+function playBuzz(){
+  if(!sfxOn)return;const ctx=sfxAudio();if(!ctx)return;const t=ctx.currentTime;
+  const g=ctx.createGain();g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.3,t+0.02);g.gain.setValueAtTime(0.3,t+0.34);g.gain.exponentialRampToValueAtTime(0.0001,t+0.5);g.connect(ctx.destination);
+  [138,139.4].forEach((f,k)=>{const o=ctx.createOscillator();o.type=k?"square":"sawtooth";o.frequency.value=f;o.connect(g);o.start(t);o.stop(t+0.5);});
+}
+function toggleSfx(){sfxOn=!sfxOn;try{localStorage.setItem("qp_sfx",sfxOn?"1":"0");}catch(e){}renderChronoCtl();if(sfxOn)playApplause();}
 function buildAwardGrid(q){
   const grid=document.getElementById("awardGrid");grid.innerHTML="";
   const val=currentValue(q);
@@ -1074,13 +1094,15 @@ function buildAwardGrid(q){
   teams.forEach((t,i)=>{const btn=document.createElement("button");btn.className="award";btn.style.setProperty("--c",TEAM_COLORS[i%6]);btn.textContent="+"+val+" · "+t.name;btn.onclick=()=>award(i);if(current.buzz===i)btn.classList.add("buzzed");grid.appendChild(btn);});
   const none=document.createElement("button");none.className="award none";none.textContent="Personne / passer";none.onclick=()=>award(-1);grid.appendChild(none);
 }
-function award(i){const q=cur();if(i>=0)teams[i].score+=currentValue(q);advancePlay();}
+function award(i){const q=cur();if(i>=0){teams[i].score+=currentValue(q);playApplause();}else playBuzz();advancePlay();}
 function awardClosest(q,val){
   const inputs=[...document.querySelectorAll(".est-in")].map(inp=>({i:+inp.dataset.i,v:inp.value===""?null:parseFloat(inp.value)})).filter(x=>x.v!=null&&!isNaN(x.v));
-  if(!inputs.length){advancePlay();return;}
+  if(!inputs.length){playBuzz();advancePlay();return;}
   let best=Infinity;inputs.forEach(x=>best=Math.min(best,Math.abs(x.v-q.valeur)));
   const tol=q.tolerance!=null?q.tolerance:Infinity;
-  inputs.filter(x=>Math.abs(x.v-q.valeur)===best&&Math.abs(x.v-q.valeur)<=tol).forEach(w=>teams[w.i].score+=val);
+  const winners=inputs.filter(x=>Math.abs(x.v-q.valeur)===best&&Math.abs(x.v-q.valeur)<=tol);
+  winners.forEach(w=>teams[w.i].score+=val);
+  winners.length?playApplause():playBuzz();
   advancePlay();
 }
 function skipQuestion(){

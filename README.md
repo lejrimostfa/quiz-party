@@ -150,14 +150,16 @@ OPENAI_API_KEY=sk-...
    mode **🎲 surprise** — voir ci-dessous). Selon le **mode du thème** : tour par tour, au choix
    (grille de numéros), ou buzzer.
 4. Pour chaque question : média + réponse → **Révéler** (réponse + **explication**) → attribuer.
-5. Le **⏱️ chrono est réglable en direct** (boutons **−/＋**, `↺` pour revenir au réglage du thème) :
+5. **Sons** : 👏 applaudissements quand une équipe marque, 🔔 buzz quand c'est raté (synthétisés,
+   aucun fichier). Bouton **🔊/🔇** dans les contrôles pour couper.
+6. Le **⏱️ chrono est réglable en direct** (boutons **−/＋**, `↺` pour revenir au réglage du thème) :
    l'hôte peut durcir ou faciliter le temps de réponse en cours de partie, même si le thème n'avait
    pas de chrono. Le réglage vaut pour les questions suivantes et survit à une reprise.
-6. **🎲 Difficulté surprise** (option du thème, activable à la création ou via la difficulté
+7. **🎲 Difficulté surprise** (option du thème, activable à la création ou via la difficulté
    « aléatoire » de l'IA) : les questions **ne sont pas rangées** du plus facile au plus difficile,
    les **points sont masqués** sur le plateau « au choix », et **la couleur/le niveau ne se révèlent
    qu'à l'ouverture** de la question. Les joueurs ne savent pas à l'avance ce qui est difficile.
-7. Le classement final s'affiche à la fin. La partie en cours est **sauvegardée** (reprise possible).
+8. Le classement final s'affiche à la fin. La partie en cours est **sauvegardée** (reprise possible).
 
 ---
 
