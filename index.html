@@ -115,6 +115,20 @@
   .picktile .pt{font-size:11px;font-weight:800;opacity:.85;}
   .picktile.done{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);color:rgba(255,255,255,.25);box-shadow:none;pointer-events:none;}
 
+  /* menu de thèmes (choix libre de l'ordre) */
+  .theme-pick{display:grid;gap:12px;margin:6px 0 14px;}
+  .theme-tile{display:flex;align-items:center;gap:14px;text-align:left;width:100%;padding:16px 18px;border-radius:16px;
+    background:rgba(255,255,255,.05);border:1px solid var(--glass-border);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    color:var(--txt);transition:transform .12s ease,box-shadow .2s ease,border-color .2s ease;}
+  .theme-tile:hover{border-color:rgba(52,231,240,.5);box-shadow:0 0 40px rgba(52,231,240,.18);transform:translateY(-2px);}
+  .theme-tile .tt-emo{font-size:28px;flex:0 0 auto;}
+  .theme-tile .tt-main{flex:1;min-width:0;display:flex;flex-direction:column;}
+  .theme-tile .tt-title{font-weight:800;font-size:19px;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .theme-tile .tt-meta{color:var(--muted2);font-size:14px;margin-top:2px;}
+  .theme-tile .tt-mode{flex:0 0 auto;color:#fff;font-weight:800;font-size:13px;padding:6px 14px;border-radius:999px;white-space:nowrap;}
+  .theme-tile.done{opacity:.5;pointer-events:none;}
+  .theme-tile .tt-check{flex:0 0 auto;width:34px;height:34px;border-radius:50%;background:var(--good);color:var(--ink-on);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;}
+
   .qcard{background:rgba(255,255,255,.05);border:1px solid var(--glass-border);border-radius:28px;padding:24px;
     backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);
     box-shadow:0 0 80px rgba(124,58,237,.2),inset 0 1px 0 rgba(255,255,255,.12);margin-bottom:12px;color:var(--txt);}
@@ -337,6 +351,11 @@
   <div class="playhead" id="playHead"></div>
   <div id="modeBadge" class="mode-badge"></div>
   <div id="chronoCtl" class="chrono-ctl"></div>
+  <div id="themeBoard" class="hidden">
+    <div class="pick-title" id="themeBoardTitle"></div>
+    <div class="theme-pick" id="themeGrid"></div>
+    <button class="mbtn reveal hidden" id="themeFinishBtn" onclick="endGame()">🏁 Terminer & voir le score</button>
+  </div>
   <div id="pickBoard" class="hidden">
     <div class="pick-title" id="pickTitle"></div>
     <div class="pickgrid" id="pickGrid"></div>
@@ -723,6 +742,25 @@ function validateQuiz(q){
   }
   return null;
 }
+// Une question est-elle jouable ? (mêmes règles que validateQuiz, par question)
+function isValidQuestion(qq){
+  if(!qq||!qq.question)return false;
+  if(qq.type==="reveal"||qq.type==="texte")return !!qq.reponse;
+  if(qq.type==="choix"||qq.type==="multi"){
+    if(!Array.isArray(qq.options)||qq.options.length<2)return false;
+    if(qq.type==="choix")return qq.correct>=0&&qq.correct<qq.options.length;
+    return Array.isArray(qq.correct)&&qq.correct.length>0;
+  }
+  if(qq.type==="estimation")return !isNaN(qq.valeur);
+  return true;
+}
+// Nettoie un quiz pour la bibliothèque : retire les questions incomplètes + thèmes vides, sans jeter tout le fichier.
+function sanitizeQuiz(q){
+  if(!q||!Array.isArray(q.themes))return {q:{titre:(q&&q.titre)||"Quiz",themes:[]},removed:0};
+  let removed=0;
+  const themes=q.themes.map(th=>{const keep=(th.questions||[]).filter(isValidQuestion);removed+=(th.questions||[]).length-keep.length;return {...th,questions:keep};}).filter(th=>th.questions.length);
+  return {q:{...q,themes},removed};
+}
 function applyQuiz(data,opt){
   opt=opt||{};
   let norm;try{norm=normalizeQuiz(data);}catch(e){norm=null;}
@@ -820,19 +858,55 @@ function orderFor(ti){const th=quiz.themes[ti],qs=th.questions;const idx=qs.map(
 function startPlay(){
   if(!totalQuestions(quiz)){alert("Ce quiz n'a aucune question.");return;}
   teams.forEach(t=>t.score=0);activeTeam=0;chronoOverride=null;
-  prog={ti:0};show("game");enterTheme();
+  prog={ti:null,done:[]};show("game");
+  const pt=playableThemes();
+  if(pt.length>1)showThemeBoard();            // plusieurs thèmes → on laisse choisir librement
+  else{prog.ti=pt[0].i;enterTheme();}          // un seul thème jouable → on entre direct
 }
+/* thèmes non vides, avec leur index d'origine */
+function playableThemes(){return quiz.themes.map((th,i)=>({th,i})).filter(x=>x.th.questions.length);}
+/* menu de thèmes : le MJ (ou un vote) choisit l'ordre librement */
+function showThemeBoard(){
+  prog.onBoard=true;prog.ti=null;
+  document.getElementById("qcard").classList.add("hidden");
+  document.getElementById("pickBoard").classList.add("hidden");
+  document.getElementById("themeBoard").classList.remove("hidden");
+  document.getElementById("modeBadge").classList.add("hidden");
+  document.getElementById("chronoCtl").classList.add("hidden");
+  clearTimer();renderScore();
+  const total=playableThemes().length;
+  document.getElementById("playHead").innerHTML="🗳️ Choix du thème · <span class='cat'>"+prog.done.length+"/"+total+" joués</span>";
+  document.getElementById("themeBoardTitle").textContent="🎲 Quel thème jouer ?";
+  const grid=document.getElementById("themeGrid");grid.innerHTML="";
+  quiz.themes.forEach((th,i)=>{
+    if(!th.questions.length)return;
+    const done=prog.done.includes(i),m=MODE_META[th.mode]||MODE_META.tour;
+    const b=document.createElement("button");b.className="theme-tile"+(done?" done":"");b.type="button";
+    b.innerHTML='<span class="tt-emo">📗</span><span class="tt-main"><span class="tt-title">'+esc(th.titre||"Thème")+'</span>'+
+      '<span class="tt-meta">'+themeQuestions(th)+' questions'+(th.chrono?" · ⏱️ "+th.chrono+"s":"")+'</span></span>'+
+      (done?'<span class="tt-check">✓</span>':'<span class="tt-mode" style="background:'+m.color+'">'+m.icon+" "+m.label+'</span>');
+    if(!done)b.onclick=()=>pickTheme(i);
+    grid.appendChild(b);
+  });
+  document.getElementById("themeFinishBtn").classList.toggle("hidden",prog.done.length===0);
+  saveGame();
+}
+function pickTheme(i){prog.onBoard=false;document.getElementById("themeBoard").classList.add("hidden");prog.ti=i;enterTheme();}
 function enterTheme(){
+  document.getElementById("themeBoard").classList.add("hidden");
+  document.getElementById("modeBadge").classList.remove("hidden");
+  document.getElementById("chronoCtl").classList.remove("hidden");
   const th=curTheme();gameMode=th.mode;buzzerOn=(gameMode==="buzzer");
   if(gameMode==="pick"){prog.played=[];showPickBoard();}
   else{prog.order=orderFor(prog.ti);prog.pos=0;openQ(prog.order[0]);}
   saveGame();
 }
+/* thème terminé → on le verrouille (✓) puis retour au menu ; podium auto si tout est joué */
 function nextTheme(){
-  prog.ti++;
-  while(prog.ti<quiz.themes.length&&!quiz.themes[prog.ti].questions.length)prog.ti++;
-  if(prog.ti>=quiz.themes.length){endGame();return;}
-  enterTheme();
+  if(prog.ti!=null&&!prog.done.includes(prog.ti))prog.done.push(prog.ti);
+  const remaining=playableThemes().filter(x=>!prog.done.includes(x.i));
+  if(!remaining.length){endGame();return;}
+  showThemeBoard();
 }
 function renderModeBadge(extra){
   const mb=document.getElementById("modeBadge"),m=MODE_META[gameMode];
@@ -863,6 +937,9 @@ function showPickBoard(){
 function pickQuestion(i){prog.played.push(i);document.getElementById("pickBoard").classList.add("hidden");document.getElementById("qcard").classList.remove("hidden");openQ(i);}
 /* ----- ouverture d'une question ----- */
 function openQ(qi){
+  document.getElementById("themeBoard").classList.add("hidden");   // sort du menu de thèmes
+  document.getElementById("pickBoard").classList.add("hidden");
+  document.getElementById("qcard").classList.remove("hidden");     // la carte question doit être visible
   const th=curTheme();
   current={ti:prog.ti,qi,revealed:false,buzz:null,liveValue:null};
   const q=cur();setHead();
@@ -1007,6 +1084,7 @@ function awardClosest(q,val){
   advancePlay();
 }
 function skipQuestion(){
+  if(prog&&prog.onBoard)return;   // sur le menu de thèmes : « Passer » n'a pas de sens
   clearTimer();
   if(gameMode==="pick"&&!document.getElementById("pickBoard").classList.contains("hidden")){nextTheme();saveGame();return;}
   advancePlay();
@@ -1639,7 +1717,7 @@ async function discoverQuizzes(folder){
   try{const r=await fetch(folder,{cache:"no-store"});if(r.ok){const html=await r.text();files=[...html.matchAll(/href="([^"?]+\.json)"/gi)].map(m=>decodeURIComponent(m[1].split("/").pop()));}}catch(e){}
   files=[...new Set(files)].filter(f=>f.toLowerCase()!=="index.json");
   if(!files.length){try{const r=await fetch(folder+"index.json",{cache:"no-store"});if(r.ok){const j=await r.json();files=(Array.isArray(j)?j:[]).map(x=>typeof x==="string"?x:(x.file||x.url||"")).filter(Boolean).map(f=>f.split("/").pop());}}catch(e){}}
-  const loaded=await Promise.all(files.map(async f=>{try{const r=await fetch(folder+f,{cache:"no-store"});if(!r.ok)return null;const q=normalizeQuiz(await r.json());if(validateQuiz(q))return null;return {url:folder+f,name:f,quiz:q};}catch(e){return null;}}));
+  const loaded=await Promise.all(files.map(async f=>{try{const r=await fetch(folder+f,{cache:"no-store"});if(!r.ok)return null;const {q,removed}=sanitizeQuiz(normalizeQuiz(await r.json()));if(!q.themes.length)return null;return {url:folder+f,name:f,quiz:q,removed};}catch(e){return null;}}));
   return loaded.filter(Boolean);
 }
 async function scanLibrary(){
@@ -1657,7 +1735,7 @@ function renderLibrary(){
     const modes=[...new Set(it.quiz.themes.map(th=>MODE_META[th.mode].icon))].join("");
     const row=el("div","gal-item");
     const cb=document.createElement("input");cb.type="checkbox";cb.checked=it.checked;cb.style.cssText="width:22px;height:22px;flex:0 0 auto";cb.onchange=()=>{it.checked=cb.checked;updateLibTotal();};
-    const info=el("div");info.style.flex="1";info.innerHTML="<b>"+esc(it.quiz.titre)+"</b> "+modes+"<div class='sub'>"+it.quiz.themes.length+" thèmes · "+totalQuestions(it.quiz)+" questions</div>";
+    const info=el("div");info.style.flex="1";info.innerHTML="<b>"+esc(it.quiz.titre)+"</b> "+modes+"<div class='sub'>"+it.quiz.themes.length+" thèmes · "+totalQuestions(it.quiz)+" questions"+(it.removed?" · ⚠️ "+it.removed+" question"+(it.removed>1?"s":"")+" incomplète"+(it.removed>1?"s":"")+" ignorée"+(it.removed>1?"s":""):"")+"</div>";
     row.appendChild(cb);row.appendChild(info);row.onclick=e=>{if(e.target!==cb){cb.checked=!cb.checked;it.checked=cb.checked;updateLibTotal();}};
     list.appendChild(row);
   });
@@ -1688,7 +1766,10 @@ function resumeGame(){
   const s=readState();if(!s||!s.quiz)return;
   quiz=s.quiz;teams=s.teams||teams;prog=s.prog;activeTeam=s.activeTeam||0;chronoOverride=(s.chronoOverride!=null?s.chronoOverride:null);
   if(!prog){startPlay();return;}
-  gameMode=curTheme().mode;buzzerOn=(gameMode==="buzzer");show("game");
+  if(!prog.done)prog.done=[];               // compat parties d'avant la sélection libre
+  show("game");
+  if(prog.onBoard||prog.ti==null){showThemeBoard();return;}
+  gameMode=curTheme().mode;buzzerOn=(gameMode==="buzzer");
   if(gameMode==="pick")showPickBoard();
   else openQ((prog.order&&prog.order[prog.pos]!=null)?prog.order[prog.pos]:orderFor(prog.ti)[0]);
 }
