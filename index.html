@@ -1587,6 +1587,17 @@ function addThemeFromData(data,titre){
 // Signature d'une question pour détecter les doublons (accents/ponctuation/casse ignorés, emojis conservés). 0 token.
 function qSig(txt){return String(txt||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[\s.,;:!?¿¡'"«»“”’()\[\]{}\-–—…]/g,"");}
 function existingQSigs(){const s=new Set();(edQuiz.themes||[]).forEach(th=>(th.questions||[]).forEach(q=>{const k=qSig(q.question);if(k)s.add(k);}));return s;}
+// Extrait le tableau de questions d'une réponse IA, quelle que soit la forme renvoyée par le modèle.
+function extractQuestions(data){
+  if(Array.isArray(data))return data;
+  if(!data||typeof data!=="object")return [];
+  if(Array.isArray(data.questions))return data.questions;
+  if(data.quiz&&Array.isArray(data.quiz.questions))return data.quiz.questions;
+  if(Array.isArray(data.themes))return data.themes.flatMap(t=>(t&&t.questions)||[]);
+  // dernier recours : le premier tableau d'objets « question-like » trouvé dans l'objet
+  for(const v of Object.values(data)){if(Array.isArray(v)&&v.some(x=>x&&typeof x==="object"&&("question"in x||"reponse"in x||"options"in x)))return v;}
+  return [];
+}
 // Retire les questions déjà présentes dans le quiz en cours + les doublons internes au lot.
 function dedupeQuestions(questions){
   const seen=existingQSigs(),kept=[];let removed=0;
@@ -1597,12 +1608,19 @@ async function aiGenerate(){
   const msg=document.getElementById("aiMsg");if(!getAIKey()){msg.className="msg err";msg.textContent="❌ Aucune clé. Ajoute-la dans .env, via « Clé API », ou « Copier le prompt ».";return;}
   msg.className="msg";msg.textContent="⏳ Génération…";
   try{
-    const data=JSON.parse(extractJSON(await callAI(buildAIPrompt())));
-    const {kept,removed}=dedupeQuestions(data.questions);   // filtre les doublons côté client (0 token)
-    const clean=kept.filter(q=>q&&(q.question||"").trim());   // écarte les questions à énoncé vide renvoyées par l'IA
-    const empties=kept.length-clean.length;
+    const raw=await callAI(buildAIPrompt());
+    let data;try{data=JSON.parse(extractJSON(raw));}catch(e){console.warn("[QuizParty] réponse IA non-JSON :",raw);throw new Error("Réponse de l'IA illisible (pas du JSON). Réessaie, ou utilise « 📋 Copier le prompt ».");}
+    const rawQs=extractQuestions(data);   // robuste aux structures {questions}, {quiz:{questions}}, {themes:[…]}, tableau nu…
+    if(!rawQs.length){console.warn("[QuizParty] réponse IA sans questions exploitables :",data);throw new Error("L'IA n'a pas renvoyé de questions au format attendu. Réessaie (ou « Copier le prompt » pour tester le rendu).");}
+    const withText=rawQs.filter(q=>q&&(q.question||"").trim());   // énoncés vides écartés
+    const empties=rawQs.length-withText.length;
+    const {kept,removed}=dedupeQuestions(withText);   // filtre les doublons côté client (0 token)
+    const clean=kept;
     data.questions=clean;
-    if(!clean.length)throw new Error("L'IA a renvoyé des questions vides. Réessaie (baisse le nombre de questions si besoin).");
+    if(!clean.length){
+      if(empties===rawQs.length)throw new Error("L'IA a renvoyé "+rawQs.length+" question(s) à énoncé VIDE. Réessaie (baisse le nombre, ou précise le sujet).");
+      throw new Error("Les "+rawQs.length+" questions générées existent DÉJÀ dans ton quiz (doublons). Change ou précise le sujet — l'anti-doublon les a toutes retirées.");
+    }
     if(vId("aiDiff")==="random")data.surprise=true;   // difficulté masquée jusqu'à l'ouverture
     const asked=parseInt(vId("aiNQ"))||clean.length;
     const dupNote=removed?" · "+removed+" doublon"+(removed>1?"s":"")+" retiré"+(removed>1?"s":""):"";
