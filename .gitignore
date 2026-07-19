@@ -19,3 +19,6 @@ Thumbs.db
 # Divers
 *.tmp
 .gstack/
+
+# Référence de design locale (maquette non utilisée par l'app)
+design_handoff_neon_arcade/
