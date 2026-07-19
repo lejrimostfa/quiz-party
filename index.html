@@ -1575,12 +1575,17 @@ function schemaBlock(type){
 function buildAIPrompt(){
   const sujet=vId("aiSujet")||"culture générale",type=vId("aiType"),mode=vId("aiMode"),nQ=vId("aiNQ")||10,lang=vId("aiLang")||"français",diff=vId("aiDiff")||"mixte";
   const SPECIAL_INSTR={
-    emoji:'Toutes les questions en RÉBUS EMOJI : type "reveal", le champ "question" est UNIQUEMENT une suite d\'emojis qui évoque la réponse (ex : "🕵️‍♂️📜🇺🇸" → Watergate ; "🎨🕰️🇪🇸" → Salvador Dalí). Fournis "reponse" et "explication" (ce que signifient les emojis).',
+    emoji:['Toutes les questions sont des RÉBUS EMOJI (type "reveal"). Le champ "question" est UNIQUEMENT une suite de 2 à 4 emojis.',
+'RÈGLE ABSOLUE : chaque emoji doit représenter un élément ICONIQUE et DIRECT de la réponse — un personnage, un objet, un animal, un symbole IMMÉDIATEMENT associé. INTERDIT : les associations phonétiques, géographiques ou tirées par les cheveux.',
+'Bons exemples : "Aladdin" → "🧞🪔" (le génie + la lampe) ; "Le Roi Lion" → "🦁👑" ; "Titanic" → "🚢🧊" ; "Harry Potter" → "⚡🧙" ; "Spider-Man" → "🕷️🕸️" ; "Nemo" → "🐠🔍".',
+'MAUVAIS exemple à NE JAMAIS faire : "Aladdin" → "⚓🌊" en justifiant par « la mer d\'Arabie » (aucun lien direct, c\'est faux et incompréhensible).',
+'Si tu ne trouves pas 2 emojis vraiment évocateurs et directs pour une réponse, CHANGE de réponse plutôt que d\'inventer un lien bancal.',
+'Donne "reponse" (la réponse exacte) et "explication" (dis à quoi correspond chaque emoji).'].join(" "),
     image:'Toutes les questions en DEVINETTE IMAGE : type "reveal". Le champ "question" pose la devinette de façon neutre (ex : "📸 Quel est ce monument ?", "Quelle est cette personnalité ?", "Quel est cet animal ?") SANS révéler la réponse. Ajoute "imageQuery" = terme de recherche Wikipédia COURT et CONCRET pointant vers LA RÉPONSE (ex : "Tour Eiffel", "Léonard de Vinci"). Donne "reponse" et "explication". N\'invente AUCUNE URL.',
     son:'Toutes les questions en BLIND TEST AUDIO : type "reveal". Le champ "question" = une consigne d\'écoute neutre (ex : "🎧 Quel est ce morceau ?", "🎧 De quel film vient cette musique ?", "🎧 Quelle est cette réplique culte ?"). Donne "reponse" et "explication". Ajoute la clé "youtube":"" (vide — l\'hôte collera le lien). N\'invente AUCUNE URL.',
     video:'Toutes les questions en DEVINETTE VIDÉO : type "reveal". Le champ "question" = une consigne neutre (ex : "🎬 De quel film vient cet extrait ?", "🎬 Quel est ce clip ?"). Donne "reponse" et "explication". Ajoute la clé "youtube":"" (vide — l\'hôte collera le lien). N\'invente AUCUNE URL.'
   };
-  const typeInstr=type==="mixte"?"Varie les types (choix, vrai/faux, réponse libre, rébus emoji)."
+  const typeInstr=type==="mixte"?"Varie les types (choix, vrai/faux, réponse libre, rébus emoji). Pour les rébus emoji : 2 à 4 emojis ICONIQUES et DIRECTS de la réponse (ex. \"Aladdin\" → 🧞🪔), JAMAIS d'association phonétique ou géographique tirée par les cheveux."
     :(SPECIAL_INSTR[type]||('Toutes les questions de type "'+type+'" ('+(TYPE_META[type]?TYPE_META[type].label:type)+")."))
       +" IMPÉRATIF : 100% des questions de CE type, AUCUNE question d'un autre type.";
   const diffInstr=diff==="mixte"
