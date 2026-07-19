@@ -1590,6 +1590,11 @@ function existingQSigs(){const s=new Set();(edQuiz.themes||[]).forEach(th=>(th.q
 // Récupère l'énoncé / la réponse / les options quand le modèle utilise d'autres noms de champs.
 function coerceQuestion(q){
   if(!q||typeof q!=="object")return q;
+  // déballe {"choix":{…}} / {"vraifaux":{…}} : certains modèles imbriquent la question sous une clé = son type
+  if(!(q.question||"").toString().trim()){
+    const vals=Object.values(q);
+    if(vals.length===1&&vals[0]&&typeof vals[0]==="object"&&!Array.isArray(vals[0])&&(("question"in vals[0])||("type"in vals[0])||("options"in vals[0])))q=Object.assign({},vals[0]);
+  }
   const pick=keys=>{for(const k of keys){const v=q[k];if(v!=null&&String(v).trim()!=="")return v;}return null;};
   if(!(q.question||"").toString().trim()){const v=pick(["enonce","énoncé","enoncé","texte","text","intitule","intitulé","libelle","libellé","question_text","questionText","prompt","q","phrase"]);if(v!=null)q.question=String(v);}
   if(q.reponse==null||q.reponse===""){const v=pick(["réponse","reponse_correcte","answer","bonne_reponse","bonneReponse","solution"]);if(v!=null)q.reponse=v;}
@@ -1619,6 +1624,7 @@ async function aiGenerate(){
   try{
     const raw=await callAI(buildAIPrompt());
     let data;try{data=JSON.parse(extractJSON(raw));}catch(e){console.warn("[QuizParty] réponse IA non-JSON :",raw);throw new Error("Réponse de l'IA illisible (pas du JSON). Réessaie, ou utilise « 📋 Copier le prompt ».");}
+    const rawStr=(()=>{try{return JSON.stringify(data).slice(0,4000);}catch(e){return String(raw).slice(0,4000);}})();   // avant toute mutation
     const rawQs=extractQuestions(data).map(coerceQuestion);   // robuste aux structures + récupère l'énoncé/la réponse dans des champs alternatifs
     if(!rawQs.length){console.warn("[QuizParty] réponse IA sans questions exploitables :",data);throw new Error("L'IA n'a pas renvoyé de questions au format attendu. Réessaie (ou « Copier le prompt » pour tester le rendu).");}
     const withText=rawQs.filter(q=>q&&(q.question||"").trim());   // énoncés vides écartés
@@ -1630,7 +1636,7 @@ async function aiGenerate(){
       if(empties===rawQs.length){
         const ex=rawQs[0]&&typeof rawQs[0]==="object"?rawQs[0]:{};
         const keys=Object.keys(ex).join(", ")||"(objet vide)";
-        console.warn("[QuizParty] "+rawQs.length+" questions à énoncé vide.\nExemple (JSON) :\n"+JSON.stringify(ex,null,2)+"\n\nRéponse complète :\n"+JSON.stringify(data).slice(0,4000));
+        console.warn("[QuizParty] "+rawQs.length+" questions à énoncé vide.\nExemple (JSON) :\n"+JSON.stringify(ex,null,2)+"\n\nRéponse complète :\n"+rawStr);
         throw new Error("L'IA a renvoyé "+rawQs.length+" questions mais sans énoncé reconnu. Champs trouvés dans une question : ["+keys+"]. Copie-moi ce message et je les mappe.");
       }
       throw new Error("Les "+rawQs.length+" questions générées existent DÉJÀ dans ton quiz (doublons). Change ou précise le sujet — l'anti-doublon les a toutes retirées.");
