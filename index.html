@@ -194,6 +194,8 @@
   .picker-row{display:flex;gap:8px;align-items:stretch;}
   .picker-row .fld{flex:1;min-width:0;}
   .picker-new{flex:0 0 auto;width:auto;white-space:nowrap;margin:0;}
+  .file-link{margin-top:8px;font-size:12px;color:var(--txt);background:rgba(52,231,240,.1);border:1px solid rgba(52,231,240,.35);border-radius:12px;padding:8px 12px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+  .file-link b{color:var(--accent);}
   .toggle-line{display:flex;align-items:flex-start;gap:8px;cursor:pointer;font-weight:600;line-height:1.35;}
   .toggle-line input{width:20px;height:20px;flex:0 0 auto;margin-top:1px;}
 
@@ -388,7 +390,7 @@
   <div id="czActions">
     <button class="cta" style="margin-top:12px" onclick="czPlay()">▶️ Jouer ce quiz</button>
     <div class="row2">
-      <button class="ghost" onclick="czSave()">💾 Enregistrer</button>
+      <button class="ghost" onclick="czSaveToLibrary()">💾 Enregistrer (fichier)</button>
       <button class="ghost" onclick="czExport()">📤 Exporter (.json)</button>
     </div>
     <div class="row2">
@@ -1076,6 +1078,7 @@ function openCreator(){
   document.getElementById("czPicker").innerHTML="";
   renderCreator();show("creator");
   discoverQuizzes("quizzes/").then(list=>{czLibrary=list;renderPicker();});
+  idbKV("readonly","czFileHandle").then(h=>{if(h){czFileHandle=h;renderPicker();}});   // relie le fichier disque de la session précédente
 }
 function renderPicker(){
   const box=document.getElementById("czPicker");box.innerHTML="";
@@ -1090,6 +1093,12 @@ function renderPicker(){
   }
   row.appendChild(newBtn);
   box.appendChild(row);
+  if(czFileHandle){
+    const link=el("div","file-link");
+    link.innerHTML="💾 Lié au fichier <b>"+esc(czFileHandle.name)+"</b> — sauvegarde auto sur le disque.";
+    const chg=el("button","mini","Changer de fichier");chg.type="button";chg.onclick=czSaveAs;link.appendChild(chg);
+    box.appendChild(link);
+  }
 }
 function czNew(){
   if(czDirty()&&!confirm("Commencer un nouveau quiz vierge ? Des modifications non enregistrées seront perdues."))return;
@@ -1195,7 +1204,7 @@ function openQed(ti,qi){
 function qedIsBlank(q){return q&&!(q.question||"").trim()&&!q.reponse&&!(q.options&&q.options.some(o=>o&&o.trim()))&&!q.image&&!q.son&&!q.video&&!q.youtube&&!q.lien&&!q.imageReponse&&q.valeur==null;}
 let qedSaveT=null;
 // Persiste le quiz édité dans le navigateur (localStorage) — débounce léger. L'objet edQuiz est déjà à jour en mémoire (référence vive).
-function qedAutoSave(){if(qedSaveT)clearTimeout(qedSaveT);qedSaveT=setTimeout(()=>{try{if(edQuiz&&totalQuestions(edQuiz))localStorage.setItem("qp_draft",JSON.stringify(edQuiz));czMarkSaved&&czMarkSaved();}catch(e){}},400);}
+function qedAutoSave(){if(qedSaveT)clearTimeout(qedSaveT);qedSaveT=setTimeout(()=>{czSaveLocal();try{czMarkSaved&&czMarkSaved();}catch(e){}czWriteFileIfLinked();},500);}
 function closeQed(){
   if(qedCtx&&qedCtx.isNew&&qedIsBlank(edQuiz.themes[qedCtx.ti].questions[qedCtx.qi]))edQuiz.themes[qedCtx.ti].questions.splice(qedCtx.qi,1);   // question neuve laissée vide → on l'enlève
   document.getElementById("qedOverlay").classList.add("hidden");qedCtx=null;
@@ -1314,7 +1323,33 @@ function cleanQuiz(){
   })};
 }
 function czPlay(){const err=validateCz();if(err){czErr(err);return;}applyQuiz(cleanQuiz());openPlay();}
-function czSave(){const err=validateCz();if(err){czErr(err);return;}try{localStorage.setItem("qp_draft",JSON.stringify(edQuiz));}catch(e){czErr("Enregistrement impossible (stockage plein ?).");return;}czMarkSaved();czOk("💾 Quiz enregistré dans le navigateur.");}
+// Sauvegarde locale (navigateur) — filet de sécurité, utilisé par l'auto-save.
+function czSaveLocal(){try{if(edQuiz&&totalQuestions(edQuiz))localStorage.setItem("qp_draft",JSON.stringify(edQuiz));}catch(e){}}
+/* ---- Persistance sur DISQUE via File System Access API (Chrome/Edge). Handle mémorisé dans IndexedDB. ---- */
+let czFileHandle=null;
+function idbKV(mode,key,val){return new Promise(res=>{let op;try{op=indexedDB.open("quizparty",1);}catch(e){return res(null);}op.onupgradeneeded=()=>{try{op.result.createObjectStore("kv");}catch(e){}};op.onerror=()=>res(null);op.onsuccess=()=>{try{const st=op.result.transaction("kv",mode).objectStore("kv");const rq=mode==="readwrite"?st.put(val,key):st.get(key);rq.onsuccess=()=>res(mode==="readwrite"?true:(rq.result||null));rq.onerror=()=>res(null);}catch(e){res(null);}};});}
+async function czPerm(h,write){const o={mode:write?"readwrite":"read"};try{if((await h.queryPermission(o))==="granted")return true;if((await h.requestPermission(o))==="granted")return true;}catch(e){}return false;}
+async function czSaveToLibrary(){
+  const err=validateCz();if(err){czErr(err);return;}
+  const data=JSON.stringify(cleanQuiz(),null,2);
+  if(!window.showSaveFilePicker){czExport();czOk("Ton navigateur ne permet pas l'écriture directe (Safari/Firefox). Fichier téléchargé — dépose-le dans quizzes/.");return;}
+  try{
+    if(!czFileHandle){
+      czFileHandle=await window.showSaveFilePicker({suggestedName:(edQuiz.titre.replace(/[^a-z0-9]/gi,"_")||"quiz")+".json",types:[{description:"Quiz JSON",accept:{"application/json":[".json"]}}]});
+      idbKV("readwrite","czFileHandle",czFileHandle);
+    }else if(!(await czPerm(czFileHandle,true))){czErr("Permission d'écriture refusée sur le fichier.");return;}
+    const w=await czFileHandle.createWritable();await w.write(data);await w.close();
+    czMarkSaved();czSaveLocal();czOk("💾 Enregistré dans « "+czFileHandle.name+" » ✓ (déposé dans quizzes/ ? il apparaît dans la bibliothèque)");renderPicker();
+  }catch(e){if(e&&e.name==="AbortError")return;czErr("Enregistrement impossible : "+(e&&e.message||e));}
+}
+function czSaveAs(){czFileHandle=null;idbKV("readwrite","czFileHandle",null);czSaveToLibrary();}
+// Écrit le fichier lié sans redemander (dans la même session, la permission reste accordée) — pour l'auto-save.
+async function czWriteFileIfLinked(){
+  if(!czFileHandle||!window.showSaveFilePicker)return;
+  try{if((await czFileHandle.queryPermission({mode:"readwrite"}))!=="granted")return;const w=await czFileHandle.createWritable();await w.write(JSON.stringify(cleanQuiz(),null,2));await w.close();}catch(e){}
+}
+// compat : d'anciens boutons pointaient sur czSave()
+function czSave(){czSaveToLibrary();}
 function czExport(){const err=validateCz();if(err){czErr(err);return;}const blob=new Blob([JSON.stringify(cleanQuiz(),null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download=(edQuiz.titre.replace(/[^a-z0-9]/gi,"_")||"quiz")+".json";a.click();URL.revokeObjectURL(url);czMarkSaved();czOk("📤 Quiz exporté !");}
 function czReset(){if(confirm("Vider le créateur et supprimer le brouillon enregistré ?")){edQuiz={titre:"",themes:[]};try{localStorage.removeItem("qp_draft");}catch(e){}czMarkSaved();document.getElementById("czTitle").value="";renderCreator();}}
 function czErr(m){const e=document.getElementById("czMsg");e.className="msg err";e.textContent="❌ "+m;}
