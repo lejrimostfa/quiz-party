@@ -1627,7 +1627,12 @@ async function aiGenerate(){
     const clean=kept;
     data.questions=clean;
     if(!clean.length){
-      if(empties===rawQs.length){console.warn("[QuizParty] "+rawQs.length+" questions à énoncé vide. Exemple brut :",rawQs[0],"| Réponse complète :",data);throw new Error("L'IA a renvoyé "+rawQs.length+" question(s) à énoncé VIDE (voir Console F12). Réessaie, baisse le nombre, ou précise le sujet.");}
+      if(empties===rawQs.length){
+        const ex=rawQs[0]&&typeof rawQs[0]==="object"?rawQs[0]:{};
+        const keys=Object.keys(ex).join(", ")||"(objet vide)";
+        console.warn("[QuizParty] "+rawQs.length+" questions à énoncé vide.\nExemple (JSON) :\n"+JSON.stringify(ex,null,2)+"\n\nRéponse complète :\n"+JSON.stringify(data).slice(0,4000));
+        throw new Error("L'IA a renvoyé "+rawQs.length+" questions mais sans énoncé reconnu. Champs trouvés dans une question : ["+keys+"]. Copie-moi ce message et je les mappe.");
+      }
       throw new Error("Les "+rawQs.length+" questions générées existent DÉJÀ dans ton quiz (doublons). Change ou précise le sujet — l'anti-doublon les a toutes retirées.");
     }
     if(vId("aiDiff")==="random")data.surprise=true;   // difficulté masquée jusqu'à l'ouverture
