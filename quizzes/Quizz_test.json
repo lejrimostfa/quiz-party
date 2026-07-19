@@ -1,0 +1,82 @@
+{
+  "titre": "Quizz test",
+  "themes": [
+    {
+      "titre": "Animes et mangas des années 90",
+      "mode": "pick",
+      "chrono": 0,
+      "questions": [
+        {
+          "type": "vraifaux",
+          "difficulte": 2,
+          "question": "Dragon Ball Z a été diffusé pour la première fois en France en 1996.",
+          "correct": false,
+          "explication": "Dragon Ball Z a été diffusé pour la première fois en France en 1994."
+        },
+        {
+          "type": "vraifaux",
+          "difficulte": 3,
+          "question": "Les Chevaliers du Zodiaque sont basés sur la mythologie grecque.",
+          "correct": true,
+          "explication": "Les Chevaliers du Zodiaque, également connus sous le nom de Saint Seiya, s'inspirent en grande partie de la mythologie grecque."
+        },
+        {
+          "type": "vraifaux",
+          "difficulte": 1,
+          "question": "Sailor Moon est une série qui parle de super-héroïnes.",
+          "correct": true,
+          "explication": "Sailor Moon met en avant des jeunes filles qui se transforment en guerrières pour combattre le mal."
+        },
+        {
+          "type": "vraifaux",
+          "difficulte": 4,
+          "question": "Neon Genesis Evangelion est une série d'anime destinée aux jeunes enfants.",
+          "correct": false,
+          "explication": "Neon Genesis Evangelion aborde des thèmes complexes et sombres, ce qui en fait une série plus adaptée à un public adulte."
+        },
+        {
+          "type": "vraifaux",
+          "difficulte": 2,
+          "question": "Pokémon a été créé dans les années 90.",
+          "correct": true,
+          "explication": "La franchise Pokémon a commencé avec les jeux vidéo sortis au Japon en 1996 avant de devenir un anime."
+        },
+        {
+          "type": "vraifaux",
+          "difficulte": 3,
+          "question": "Yu Yu Hakusho suit les aventures d'un détective du paranormal.",
+          "correct": true,
+          "explication": "Yu Yu Hakusho raconte l'histoire de Yusuke Urameshi, un adolescent devenu détective spirituel."
+        },
+        {
+          "type": "vraifaux",
+          "difficulte": 4,
+          "question": "Le manga One Piece a été publié pour la première fois dans les années 90.",
+          "correct": false,
+          "explication": "One Piece a été lancé en 1997, tandis que les années 90 se réfèrent principalement à la période avant cela."
+        },
+        {
+          "type": "vraifaux",
+          "difficulte": 1,
+          "question": "Ranma ½ met en scène un garçon qui se transforme en fille.",
+          "correct": true,
+          "explication": "Ranma ½ raconte l'histoire de Ranma Saotome, qui se transforme en fille lorsqu'il est éclaboussé d'eau froide."
+        },
+        {
+          "type": "vraifaux",
+          "difficulte": 2,
+          "question": "Ghost in the Shell se déroule dans un univers de science-fiction.",
+          "correct": true,
+          "explication": "Ghost in the Shell est basé sur un univers futuriste où la technologie et la cybernétique sont omniprésentes."
+        },
+        {
+          "type": "vraifaux",
+          "difficulte": 3,
+          "question": "Nicky Larson est une adaptation d'un manga japonais.",
+          "correct": false,
+          "explication": "Nicky Larson est une adaptation du manga City Hunter, qui a été créé par Tsukasa Hojo."
+        }
+      ]
+    }
+  ]
+}
