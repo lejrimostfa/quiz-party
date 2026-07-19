@@ -1332,7 +1332,14 @@ async function czPerm(h,write){const o={mode:write?"readwrite":"read"};try{if((a
 async function czSaveToLibrary(){
   const err=validateCz();if(err){czErr(err);return;}
   const data=JSON.stringify(cleanQuiz(),null,2);
-  if(!window.showSaveFilePicker){czExport();czOk("Ton navigateur ne permet pas l'écriture directe (Safari/Firefox). Fichier téléchargé — dépose-le dans quizzes/.");return;}
+  if(!window.showSaveFilePicker){
+    czExport();
+    const why=!window.isSecureContext
+      ? "l'adresse « "+location.host+" » n'est pas sécurisée → ouvre l'app via http://localhost:3000 (pas [::], ni 0.0.0.0, ni une IP réseau)."
+      : "ton navigateur ne gère pas l'écriture directe → utilise Chrome ou Edge.";
+    czErr("Écriture directe indisponible : "+why+" En attendant, le fichier a été téléchargé (à déposer dans quizzes/).");
+    return;
+  }
   try{
     if(!czFileHandle){
       czFileHandle=await window.showSaveFilePicker({suggestedName:(edQuiz.titre.replace(/[^a-z0-9]/gi,"_")||"quiz")+".json",types:[{description:"Quiz JSON",accept:{"application/json":[".json"]}}]});

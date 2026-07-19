@@ -3,7 +3,8 @@
   "version": "6.0.0",
   "description": "Créateur et jeu de quiz en équipes pour les soirées. Modes Créateur/Jouer, thèmes de questionnaires (libre/tour/buzzer), génération IA texte+image. Application autonome en un seul fichier HTML.",
   "scripts": {
-    "start": "python3 -m http.server 3000",
+    "start": "python3 -m http.server 3000 --bind 127.0.0.1",
+    "start:lan": "python3 -m http.server 3000",
     "start:serve": "npx --yes serve ."
   },
   "keywords": ["quiz", "jeu", "soiree", "blind-test", "html"],

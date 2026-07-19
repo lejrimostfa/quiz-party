@@ -54,12 +54,21 @@ Double-clique sur `index.html`. Le jeu marche **hors ligne** si tes médias sont
 
 ### Via un petit serveur (recommandé)
 ```bash
-npm start                       # http://localhost:3000 (python, liste le dossier quizzes/)
+npm start                       # http://127.0.0.1:3000 (python, liste le dossier quizzes/)
+npm run start:lan               # idem mais accessible depuis le réseau local (pour jouer sur une TV)
 ```
-Le mode serveur est **nécessaire** pour : lire `.env` (clé IA), charger des quiz par lien, et
-surtout **lister automatiquement le dossier `quizzes/`** (la bibliothèque). `npm start` utilise
-`python3 -m http.server`, qui expose le listing du dossier — dépose un `.json` dans `quizzes/`
-et il apparaît tout seul.
+Le mode serveur est **nécessaire** pour : lire `.env` (clé IA), charger des quiz par lien,
+**lister automatiquement le dossier `quizzes/`** (la bibliothèque), et **enregistrer directement**
+tes quiz sur le disque (voir plus bas). `npm start` écoute sur **`127.0.0.1`** exprès : l'API
+d'écriture de fichiers exige une adresse « sécurisée » (`localhost`/`127.0.0.1`) — **pas** `[::]`,
+`0.0.0.0`, ni une IP réseau. Ouvre donc bien **http://localhost:3000** (ou `127.0.0.1:3000`).
+
+### 💾 Enregistrer sans déplacer de fichier (Chrome/Edge)
+Dans le Créateur, **« 💾 Enregistrer (fichier) »** écrit **directement** dans le fichier choisi.
+Au 1er clic, sélectionne (ou crée) le `.json` **dans `quizzes/`** ; ensuite chaque sauvegarde — et
+l'**auto-save** — écrit sur le disque, **sans rien déplacer à la main**. Le fichier est mémorisé et
+rebranché automatiquement à la réouverture. Sur **Safari/Firefox** (pas d'API), repli = le `.json`
+est téléchargé, à déposer dans `quizzes/`.
 
 ---
 
