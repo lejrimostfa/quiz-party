@@ -1,0 +1,1716 @@
+{
+  "titre": "Mini Quiz Taftouf",
+  "themes": [
+    {
+      "titre": "Culture & scandales",
+      "mode": "tour",
+      "chrono": 60,
+      "questions": [
+        {
+          "type": "reveal",
+          "difficulte": 1,
+          "question": "📸 Ce bâtiment est le siège de quelle organisation internationale ?",
+          "reponse": "L'ONU (Organisation des Nations unies)",
+          "explication": "Le siège est à New York, avec la tour de verre reconnaissable.",
+          "imageQuery": "Siège des Nations unies New York",
+          "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTw3JJxI_hdtlnmlXARSjFpWDtRMB8MfEV4tBn1I3Zxlw&s=10"
+        },
+        {
+          "type": "choix",
+          "difficulte": 1,
+          "question": "En 1986, quelle centrale nucléaire a explosé en Ukraine ?",
+          "options": [
+            "Fukushima",
+            "Tchernobyl",
+            "Three Mile Island",
+            "Zaporijjia"
+          ],
+          "correct": 1,
+          "explication": "L'explosion a provoqué la pire catastrophe nucléaire civile."
+        },
+        {
+          "type": "choix",
+          "difficulte": 1,
+          "question": "Quelle entreprise a été accusée de truquer les tests d'émissions de ses voitures diesel en 2015 ?",
+          "options": [
+            "Ford",
+            "Toyota",
+            "Volkswagen",
+            "Peugeot"
+          ],
+          "correct": 2,
+          "explication": "Le « Dieselgate » a révélé un logiciel manipulateur."
+        },
+        {
+          "type": "reveal",
+          "difficulte": 1,
+          "question": "🕵️‍♂️📜🇺🇸 — À quel scandale politique cela fait-il référence ?",
+          "reponse": "Le Watergate",
+          "explication": "Le plus grand scandale politique américain, menant à la chute de Nixon."
+        },
+        {
+          "type": "choix",
+          "difficulte": 1,
+          "question": "Quel fruit est représenté sur le drapeau du Bangladesh ?",
+          "options": [
+            "Mangue",
+            "Litchi",
+            "Aucun",
+            "Banane"
+          ],
+          "correct": 2,
+          "explication": "Le drapeau montre un cercle rouge sur fond vert, sans fruit."
+        },
+        {
+          "type": "choix",
+          "difficulte": 1,
+          "question": "Quel océan borde l'ouest de l'Afrique ?",
+          "options": [
+            "Atlantique",
+            "Pacifique",
+            "Indien",
+            "Arctique"
+          ],
+          "correct": 0,
+          "explication": "Toute la côte ouest africaine est baignée par l'Atlantique."
+        },
+        {
+          "type": "vraifaux",
+          "difficulte": 1,
+          "question": "L'affaire du sang contaminé en France impliquait la distribution de poches de sang infectées par le VIH.",
+          "correct": true,
+          "explication": "Dans les années 80, des patients ont été contaminés à cause de négligences."
+        },
+        {
+          "type": "reveal",
+          "difficulte": 1,
+          "question": "🎧 Cette musique a accompagné des funérailles royales : de quelle figure et de quel pays s'agit-il ?",
+          "reponse": "La reine Mary II — Royaume-Uni",
+          "explication": "« Music for the Funeral of Queen Mary », d'Henry Purcell (1695).",
+          "youtube": "https://youtu.be/8EruGzQnG2w?si=Y26Frbn9kd5wPydp",
+          "ytStart": 35
+        },
+        {
+          "type": "choix",
+          "difficulte": 1,
+          "question": "En 1974, la CIA a reconnu avoir participé au coup d'État dans quel pays ?",
+          "options": [
+            "Chili",
+            "Iran",
+            "Cuba",
+            "Argentine"
+          ],
+          "correct": 0,
+          "explication": "Le coup d'État (1973) a renversé Salvador Allende et installé Pinochet."
+        },
+        {
+          "type": "choix",
+          "difficulte": 2,
+          "question": "Qui a révélé en 2013 le programme de surveillance massive de la NSA ?",
+          "options": [
+            "Julian Assange",
+            "Edward Snowden",
+            "Chelsea Manning",
+            "John le Carré"
+          ],
+          "correct": 1,
+          "explication": "Il a révélé PRISM et d'autres programmes secrets."
+        },
+        {
+          "type": "choix",
+          "difficulte": 2,
+          "question": "Quel pays est le plus grand producteur de café au monde ?",
+          "options": [
+            "Colombie",
+            "Brésil",
+            "Vietnam",
+            "Somalie"
+          ],
+          "correct": 1,
+          "explication": "Premier producteur mondial, devant le Vietnam."
+        },
+        {
+          "type": "choix",
+          "difficulte": 2,
+          "question": "Quelle société britannique a été accusée d'avoir manipulé des élections via Facebook ?",
+          "options": [
+            "Palantir",
+            "Cambridge Analytica",
+            "Accenture",
+            "McKinsey"
+          ],
+          "correct": 1,
+          "explication": "Elle a illégalement exploité les données de millions d'utilisateurs."
+        },
+        {
+          "type": "vraifaux",
+          "difficulte": 2,
+          "question": "Le scandale du tabac des années 90 a montré que les compagnies connaissaient les dangers mais les minimisaient.",
+          "correct": true,
+          "explication": "Les documents internes ont révélé qu'elles savaient que le tabac causait le cancer."
+        },
+        {
+          "type": "choix",
+          "difficulte": 2,
+          "question": "En quelle année a commencé la Première Guerre mondiale ?",
+          "options": [
+            "1912",
+            "1914",
+            "1916",
+            "1918"
+          ],
+          "correct": 1,
+          "explication": "Déclenchée après l'assassinat de l'archiduc François-Ferdinand."
+        },
+        {
+          "type": "choix",
+          "difficulte": 2,
+          "question": "Quel pays a inventé le papier ?",
+          "options": [
+            "Égypte",
+            "Chine",
+            "Inde",
+            "Japon"
+          ],
+          "correct": 1,
+          "explication": "Vers le IIᵉ siècle av. J.-C., sous la dynastie Han."
+        },
+        {
+          "type": "choix",
+          "difficulte": 2,
+          "question": "Qui a révélé les « Pentagon Papers » en 1971 ?",
+          "options": [
+            "Daniel Ellsberg",
+            "James Bond Jr.",
+            "Julian Assange",
+            "Bob Dylan"
+          ],
+          "correct": 0,
+          "explication": "Il a exposé les mensonges sur la guerre du Vietnam."
+        },
+        {
+          "type": "reveal",
+          "difficulte": 2,
+          "question": "🎨🕰️🇪🇸 — Quel peintre espagnol est représenté par ces emojis ?",
+          "reponse": "Salvador Dalí",
+          "explication": "L'art, les montres molles (La Persistance de la mémoire) et son origine espagnole."
+        },
+        {
+          "type": "choix",
+          "difficulte": 2,
+          "question": "Dans quel pays se trouve le Machu Picchu ?",
+          "options": [
+            "Mexique",
+            "Pérou",
+            "Bolivie",
+            "Équateur"
+          ],
+          "correct": 1,
+          "explication": "Cité inca emblématique du XVe siècle."
+        },
+        {
+          "type": "vraifaux",
+          "difficulte": 2,
+          "question": "Les « Panama Papers » ont révélé un système mondial d'évasion fiscale.",
+          "correct": true,
+          "explication": "Publiés en 2016, ils ont impliqué dirigeants, stars et multinationales."
+        },
+        {
+          "type": "reveal",
+          "difficulte": 2,
+          "question": "📸 Que représentent ces points marqués sur la carte ?",
+          "reponse": "Des pyramides",
+          "explication": "Les grands sites pyramidaux (ex. plateau de Gizeh).",
+          "imageQuery": "Carte des pyramides d'Égypte Gizeh",
+          "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQsLi-4vpOYNHUqOyeTvqiP49bbSvHQiv3288OGM1VhPQ&s=10"
+        },
+        {
+          "type": "choix",
+          "difficulte": 2,
+          "question": "Quel est le plus grand désert chaud du monde ?",
+          "options": [
+            "Sahara",
+            "Gobi",
+            "Kalahari",
+            "Mojave"
+          ],
+          "correct": 0,
+          "explication": "En Afrique du Nord, il couvre plus de 9 millions de km², presque la taille des États-Unis."
+        },
+        {
+          "type": "choix",
+          "difficulte": 3,
+          "question": "Quelle est la capitale du Kazakhstan ?",
+          "options": [
+            "Almaty",
+            "Astana",
+            "Tachkent",
+            "Bichkek"
+          ],
+          "correct": 1,
+          "explication": "Almaty était l'ancienne capitale ; le gouvernement a transféré la capitale à Astana en 1997 (renommée Nour-Soultan en 2019, puis redevenue Astana en 2022)."
+        },
+        {
+          "type": "choix",
+          "difficulte": 3,
+          "question": "Quel journal a publié les « Pentagon Papers » malgré la censure ?",
+          "options": [
+            "Washington Post",
+            "New York Times",
+            "Wall Street Journal",
+            "Time Magazine"
+          ],
+          "correct": 1,
+          "explication": "Il a bravé l'interdiction gouvernementale."
+        },
+        {
+          "type": "choix",
+          "difficulte": 3,
+          "question": "Quel dirigeant a été remis au pouvoir par la CIA en Iran en 1953 ?",
+          "options": [
+            "Mohammad Mossadegh",
+            "Mohammad Reza Pahlavi (le Shah)",
+            "Saddam Hussein",
+            "Mouammar Kadhafi"
+          ],
+          "correct": 1,
+          "explication": "Le Shah a été réinstallé après le renversement de Mossadegh."
+        },
+        {
+          "type": "vraifaux",
+          "difficulte": 3,
+          "question": "En 2001, le scandale Enron concernait une fraude comptable gigantesque.",
+          "correct": true,
+          "explication": "La faillite d'Enron a provoqué un séisme économique."
+        },
+        {
+          "type": "choix",
+          "difficulte": 3,
+          "question": "Quel médecin français a révélé la dangerosité du Mediator ?",
+          "options": [
+            "Didier Raoult",
+            "Irène Frachon",
+            "Luc Montagnier",
+            "Bernard Kouchner"
+          ],
+          "correct": 1,
+          "explication": "Elle a dénoncé en 2009 ce médicament responsable de milliers de morts."
+        },
+        {
+          "type": "choix",
+          "difficulte": 3,
+          "question": "En quelle année a éclaté le grand scandale de corruption de la FIFA ?",
+          "options": [
+            "1901",
+            "2022",
+            "2015",
+            "2025"
+          ],
+          "correct": 2,
+          "explication": "En 2015, plusieurs hauts responsables ont été arrêtés par le FBI."
+        },
+        {
+          "type": "choix",
+          "difficulte": 3,
+          "question": "Quelle compagnie pétrolière a été impliquée dans la marée noire de 2010 ?",
+          "options": [
+            "Shell",
+            "ExxonMobil",
+            "BP",
+            "Total"
+          ],
+          "correct": 2,
+          "explication": "L'explosion de Deepwater Horizon a causé la pire marée noire du Golfe du Mexique."
+        },
+        {
+          "type": "vraifaux",
+          "difficulte": 3,
+          "question": "L'opération « Northwoods » proposait de simuler de faux attentats pour justifier une attaque contre Cuba.",
+          "correct": true,
+          "explication": "Ce plan secret de 1962 a été déclassifié dans les années 90."
+        }
+      ]
+    },
+    {
+      "titre": "Bonus — devinettes",
+      "mode": "buzzer",
+      "chrono": 40,
+      "questions": [
+        {
+          "type": "reveal",
+          "difficulte": 2,
+          "question": "🎸🧘🎵🌈✨☮️🌸☀️",
+          "reponse": "Nirvana",
+          "explication": "Le groupe grunge de Kurt Cobain."
+        },
+        {
+          "type": "reveal",
+          "difficulte": 2,
+          "question": "👩🏽👩🏽‍🎤🎶🎄✨",
+          "reponse": "Mariah Carey",
+          "explication": "« All I Want for Christmas Is You »."
+        },
+        {
+          "type": "reveal",
+          "difficulte": 2,
+          "question": "📸 Quel est ce monument ?",
+          "reponse": "Le Mont Rushmore",
+          "explication": "Les visages de 4 présidents américains sculptés dans la roche (Dakota du Sud).",
+          "imageQuery": "Mont Rushmore",
+          "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRv6_z6Kgve9jqeb69Lr4d06sTCkEvQTowncAsuY0f8nQ&s=10"
+        }
+      ]
+    },
+    {
+      "titre": "Blind test (sons & répliques)",
+      "mode": "buzzer",
+      "chrono": 30,
+      "questions": [
+        {
+          "type": "reveal",
+          "difficulte": 2,
+          "question": "🎧 Quel est ce cri d'animal ?",
+          "reponse": "L'aigle",
+          "explication": "À vérifier / compléter avec ton extrait YouTube.",
+          "youtube": "https://youtu.be/WzGHvUT95Qw?si=i57qUjyPaDAda2d6"
+        },
+        {
+          "type": "reveal",
+          "difficulte": 2,
+          "question": "🎧 Quel est ce morceau de rap ?",
+          "reponse": "« The Real Slim Shady » — Eminem",
+          "youtube": "https://youtu.be/eJO5HU_7_1w?si=Fq77VAPsVbED3iDP",
+          "ytStart": 20
+        },
+        {
+          "type": "reveal",
+          "difficulte": 2,
+          "question": "🎧 Quel est ce morceau ?",
+          "reponse": "« Unlimited » (probablement 2 Unlimited)",
+          "explication": "À vérifier avec ton extrait YouTube.",
+          "youtube": "https://youtu.be/r6FVk2k4qsM?si=P91O-l0jDv-gmutn"
+        },
+        {
+          "type": "reveal",
+          "difficulte": 2,
+          "question": "🎧 Quel chanteur à la voix de velours ?",
+          "reponse": "Barry White",
+          "youtube": "https://youtu.be/8ONubQ0SI4k?si=pgMfTQKb9PFSu6H1"
+        },
+        {
+          "type": "reveal",
+          "difficulte": 2,
+          "question": "🎧 De quel film vient cette musique ?",
+          "reponse": "O Brother, Where Art Thou?",
+          "explication": "Bande originale bluegrass des frères Coen.",
+          "youtube": "https://youtu.be/sRnxr4XF9yA?si=_MhOsvNo_Jxv_t9N",
+          "ytStart": 10
+        },
+        {
+          "type": "reveal",
+          "difficulte": 3,
+          "question": "🎧 Quel personnage, et dans quelle série ? (« I wish to confess »)",
+          "reponse": "Tyrion Lannister — Game of Thrones (la scène de son procès)",
+          "youtube": "https://youtu.be/uvX4k_3Cmvs?si=anZ2-9YOnPMj8RXm&t=10",
+          "ytStart": 10
+        },
+        {
+          "type": "reveal",
+          "difficulte": 2,
+          "question": "🎧 Quelle série ? (indice : ça vire au bleu…)",
+          "reponse": "Breaking Bad",
+          "youtube": "https://youtu.be/njtfNPB-YKg?si=FGmvsIRG1K6IUyOR"
+        },
+        {
+          "type": "reveal",
+          "difficulte": 2,
+          "question": "🎧 De quel film vient cet extrait ?",
+          "reponse": "Snatch (Guy Ritchie)",
+          "youtube": "https://youtu.be/cEj5PE5rXas?si=1y-nZ4Xd_BnMtpVC"
+        }
+      ]
+    },
+    {
+      "titre": "histoire de la tunisie",
+      "mode": "pick",
+      "chrono": 0,
+      "questions": [
+        {
+          "type": "vraifaux",
+          "difficulte": 1,
+          "question": "La Tunisie a été le premier pays africain à obtenir son indépendance en 1956.",
+          "correct": true,
+          "explication": "La Tunisie a en effet été le premier pays africain à obtenir son indépendance, se libérant du protectorat français en 1956."
+        },
+        {
+          "type": "vraifaux",
+          "difficulte": 1,
+          "question": "L'empire carthaginois était principalement basé sur la culture grecque.",
+          "correct": false,
+          "explication": "L'empire carthaginois était en réalité influencé par la culture phénicienne, bien que des échanges culturels aient eu lieu avec les Grecs."
+        },
+        {
+          "type": "vraifaux",
+          "difficulte": 1,
+          "question": "Le désert du Sahara couvre une grande partie de la Tunisie.",
+          "correct": true,
+          "explication": "Une grande partie de la Tunisie est en effet couverte par le désert du Sahara."
+        },
+        {
+          "type": "vraifaux",
+          "difficulte": 1,
+          "question": "La révolution de 2011 en Tunisie a été connue sous le nom de Révolution de Jasmin.",
+          "correct": true,
+          "explication": "La révolution tunisienne de 2011 est souvent appelée Révolution de Jasmin en raison de l'importance de cette fleur dans le pays."
+        },
+        {
+          "type": "vraifaux",
+          "difficulte": 1,
+          "question": "La capitale de la Tunisie est Tunis.",
+          "correct": true,
+          "explication": "Tunis est la capitale et la plus grande ville de la Tunisie."
+        },
+        {
+          "type": "vraifaux",
+          "difficulte": 1,
+          "question": "Les Romains n'ont jamais établi de colonie en Tunisie.",
+          "correct": false,
+          "explication": "Les Romains ont en fait établi de nombreuses colonies en Tunisie, notamment Carthage."
+        },
+        {
+          "type": "vraifaux",
+          "difficulte": 1,
+          "question": "Hannibal Barca, célèbre général carthaginois, a affronté Rome lors de la deuxième guerre punique.",
+          "correct": true,
+          "explication": "Hannibal Barca est connu pour sa lutte contre Rome pendant la deuxième guerre punique."
+        },
+        {
+          "type": "vraifaux",
+          "difficulte": 1,
+          "question": "La Tunisie est le plus petit pays d'Afrique.",
+          "correct": false,
+          "explication": "La Tunisie n'est pas le plus petit pays d'Afrique; le pays le plus petit est les Seychelles."
+        },
+        {
+          "type": "vraifaux",
+          "difficulte": 1,
+          "question": "La musique malouf est un genre musical traditionnel en Tunisie.",
+          "correct": true,
+          "explication": "Le malouf est en effet un genre de musique traditionnelle tunisienne, influencé par diverses cultures."
+        },
+        {
+          "type": "vraifaux",
+          "difficulte": 1,
+          "question": "La Tunisie a un climat tropical dans la majorité de son territoire.",
+          "correct": false,
+          "explication": "La Tunisie a un climat méditerranéen sur la côte et un climat désertique à l'intérieur des terres."
+        }
+      ]
+    },
+    {
+      "titre": "Animés et Mangas",
+      "mode": "tour",
+      "chrono": 0,
+      "questions": [
+        {
+          "type": "multi",
+          "difficulte": 2,
+          "question": "Quel personnage principal de l'anime 'Naruto' rêve de devenir Hokage ?",
+          "options": [
+            "Sasuke Uchiha",
+            "Sakura Haruno",
+            "Naruto Uzumaki",
+            "Kakashi Hatake"
+          ],
+          "correct": [
+            2
+          ],
+          "explication": "Naruto Uzumaki est le personnage principal qui souhaite devenir Hokage, le chef de son village."
+        },
+        {
+          "type": "multi",
+          "difficulte": 2,
+          "question": "Dans l'anime 'One Piece', quel est le but de Monkey D. Luffy ?",
+          "options": [
+            "Devenir le Roi des Pirates",
+            "Trouver une île au trésor",
+            "Devenir un Maître en arts martiaux",
+            "Avoir le plus grand équipage"
+          ],
+          "correct": [
+            0
+          ],
+          "explication": "Monkey D. Luffy rêve de devenir le Roi des Pirates en trouvant le One Piece, le plus grand trésor du monde."
+        },
+        {
+          "type": "multi",
+          "difficulte": 2,
+          "question": "Quel est le pouvoir de l'ami de Luffy, Portgas D. Ace, dans 'One Piece' ?",
+          "options": [
+            "Gomme-gomme",
+            "Flamme-flamme",
+            "Glace-glace",
+            "Terre-terre"
+          ],
+          "correct": [
+            1
+          ],
+          "explication": "Portgas D. Ace possède le fruit du démon Mera Mera no Mi qui lui permet de contrôler le feu."
+        },
+        {
+          "type": "multi",
+          "difficulte": 2,
+          "question": "Dans 'Attack on Titan', quels sont les géants appelés Titans ?",
+          "options": [
+            "Des créatures magiques",
+            "Des humains transformés",
+            "Des robots",
+            "Des dieux"
+          ],
+          "correct": [
+            1
+          ],
+          "explication": "Les Titans sont en réalité des humains qui ont été transformés en monstres géants."
+        },
+        {
+          "type": "multi",
+          "difficulte": 2,
+          "question": "Quel anime met en scène des détectives juvéniles résolvant des mystères ?",
+          "options": [
+            "Death Note",
+            "Detective Conan",
+            "Bleach",
+            "Naruto"
+          ],
+          "correct": [
+            1
+          ],
+          "explication": "Detective Conan est un anime qui suit un jeune détective résolvant des affaires criminelles."
+        },
+        {
+          "type": "multi",
+          "difficulte": 2,
+          "question": "Qui est le créateur de l'univers 'My Hero Academia' ?",
+          "options": [
+            "Eiichiro Oda",
+            "Yoshihiro Togashi",
+            "Kohei Horikoshi",
+            "Masashi Kishimoto"
+          ],
+          "correct": [
+            2
+          ],
+          "explication": "Kohei Horikoshi est l'auteur de 'My Hero Academia', un manga très populaire sur les héros."
+        },
+        {
+          "type": "multi",
+          "difficulte": 2,
+          "question": "Dans 'Fullmetal Alchemist', quel est l'objectif principal d'Edward Elric ?",
+          "options": [
+            "Devenir le soldat le plus puissant",
+            "Trouver la pierre philosophale",
+            "Sauver son frère",
+            "Reconstituer son corps"
+          ],
+          "correct": [
+            1
+          ],
+          "explication": "Edward Elric cherche la pierre philosophale pour retrouver son corps après une alchimie ratée."
+        },
+        {
+          "type": "multi",
+          "difficulte": 2,
+          "question": "Quel est le thème principal de l'anime 'Death Note' ?",
+          "options": [
+            "L'amitié",
+            "La guerre",
+            "Le crime et la justice",
+            "L'amour"
+          ],
+          "correct": [
+            2
+          ],
+          "explication": "Death Note explore les thèmes du crime et de la justice à travers le conflit entre Kira et L."
+        },
+        {
+          "type": "multi",
+          "difficulte": 2,
+          "question": "Quel est le nom du pays fictif où se déroule 'Final Fantasy VII' ?",
+          "options": [
+            "Hyrule",
+            "Zelda",
+            "Midgar",
+            "Spira"
+          ],
+          "correct": [
+            2
+          ],
+          "explication": "Midgar est la ville principale dans 'Final Fantasy VII', un jeu vidéo devenu anime."
+        },
+        {
+          "type": "multi",
+          "difficulte": 2,
+          "question": "Quel studio a produit l'anime 'Your Name' ?",
+          "options": [
+            "Studio Ghibli",
+            "Kyoto Animation",
+            "Toho Animation",
+            "CoMix Wave Films"
+          ],
+          "correct": [
+            3
+          ],
+          "explication": "'Your Name' a été produit par CoMix Wave Films et a connu un immense succès mondial."
+        }
+      ]
+    },
+    {
+      "titre": "Grand Theft Auto",
+      "mode": "pick",
+      "chrono": 0,
+      "questions": [
+        {
+          "type": "vraifaux",
+          "difficulte": 3,
+          "question": "Dans Grand Theft Auto V, le joueur peut incarner trois personnages principaux.",
+          "correct": true,
+          "explication": "Les trois personnages principaux sont Michael, Franklin et Trevor."
+        },
+        {
+          "type": "vraifaux",
+          "difficulte": 2,
+          "question": "Le jeu Grand Theft Auto San Andreas se déroule à Los Santos.",
+          "correct": false,
+          "explication": "San Andreas est un état fictif dans lequel se déroulent plusieurs villes, dont Los Santos."
+        },
+        {
+          "type": "vraifaux",
+          "difficulte": 4,
+          "question": "Le personnage de Trevor Philips est basé sur un acteur réel.",
+          "correct": false,
+          "explication": "Trevor est un personnage fictif, bien que sa personnalité et son comportement soient inspirés de divers stéréotypes."
+        },
+        {
+          "type": "vraifaux",
+          "difficulte": 1,
+          "question": "GTA III a été le premier jeu de la série à passer en 3D.",
+          "correct": true,
+          "explication": "Grand Theft Auto III a effectivement introduit une vue en 3D pour la première fois dans la série."
+        },
+        {
+          "type": "vraifaux",
+          "difficulte": 2,
+          "question": "Dans GTA Vice City, le joueur peut acheter des propriétés.",
+          "correct": true,
+          "explication": "Le joueur a la possibilité d'acheter diverses propriétés et entreprises."
+        },
+        {
+          "type": "vraifaux",
+          "difficulte": 3,
+          "question": "Le personnage principal de GTA IV est nommé Niko Bellic.",
+          "correct": true,
+          "explication": "Niko Bellic est le protagoniste et l'un des personnages notables de Grand Theft Auto IV."
+        },
+        {
+          "type": "vraifaux",
+          "difficulte": 4,
+          "question": "GTA V permet aux joueurs de personnaliser leurs véhicules complètement.",
+          "correct": true,
+          "explication": "Les joueurs peuvent personnaliser des voitures, des motos et même des avions dans GTA V."
+        },
+        {
+          "type": "vraifaux",
+          "difficulte": 1,
+          "question": "Rockstar Games a créé la série Grand Theft Auto.",
+          "correct": true,
+          "explication": "Rockstar Games est le développeur de la franchise Grand Theft Auto."
+        },
+        {
+          "type": "vraifaux",
+          "difficulte": 3,
+          "question": "Dans GTA IV, le mode multijoueur est complètement séparé du mode solo.",
+          "correct": false,
+          "explication": "Le mode multijoueur de GTA IV est accessible à partir du mode solo, permettant une connexion fluide."
+        },
+        {
+          "type": "vraifaux",
+          "difficulte": 2,
+          "question": "Il est impossible de tuer des personnages non-jouables dans GTA.",
+          "correct": false,
+          "explication": "Le joueur peut interagir avec et tuer de nombreux personnages non-jouables dans la franchise."
+        }
+      ]
+    },
+    {
+      "titre": "Les Samuraîs et le japon médiéval",
+      "mode": "buzzer",
+      "chrono": 0,
+      "questions": [
+        {
+          "type": "vraifaux",
+          "difficulte": 2,
+          "question": "Les samouraïs étaient exclusivement des guerriers issus de la noblesse japonaise.",
+          "correct": false,
+          "explication": "Bien que beaucoup de samouraïs provenaient de familles nobles, il y avait aussi des samouraïs issus de classes inférieures qui ont gagné leur statut par leurs compétences en combat."
+        },
+        {
+          "type": "vraifaux",
+          "difficulte": 3,
+          "question": "Le code d'honneur des samouraïs est connu sous le nom de Bushido.",
+          "correct": true,
+          "explication": "Le Bushido est effectivement le code moral des samouraïs, qui valorise la loyauté, le courage et l'honneur."
+        },
+        {
+          "type": "vraifaux",
+          "difficulte": 1,
+          "question": "Les samouraïs utilisaient principalement des épées katana.",
+          "correct": true,
+          "explication": "Le katana est effectivement l'arme emblématique des samouraïs, réputée pour sa finesse et son efficacité."
+        },
+        {
+          "type": "vraifaux",
+          "difficulte": 4,
+          "question": "Le système féodal japonais a perduré jusqu'à la restauration Meiji en 1868.",
+          "correct": true,
+          "explication": "La restauration Meiji a marqué la fin officielle du système féodal japonais et le début de la modernisation du pays."
+        },
+        {
+          "type": "vraifaux",
+          "difficulte": 2,
+          "question": "Les samouraïs avaient le droit de porter plusieurs armes en public.",
+          "correct": true,
+          "explication": "Les samouraïs avaient le droit de porter deux sabres, le katana et le wakizashi, symbolisant leur statut."
+        },
+        {
+          "type": "vraifaux",
+          "difficulte": 3,
+          "question": "L'usage du seppuku était un acte de déshonneur pour les samouraïs.",
+          "correct": false,
+          "explication": "Le seppuku, ou suicide rituel, était en réalité considéré comme un acte honorable pour un samouraï qui voulait restaurer son honneur."
+        },
+        {
+          "type": "vraifaux",
+          "difficulte": 1,
+          "question": "Les samouraïs étaient les combattants de l'armée impériale japonaise.",
+          "correct": false,
+          "explication": "Les samouraïs étaient des guerriers féodaux qui servaient des seigneurs (daimyos) et non l'armée impériale, qui a émergé plus tard."
+        },
+        {
+          "type": "vraifaux",
+          "difficulte": 4,
+          "question": "Le shogun était le chef militaire du Japon et pouvait également s'opposer à l'empereur.",
+          "correct": true,
+          "explication": "Le shogun avait un pouvoir militaire significatif et pouvait agir indépendamment de l'empereur, surtout durant les périodes de pouvoir féodal."
+        },
+        {
+          "type": "vraifaux",
+          "difficulte": 3,
+          "question": "Tous les samouraïs savaient lire et écrire.",
+          "correct": false,
+          "explication": "Bien que beaucoup de samouraïs aient reçu une éducation, tous ne savaient pas nécessairement lire et écrire, surtout dans les classes inférieures."
+        },
+        {
+          "type": "vraifaux",
+          "difficulte": 2,
+          "question": "Les samouraïs étaient souvent en guerre entre eux pendant la période Sengoku.",
+          "correct": true,
+          "explication": "La période Sengoku, ou période des États combattants, était marquée par des luttes internes entre seigneurs féodaux et leurs armées de samouraïs."
+        }
+      ]
+    },
+    {
+      "titre": "les animeaux",
+      "mode": "tour",
+      "chrono": 0,
+      "questions": [
+        {
+          "type": "vraifaux",
+          "difficulte": 3,
+          "question": "Le rhinocéros a une peau qui peut atteindre une épaisseur de 5 centimètres.",
+          "correct": true,
+          "explication": "La peau du rhinocéros est effectivement très épaisse, ce qui lui permet de se protéger des prédateurs et des blessures."
+        },
+        {
+          "type": "vraifaux",
+          "difficulte": 3,
+          "question": "Les dauphins sont des poissons.",
+          "correct": false,
+          "explication": "Les dauphins sont des mammifères marins et non des poissons, ce qui signifie qu'ils respirent de l'air et allaitent leurs petits."
+        },
+        {
+          "type": "vraifaux",
+          "difficulte": 3,
+          "question": "Les perroquets peuvent imiter le langage humain de manière précise et détaillée.",
+          "correct": true,
+          "explication": "Les perroquets ont une capacité exceptionnelle à imiter les sons, y compris la parole humaine, grâce à leur structure vocal unique."
+        },
+        {
+          "type": "vraifaux",
+          "difficulte": 3,
+          "question": "Les caméléons changent de couleur uniquement pour se camoufler.",
+          "correct": false,
+          "explication": "Les caméléons changent de couleur pour diverses raisons, y compris pour communiquer, réguler leur température et non seulement pour se camoufler."
+        },
+        {
+          "type": "vraifaux",
+          "difficulte": 3,
+          "question": "Les abeilles peuvent reconnaître les visages humains.",
+          "correct": true,
+          "explication": "Des études ont montré que les abeilles peuvent apprendre à reconnaître des visages, ce qui témoigne de leur niveau de cognition."
+        },
+        {
+          "type": "vraifaux",
+          "difficulte": 3,
+          "question": "Tous les félins peuvent grimper aux arbres.",
+          "correct": false,
+          "explication": "Bien que de nombreux félins soient des grimpeurs nés, certaines espèces comme les lions préfèrent rester au sol."
+        },
+        {
+          "type": "vraifaux",
+          "difficulte": 3,
+          "question": "Les éléphants sont les seuls animaux qui ne peuvent pas sauter.",
+          "correct": true,
+          "explication": "Les éléphants sont trop lourds pour sauter en raison de leur taille et de leur structure corporelle."
+        },
+        {
+          "type": "vraifaux",
+          "difficulte": 3,
+          "question": "Les pieuvres ont trois cœurs.",
+          "correct": true,
+          "explication": "Les pieuvres possèdent trois cœurs : deux pompent le sang vers les branchies et un vers le reste du corps."
+        },
+        {
+          "type": "vraifaux",
+          "difficulte": 3,
+          "question": "Les grenouilles peuvent respirer à travers leur peau.",
+          "correct": true,
+          "explication": "Les grenouilles absorbent une partie de l'oxygène à travers leur peau, ce qui est essentiel pour leur respiration, surtout lorsqu'elles sont sous l'eau."
+        },
+        {
+          "type": "vraifaux",
+          "difficulte": 3,
+          "question": "Les crocodiles peuvent rester immergés sous l'eau pendant plusieurs heures sans respirer.",
+          "correct": true,
+          "explication": "Les crocodiles peuvent retenir leur souffle pendant jusqu'à une heure en étant immergés, ce qui leur permet de chasser discrètement."
+        },
+        {
+          "type": "vraifaux",
+          "difficulte": 3,
+          "question": "Les kangourous peuvent marcher en arrière.",
+          "correct": false,
+          "explication": "En raison de leur physique, les kangourous ne peuvent pas marcher en arrière, ce qui est un aspect unique de leur locomotion."
+        },
+        {
+          "type": "vraifaux",
+          "difficulte": 3,
+          "question": "Les hiboux sont les seuls oiseaux qui peuvent tourner leur tête à 360 degrés.",
+          "correct": false,
+          "explication": "Les hiboux peuvent tourner leur tête à environ 270 degrés, mais pas à 360 degrés."
+        }
+      ]
+    },
+    {
+      "titre": "les films disney",
+      "mode": "pick",
+      "chrono": 0,
+      "questions": [
+        {
+          "type": "reveal",
+          "difficulte": 1,
+          "question": "🦁👑",
+          "reponse": "Le Roi Lion",
+          "explication": "Le lion fait référence au personnage principal, Simba, tandis que la couronne évoque le royaume."
+        },
+        {
+          "type": "reveal",
+          "difficulte": 1,
+          "question": "🐸👸🏽",
+          "reponse": "La Princesse et la Grenouille",
+          "explication": "La grenouille représente le prince transformé, et la princesse représente Tiana."
+        },
+        {
+          "type": "reveal",
+          "difficulte": 2,
+          "question": "🐠🐟🌊",
+          "reponse": "Le Monde de Nemo",
+          "explication": "Le poisson clown (Nemo) et l'océan font allusion à l'histoire de ce film."
+        },
+        {
+          "type": "reveal",
+          "difficulte": 2,
+          "question": "🏰👸💤",
+          "reponse": "La Belle au bois dormant",
+          "explication": "Le château et la princesse font référence à l'histoire de la princesse endormie."
+        },
+        {
+          "type": "reveal",
+          "difficulte": 3,
+          "question": "👨‍🔬👩‍🎤🍎",
+          "reponse": "Hercule",
+          "explication": "Le labyrinthe fait allusion à la mythologie, et la pomme évoque la tentation."
+        },
+        {
+          "type": "reveal",
+          "difficulte": 3,
+          "question": "🦇🗡️🧙‍♂️",
+          "reponse": "Mulan",
+          "explication": "Le bat est une référence au thème des guerriers, les épées indiquent le combat."
+        },
+        {
+          "type": "reveal",
+          "difficulte": 4,
+          "question": "⛵⚓🌊🧞‍♂️",
+          "reponse": "Aladdin",
+          "explication": "Le bateau et les vagues symbolisent la mer d'Arabie, le génie représentant Aladdin."
+        },
+        {
+          "type": "reveal",
+          "difficulte": 4,
+          "question": "👀🔮🌹",
+          "reponse": "La Belle et la Bête",
+          "explication": "Les yeux représentent la beauté intérieure, et la rose est centrale dans l'histoire."
+        },
+        {
+          "type": "reveal",
+          "difficulte": 3,
+          "question": "🐶🦴🎩",
+          "reponse": "Oliver et Compagnie",
+          "explication": "Le chien symbolise Oliver, et l'os indique l'histoire d'animaux de rue."
+        },
+        {
+          "type": "reveal",
+          "difficulte": 4,
+          "question": "🎡🦁👧🎠",
+          "reponse": "Zootopie",
+          "explication": "La culture de ville (fête foraine) et les personnages animaliers en font partie."
+        }
+      ]
+    },
+    {
+      "titre": "populations du monde",
+      "mode": "buzzer",
+      "chrono": 0,
+      "questions": [
+        {
+          "type": "estimation",
+          "difficulte": 2,
+          "question": "Quelle est la population approximative de l'Inde en 2023 ?",
+          "valeur": 1400000000,
+          "unite": "habitants",
+          "tolerance": 10000000,
+          "explication": "En 2023, la population de l'Inde est estimée à environ 1,4 milliard d'habitants, ce qui en fait le pays le plus peuplé après la Chine."
+        },
+        {
+          "type": "estimation",
+          "difficulte": 3,
+          "question": "Quelle est la population estimée des États-Unis en 2023 ?",
+          "valeur": 331000000,
+          "unite": "habitants",
+          "tolerance": 5000000,
+          "explication": "En 2023, la population des États-Unis est estimée à environ 331 millions d'habitants."
+        },
+        {
+          "type": "estimation",
+          "difficulte": 1,
+          "question": "Combien de personnes vivent en Afrique en 2023 ?",
+          "valeur": 1400000000,
+          "unite": "habitants",
+          "tolerance": 20000000,
+          "explication": "La population de l'Afrique en 2023 est approximativement de 1,4 milliard d'habitants."
+        },
+        {
+          "type": "estimation",
+          "difficulte": 4,
+          "question": "Combien de personnes vivent en Chine en 2023 ?",
+          "valeur": 1430000000,
+          "unite": "habitants",
+          "tolerance": 10000000,
+          "explication": "La population de la Chine en 2023 est estimée à environ 1,43 milliard d'habitants, ce qui en fait le pays le plus peuplé."
+        },
+        {
+          "type": "estimation",
+          "difficulte": 3,
+          "question": "Quelle est la population approximative du Brésil en 2023 ?",
+          "valeur": 213000000,
+          "unite": "habitants",
+          "tolerance": 3000000,
+          "explication": "La population du Brésil en 2023 est d'environ 213 millions d'habitants, le plus grand pays d'Amérique du Sud."
+        },
+        {
+          "type": "estimation",
+          "difficulte": 2,
+          "question": "Combien de personnes vivent au Japon en 2023 ?",
+          "valeur": 125000000,
+          "unite": "habitants",
+          "tolerance": 2000000,
+          "explication": "La population du Japon en 2023 est d'environ 125 millions d'habitants, un pays avec une densité de population élevée."
+        },
+        {
+          "type": "estimation",
+          "difficulte": 1,
+          "question": "Quelle est la population de la France en 2023 ?",
+          "valeur": 67000000,
+          "unite": "habitants",
+          "tolerance": 1000000,
+          "explication": "La France compte environ 67 millions d'habitants en 2023."
+        },
+        {
+          "type": "estimation",
+          "difficulte": 4,
+          "question": "Combien de personnes vivent en Indonésie en 2023 ?",
+          "valeur": 275000000,
+          "unite": "habitants",
+          "tolerance": 4000000,
+          "explication": "En 2023, la population de l'Indonésie est estimée à environ 275 millions d'habitants."
+        },
+        {
+          "type": "estimation",
+          "difficulte": 2,
+          "question": "Quelle est la population de l'Allemagne en 2023 ?",
+          "valeur": 84000000,
+          "unite": "habitants",
+          "tolerance": 500000,
+          "explication": "L'Allemagne a une population d'environ 84 millions d'habitants en 2023, ce qui en fait le pays le plus peuplé d'Europe."
+        },
+        {
+          "type": "estimation",
+          "difficulte": 3,
+          "question": "Combien de personnes vivent au Nigeria en 2023 ?",
+          "valeur": 220000000,
+          "unite": "habitants",
+          "tolerance": 3000000,
+          "explication": "Le Nigeria a une population estimée à environ 220 millions d'habitants en 2023, ce qui en fait le pays le plus peuplé d'Afrique."
+        },
+        {
+          "type": "estimation",
+          "difficulte": 1,
+          "question": "Quelle est la population de l'Italie en 2023 ?",
+          "valeur": 60000000,
+          "unite": "habitants",
+          "tolerance": 1000000,
+          "explication": "En 2023, l'Italie compte environ 60 millions d'habitants."
+        },
+        {
+          "type": "estimation",
+          "difficulte": 4,
+          "question": "Quelle est la population de la Russie en 2023 ?",
+          "valeur": 145000000,
+          "unite": "habitants",
+          "tolerance": 2000000,
+          "explication": "La Russie a une population d'environ 145 millions d'habitants en 2023."
+        },
+        {
+          "type": "estimation",
+          "difficulte": 2,
+          "question": "Combien de personnes vivent au Canada en 2023 ?",
+          "valeur": 38000000,
+          "unite": "habitants",
+          "tolerance": 500000,
+          "explication": "La population du Canada en 2023 est d'environ 38 millions d'habitants."
+        },
+        {
+          "type": "estimation",
+          "difficulte": 3,
+          "question": "Quelle est la population de la Turquie en 2023 ?",
+          "valeur": 86000000,
+          "unite": "habitants",
+          "tolerance": 1000000,
+          "explication": "En 2023, la population de la Turquie est estimée à environ 86 millions d'habitants."
+        }
+      ]
+    },
+    {
+      "titre": "Harry Potter et Lord of the Ring",
+      "mode": "pick",
+      "chrono": 0,
+      "questions": [
+        {
+          "type": "multi",
+          "difficulte": 2,
+          "question": "Quel est le nom de la créature qui garde la porte de la chambre des secrets dans Harry Potter ?",
+          "options": [
+            "Fumseck",
+            "Basilic",
+            "Dobby",
+            "Hedwige"
+          ],
+          "correct": [
+            1
+          ],
+          "explication": "Le Basilic est la créature qui garde la porte de la chambre des secrets, et c'est un serpent géant capable de tuer d'un simple regard."
+        },
+        {
+          "type": "multi",
+          "difficulte": 2,
+          "question": "Quel est le nom du professeur qui enseigne les grandes figures de la magie noire dans Harry Potter ?",
+          "options": [
+            "Voldemort",
+            "Drago Malefoy",
+            "Severus Snape",
+            "Gilderoy Lockhart"
+          ],
+          "correct": [
+            2
+          ],
+          "explication": "Severus Snape est le professeur de potions qui enseigne également la défense contre les forces du mal, et il a une grande connaissance des figures de la magie noire."
+        },
+        {
+          "type": "multi",
+          "difficulte": 2,
+          "question": "Quel est le nom de l'elfe de maison qui sert la famille Malfoy dans Harry Potter ?",
+          "options": [
+            "Kreacher",
+            "Dobby",
+            "Winky",
+            "Hedwige"
+          ],
+          "correct": [
+            0
+          ],
+          "explication": "Kreacher est l'elfe de maison qui sert la famille Malfoy, alors que Dobby est associé à la famille Malefoy mais finit par aider Harry."
+        },
+        {
+          "type": "multi",
+          "difficulte": 2,
+          "question": "Quel est le nom de la première ville où Bilbo et les nains s'arrêtent dans 'The Hobbit'?",
+          "options": [
+            "Hobbiton",
+            "Dale",
+            "Rivendell",
+            "Bree"
+          ],
+          "correct": [
+            0
+          ],
+          "explication": "Hobbiton est le village natal de Bilbo, et c'est ici que commence son aventure avec les nains."
+        },
+        {
+          "type": "multi",
+          "difficulte": 2,
+          "question": "Quel est l'objet que le roi Théoden utilise pour rassembler ses troupes avant la bataille du Gouffre de Helm ?",
+          "options": [
+            "Un cor",
+            "Une épée",
+            "Un bouclier",
+            "Une lance"
+          ],
+          "correct": [
+            0
+          ],
+          "explication": "Le roi Théoden utilise un cor pour rassembler ses troupes, illustrant son rôle de leader dans la bataille."
+        },
+        {
+          "type": "multi",
+          "difficulte": 2,
+          "question": "Quel est le prénom du personnage principal dans le livre 'Le Hobbit' ?",
+          "options": [
+            "Frodon",
+            "Bilbo",
+            "Gandalf",
+            "Thorin"
+          ],
+          "correct": [
+            1
+          ],
+          "explication": "Bilbo est le personnage principal de 'Le Hobbit', un hobbit qui se lance dans une grande aventure."
+        },
+        {
+          "type": "multi",
+          "difficulte": 2,
+          "question": "Quel enchantement ouvre la porte principale de la Chambre des secrets dans Harry Potter ?",
+          "options": [
+            "Alohomora",
+            "Lumos",
+            "Expecto Patronum",
+            "Expelliarmus"
+          ],
+          "correct": [
+            0
+          ],
+          "explication": "L'enchantement \"Alohomora\" est utilisé pour ouvrir les portes verrouillées, y compris celle de la chambre des secrets."
+        },
+        {
+          "type": "multi",
+          "difficulte": 2,
+          "question": "Quelle créature mythique accompagne souvent Faramir dans 'Les Deux Tours' ?",
+          "options": [
+            "Un griffon",
+            "Un dragon",
+            "Un oiseau de proie",
+            "Un serpent"
+          ],
+          "correct": [
+            2
+          ],
+          "explication": "Faramir est souvent vu accompagnant un oiseau de proie, symbolisant son lien avec la nature et son rôle de ranger."
+        },
+        {
+          "type": "multi",
+          "difficulte": 2,
+          "question": "Quelle plante magique les étudiants étudient-ils dans le cours de botanique à Poudlard ?",
+          "options": [
+            "Mandragore",
+            "Erysimum",
+            "Belladone",
+            "Veritaserum"
+          ],
+          "correct": [
+            0
+          ],
+          "explication": "La Mandragore est une plante magique ayant des propriétés spéciales, souvent étudiée dans les cours de botanique à Poudlard."
+        },
+        {
+          "type": "multi",
+          "difficulte": 2,
+          "question": "Quel est le nom du dragon que Smaug veut garder dans la montagne ?",
+          "options": [
+            "Foncé",
+            "Glaurung",
+            "Ancalagon",
+            "Smaug"
+          ],
+          "correct": [
+            3
+          ],
+          "explication": "Smaug est le dragon qui garde la montagne et le trésor des nains, et c'est lui qui est le principal antagoniste de 'Le Hobbit'."
+        },
+        {
+          "type": "multi",
+          "difficulte": 2,
+          "question": "Quel moyen de transport magique utilise Harry pour se rendre à la coupe de feu ?",
+          "options": [
+            "Le balai",
+            "Le train",
+            "L'iris de feu",
+            "La cheminée"
+          ],
+          "correct": [
+            0
+          ],
+          "explication": "Harry utilise un balai pour voyager jusqu'à la coupe de feu, une manière commune pour les sorciers de se déplacer rapidement."
+        },
+        {
+          "type": "multi",
+          "difficulte": 2,
+          "question": "Qui possède l'anneau unique avant de le donner à Frodo ?",
+          "options": [
+            "Sauron",
+            "Bilbo",
+            "Gandalf",
+            "Gollum"
+          ],
+          "correct": [
+            1
+          ],
+          "explication": "Bilbo Baggins est celui qui possède l'anneau unique avant de le transmettre à Frodo, ce qui déclenche l'aventure."
+        },
+        {
+          "type": "multi",
+          "difficulte": 2,
+          "question": "Quel type de créature est l'Ent dans 'Le Seigneur des Anneaux' ?",
+          "options": [
+            "Un géant",
+            "Un arbre vivant",
+            "Un elfe",
+            "Un Orc"
+          ],
+          "correct": [
+            1
+          ],
+          "explication": "Les Ents sont des arbres vivants, qui gardent la forêt et protègent la nature, représentant une race ancienne."
+        }
+      ]
+    },
+    {
+      "titre": "astrophysique",
+      "mode": "buzzer",
+      "chrono": 0,
+      "questions": [
+        {
+          "type": "vraifaux",
+          "difficulte": 1,
+          "question": "Le Soleil est une étoile de type naine jaune.",
+          "correct": true,
+          "explication": "Le Soleil est effectivement classé comme une naine jaune en raison de sa taille et de son spectre lumineux."
+        },
+        {
+          "type": "vraifaux",
+          "difficulte": 1,
+          "question": "Les trous noirs sont visibles à l'œil nu.",
+          "correct": false,
+          "explication": "Les trous noirs ne peuvent pas être vus directement, car leur gravité est si forte qu'ils attirent toute la lumière."
+        },
+        {
+          "type": "vraifaux",
+          "difficulte": 1,
+          "question": "La Voie lactée est une galaxie spirale.",
+          "correct": true,
+          "explication": "La Voie lactée est une galaxie en forme de spirale, ce qui est commun pour de nombreuses galaxies."
+        },
+        {
+          "type": "vraifaux",
+          "difficulte": 1,
+          "question": "Mars est connue comme la planète rouge à cause de sa surface riche en fer.",
+          "correct": true,
+          "explication": "La couleur rouge de Mars provient de l'oxyde de fer qui recouvre sa surface."
+        },
+        {
+          "type": "vraifaux",
+          "difficulte": 1,
+          "question": "Le système solaire contient 9 planètes.",
+          "correct": false,
+          "explication": "Il y a 8 planètes dans le système solaire depuis que Pluton a été reclassifié comme planète naine."
+        },
+        {
+          "type": "vraifaux",
+          "difficulte": 1,
+          "question": "L'Univers est en expansion depuis le Big Bang.",
+          "correct": true,
+          "explication": "Après le Big Bang, l'Univers a commencé à s'étendre et continue de le faire aujourd'hui."
+        },
+        {
+          "type": "vraifaux",
+          "difficulte": 1,
+          "question": "Une étoile filante est une étoile qui tombe sur Terre.",
+          "correct": false,
+          "explication": "Une étoile filante est en réalité un météore, une particule de poussière qui brûle en entrant dans l'atmosphère terrestre."
+        },
+        {
+          "type": "vraifaux",
+          "difficulte": 1,
+          "question": "La Lune est une planète.",
+          "correct": false,
+          "explication": "La Lune est une lune, un satellite naturel de la Terre, et non une planète."
+        },
+        {
+          "type": "vraifaux",
+          "difficulte": 1,
+          "question": "Les comètes ont des orbites elliptiques autour du Soleil.",
+          "correct": true,
+          "explication": "Les comètes suivent des trajectoires elliptiques lorsqu'elles gravitent autour du Soleil."
+        },
+        {
+          "type": "vraifaux",
+          "difficulte": 1,
+          "question": "Les étoiles naissent dans des nébuleuses.",
+          "correct": true,
+          "explication": "Les étoiles se forment dans des nébuleuses, où la matière s'effondre sous l'effet de la gravité."
+        },
+        {
+          "type": "vraifaux",
+          "difficulte": 1,
+          "question": "L'orbite de la Terre autour du Soleil est circulaire.",
+          "correct": false,
+          "explication": "L'orbite de la Terre est légèrement elliptique, mais presque circulaire."
+        },
+        {
+          "type": "vraifaux",
+          "difficulte": 1,
+          "question": "Jupiter est la plus grande planète du système solaire.",
+          "correct": true,
+          "explication": "Jupiter est la planète la plus massive et la plus grande du système solaire."
+        },
+        {
+          "type": "vraifaux",
+          "difficulte": 1,
+          "question": "Les phases de la Lune sont causées par son ombre.",
+          "correct": false,
+          "explication": "Les phases de la Lune sont dues à la position relative de la Terre, de la Lune et du Soleil."
+        },
+        {
+          "type": "vraifaux",
+          "difficulte": 1,
+          "question": "Les galaxies sont composées d'étoiles, de gaz et de poussières.",
+          "correct": true,
+          "explication": "Les galaxies contiennent principalement des étoiles, du gaz interstellaire et de la poussière."
+        },
+        {
+          "type": "vraifaux",
+          "difficulte": 1,
+          "question": "L'énergie des étoiles vient de la combustion de l'hydrogène en hélium.",
+          "correct": true,
+          "explication": "Les étoiles produisent de l'énergie par fusion nucléaire, convertissant l'hydrogène en hélium."
+        }
+      ]
+    },
+    {
+      "titre": "Grèce et egypte antique",
+      "mode": "pick",
+      "chrono": 0,
+      "questions": [
+        {
+          "type": "choix",
+          "difficulte": 1,
+          "question": "Quel est le principal temple dédié à Athéna à Athènes ?",
+          "options": [
+            "Le Parthénon",
+            "Le Colisée",
+            "Le Temple de Poséidon",
+            "Le Panthéon"
+          ],
+          "correct": 0,
+          "explication": "Le Parthénon est le principal temple dédié à la déesse Athéna, situé sur l'Acropole d'Athènes."
+        },
+        {
+          "type": "choix",
+          "difficulte": 3,
+          "question": "Quelle est la langue de l'Égypte ancienne ?",
+          "options": [
+            "Grecs",
+            "Égyptien",
+            "Latin",
+            "Arabe"
+          ],
+          "correct": 1,
+          "explication": "L'écriture et la langue utilisées dans l'Égypte ancienne sont appelées égyptien, comprenant plusieurs dialectes et scripts."
+        },
+        {
+          "type": "choix",
+          "difficulte": 4,
+          "question": "Qui était le pharaon connu pour avoir un pôles monumental à Abou Simbel ?",
+          "options": [
+            "Ramsès II",
+            "Toutankhamon",
+            "Cléopâtre",
+            "Akhenaton"
+          ],
+          "correct": 0,
+          "explication": "Ramsès II, également connu sous le nom de Ramsès le Grand, a construit les célèbres temples d'Abou Simbel."
+        },
+        {
+          "type": "choix",
+          "difficulte": 2,
+          "question": "Quel est le nom de la divinité égyptienne du soleil ?",
+          "options": [
+            "Osiris",
+            "Rê",
+            "Isis",
+            "Horus"
+          ],
+          "correct": 1,
+          "explication": "Rê est l'un des dieux les plus importants dans la mythologie égyptienne, représentant le soleil."
+        },
+        {
+          "type": "choix",
+          "difficulte": 4,
+          "question": "Quel célèbre stratège grec a remporté la bataille de Marathon ?",
+          "options": [
+            "Périclès",
+            "Thémistocle",
+            "Miltiade",
+            "Socrate"
+          ],
+          "correct": 2,
+          "explication": "Miltiade était le général grec qui a dirigé les Athéniens à la victoire lors de la bataille de Marathon en 490 av. J.-C."
+        },
+        {
+          "type": "choix",
+          "difficulte": 1,
+          "question": "Quelle est la période de l'art grecque qui précède le classique ?",
+          "options": [
+            "Préclassique",
+            "Classique",
+            "Hellénistique",
+            "Romantique"
+          ],
+          "correct": 0,
+          "explication": "La période préclassique de l'art grec englobe les styles et formes qui ont précédé l'apogée du classicisme."
+        },
+        {
+          "type": "choix",
+          "difficulte": 2,
+          "question": "Quel monument célèbre se trouve sur l'île de Rhodes ?",
+          "options": [
+            "Le Colosse de Rhodes",
+            "Le Parthénon",
+            "Le Sphinx",
+            "Le Temple de Zeus"
+          ],
+          "correct": 0,
+          "explication": "Le Colosse de Rhodes était une gigantesque statue en bronze qui se tenait à l'entrée du port de Rhodes."
+        },
+        {
+          "type": "choix",
+          "difficulte": 3,
+          "question": "Quel est le nom de l'écriture hiéroglyphique égyptienne ?",
+          "options": [
+            "Cuneiforme",
+            "Syllabique",
+            "Hiéroglyphes",
+            "Alphabet"
+          ],
+          "correct": 2,
+          "explication": "Les hiéroglyphes sont le système d'écriture utilisé par les anciens Égyptiens."
+        },
+        {
+          "type": "choix",
+          "difficulte": 1,
+          "question": "Quel symbole représente la déesse de la guerre et de la sagesse en Grèce ?",
+          "options": [
+            "Athena",
+            "Apollon",
+            "Déméter",
+            "Artémis"
+          ],
+          "correct": 0,
+          "explication": "Athena est la déesse grecque de la guerre, de la sagesse et des artisans."
+        },
+        {
+          "type": "choix",
+          "difficulte": 2,
+          "question": "Sur quel fleuve se trouve la ville de Thèbes en Égypte ?",
+          "options": [
+            "Nil",
+            "Tigre",
+            "Euphrate",
+            "Jourdain"
+          ],
+          "correct": 0,
+          "explication": "Thèbes est située le long du fleuve Nil, qui a été essentiel pour le développement de la civilisation égyptienne."
+        },
+        {
+          "type": "choix",
+          "difficulte": 3,
+          "question": "Quel roi grec a formé une alliance entre les cités-États contre les Perses ?",
+          "options": [
+            "Alexandre le Grand",
+            "Philippe II de Macédoine",
+            "Darius",
+            "Leonidas"
+          ],
+          "correct": 1,
+          "explication": "Philippe II de Macédoine a réussi à unir plusieurs cités-États grecques pour lutter contre l'empire perse."
+        },
+        {
+          "type": "choix",
+          "difficulte": 3,
+          "question": "Quel livre sacré est associé aux anciens Égyptiens ?",
+          "options": [
+            "L'Odyssée",
+            "Le Livre des Morts",
+            "La Divina Commedia",
+            "L'Illiade"
+          ],
+          "correct": 1,
+          "explication": "Le Livre des Morts est une collection de textes funéraires égyptiens qui expliquent les rites de passage vers l'au-delà."
+        },
+        {
+          "type": "choix",
+          "difficulte": 4,
+          "question": "Qui a écrit 'L'Illiade' et 'L'Odyssée' ?",
+          "options": [
+            "Hésiode",
+            "Hésiod",
+            "Homère",
+            "Platon"
+          ],
+          "correct": 2,
+          "explication": "Homère est le poète épique grec traditionnellement crédité d'avoir composé 'L'Illiade' et 'L'Odyssée'."
+        },
+        {
+          "type": "choix",
+          "difficulte": 2,
+          "question": "Qu'appelle-t-on les 'Sept merveilles du monde' ?",
+          "options": [
+            "Des constructions emblématiques",
+            "Des civilisations anciennes",
+            "Des philosophes célèbres",
+            "Des dieux mythologiques"
+          ],
+          "correct": 0,
+          "explication": "Les Sept merveilles du monde désignent des réalisations architecturales et artistiques exceptionnelles de l'Antiquité, dont plusieurs se trouvaient dans le monde grec."
+        },
+        {
+          "type": "choix",
+          "difficulte": 4,
+          "question": "Quel édifice est considéré comme le tombeau de la reine Cléopâtre ?",
+          "options": [
+            "Le temple de Karnak",
+            "Le mausolée d'Halicarnasse",
+            "La pyramide de Khéops",
+            "Le temple d'Isis"
+          ],
+          "correct": 1,
+          "explication": "Le mausolée d'Halicarnasse est considéré comme la dernière demeure de la reine Cléopâtre et est l'une des Sept merveilles du monde."
+        }
+      ]
+    },
+    {
+      "titre": "littérature populaire",
+      "mode": "buzzer",
+      "chrono": 0,
+      "questions": [
+        {
+          "type": "vraifaux",
+          "difficulte": 3,
+          "question": "Les romans de Jane Austen se déroulent principalement dans le cadre de la haute société anglaise du XIXe siècle.",
+          "correct": true,
+          "explication": "Jane Austen a effectivement écrit sur la vie et les mœurs de l'aristocratie et de la bourgeoisie de son époque, abordant des thèmes comme le mariage et les classes sociales."
+        },
+        {
+          "type": "vraifaux",
+          "difficulte": 2,
+          "question": "Le personnage principal de '1984' de George Orwell s'appelle Winston Smith.",
+          "correct": true,
+          "explication": "Winston Smith est le protagoniste de '1984', un roman dystopique qui explore le totalitarisme et la surveillance étatique."
+        },
+        {
+          "type": "vraifaux",
+          "difficulte": 1,
+          "question": "Les contes de fées commencent souvent par 'Il était une fois...'.",
+          "correct": true,
+          "explication": "Cette phrase d'ouverture est emblématique des contes de fées traditionnels en Europe, introduisant des récits fantastiques."
+        },
+        {
+          "type": "vraifaux",
+          "difficulte": 4,
+          "question": "L'œuvre 'Moby Dick' de Herman Melville est narrée par un baleinier nommé Ishmael.",
+          "correct": true,
+          "explication": "Le narrateur de 'Moby Dick' est effectivement Ishmael, qui raconte l'histoire de la chasse à la baleine."
+        },
+        {
+          "type": "vraifaux",
+          "difficulte": 2,
+          "question": "Le livre 'Le Petit Prince' a été écrit par Antoine de Saint-Exupéry.",
+          "correct": true,
+          "explication": "Antoine de Saint-Exupéry est l'auteur de 'Le Petit Prince', un célèbre conte philosophique publié en 1943."
+        },
+        {
+          "type": "vraifaux",
+          "difficulte": 3,
+          "question": "Le roman 'Les Misérables' de Victor Hugo se déroule exclusivement à Paris.",
+          "correct": false,
+          "explication": "Bien que Paris soit un cadre clé, 'Les Misérables' se déroule également dans diverses régions de la France."
+        },
+        {
+          "type": "vraifaux",
+          "difficulte": 4,
+          "question": "L'auteur du livre 'Fahrenheit 451' examine les dangers de la censure et de l'ignorance.",
+          "correct": true,
+          "explication": "Ray Bradbury aborde effectivement ces thèmes dans 'Fahrenheit 451', où les livres sont interdits."
+        },
+        {
+          "type": "vraifaux",
+          "difficulte": 1,
+          "question": "Sherlock Holmes est un détective créé par Arthur Conan Doyle.",
+          "correct": true,
+          "explication": "Sherlock Holmes est l'un des personnages les plus célèbres de la littérature policière, créé par l'écrivain britannique Arthur Conan Doyle."
+        },
+        {
+          "type": "vraifaux",
+          "difficulte": 2,
+          "question": "Le livre 'Le Seigneur des Anneaux' a été écrit par J.R.R. Tolkien.",
+          "correct": true,
+          "explication": "J.R.R. Tolkien est bien l'auteur de 'Le Seigneur des Anneaux', une œuvre fondatrice de la fantasy moderne."
+        },
+        {
+          "type": "vraifaux",
+          "difficulte": 3,
+          "question": "Le personnage de Dracula est basé sur un personnage historique réel.",
+          "correct": true,
+          "explication": "Le personnage de Dracula est inspiré de Vlad l'Empaleur, un prince roumain du XVe siècle, connu pour sa cruauté."
+        }
+      ]
+    }
+  ]
+}
