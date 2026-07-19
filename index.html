@@ -810,11 +810,17 @@ function initYtPlayers(root){
   (root||document).querySelectorAll(".ytwrap").forEach(w=>{
     if(w.__yt)return;w.__yt=true;
     const iframe=w.querySelector("iframe"),shield=w.querySelector(".yt-shield"),catcher=w.querySelector(".yt-catch"),btn=w.querySelector(".yt-btn"),mini=w.querySelector(".yt-mini"),audio=w.dataset.audio==="1";
-    let playing=false;
+    const base=iframe.getAttribute("src");   // src sans autoplay
+    let playing=false,started=false;
     const cmd=f=>{try{iframe.contentWindow.postMessage(JSON.stringify({event:"command",func:f,args:[]}),"*");}catch(e){}};
     const showShield=s=>{shield.style.display=s?"flex":"none";};
     // audio → le cache reste (vidéo jamais montrée) ; vidéo → on révèle l'image, le bandeau titre reste couvert par .yt-strip.
-    const play=()=>{playing=true;cmd("playVideo");btn.textContent="⏸️ Pause";w.classList.add("on");if(!audio)showShield(false);};
+    const play=()=>{
+      playing=true;btn.textContent="⏸️ Pause";w.classList.add("on");
+      if(!started){started=true;iframe.src=base+"&autoplay=1";}   // 1re lecture : recharge l'iframe AVEC autoplay dans le geste → son garanti à chaque question
+      else cmd("playVideo");
+      if(!audio)showShield(false);
+    };
     const pause=()=>{playing=false;cmd("pauseVideo");showShield(true);btn.textContent=(audio?"▶️ Écouter":"▶️ Regarder");w.classList.remove("on");};
     const toggle=()=>{playing?pause():play();};
     btn.onclick=e=>{e.stopPropagation();toggle();};
@@ -1053,8 +1059,10 @@ document.addEventListener("keydown",e=>{
    9. SCORING + progression
    ===================================================================== */
 /* ===== Effets sonores — synthétisés via Web Audio (aucun fichier, hors-ligne) ===== */
-let sfxCtx=null,sfxOn=(localStorage.getItem("qp_sfx")!=="0");
+let sfxCtx=null,sfxSuspendT=null,sfxOn=(localStorage.getItem("qp_sfx")!=="0");
 function sfxAudio(){if(!sfxCtx){try{sfxCtx=new (window.AudioContext||window.webkitAudioContext)();}catch(e){}}if(sfxCtx&&sfxCtx.state==="suspended")sfxCtx.resume();return sfxCtx;}
+// Libère la sortie audio après l'effet (certains navigateurs « ducknt »/coupent les iframes tant qu'un AudioContext tourne).
+function sfxRelease(){if(sfxSuspendT)clearTimeout(sfxSuspendT);sfxSuspendT=setTimeout(()=>{try{if(sfxCtx&&sfxCtx.state==="running")sfxCtx.suspend();}catch(e){}},2200);}
 function playApplause(){
   if(!sfxOn)return;const ctx=sfxAudio();if(!ctx)return;
   const dur=1.6,n=Math.floor(ctx.sampleRate*dur),buf=ctx.createBuffer(1,n,ctx.sampleRate),d=buf.getChannelData(0);
@@ -1063,12 +1071,12 @@ function playApplause(){
   for(let i=0;i<n;i++){const t=i/n;d[i]*=Math.min(1,t*10)*(1-t*t)*0.9;}               // attaque rapide + longue décroissance
   const src=ctx.createBufferSource();src.buffer=buf;
   const bp=ctx.createBiquadFilter();bp.type="bandpass";bp.frequency.value=1800;bp.Q.value=0.5;
-  const g=ctx.createGain();g.gain.value=0.9;src.connect(bp);bp.connect(g);g.connect(ctx.destination);src.start();
+  const g=ctx.createGain();g.gain.value=0.9;src.connect(bp);bp.connect(g);g.connect(ctx.destination);src.start();sfxRelease();
 }
 function playBuzz(){
   if(!sfxOn)return;const ctx=sfxAudio();if(!ctx)return;const t=ctx.currentTime;
   const g=ctx.createGain();g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.3,t+0.02);g.gain.setValueAtTime(0.3,t+0.34);g.gain.exponentialRampToValueAtTime(0.0001,t+0.5);g.connect(ctx.destination);
-  [138,139.4].forEach((f,k)=>{const o=ctx.createOscillator();o.type=k?"square":"sawtooth";o.frequency.value=f;o.connect(g);o.start(t);o.stop(t+0.5);});
+  [138,139.4].forEach((f,k)=>{const o=ctx.createOscillator();o.type=k?"square":"sawtooth";o.frequency.value=f;o.connect(g);o.start(t);o.stop(t+0.5);});sfxRelease();
 }
 function toggleSfx(){sfxOn=!sfxOn;try{localStorage.setItem("qp_sfx",sfxOn?"1":"0");}catch(e){}renderChronoCtl();if(sfxOn)playApplause();}
 function buildAwardGrid(q){
