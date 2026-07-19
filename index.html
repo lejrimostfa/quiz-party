@@ -508,12 +508,12 @@
     <label class="lbl">Difficulté</label>
     <div class="seg wrap diff-seg" id="qedDiffSel"></div>
     <label class="lbl">Question (texte ou emojis 🕵️‍♂️📜)</label>
-    <textarea class="fld" id="qedQ" style="min-height:70px" placeholder="L'énoncé — peut être une suite d'emojis"></textarea>
+    <textarea class="fld" id="qedQ" style="min-height:70px" placeholder="L'énoncé — peut être une suite d'emojis" oninput="qedCtx.draft.question=this.value"></textarea>
 
     <div id="qedAnswer"></div>
 
     <label class="lbl">💬 Explication (affichée après la réponse)</label>
-    <textarea class="fld" id="qedExpl" style="min-height:56px" placeholder="Le petit topo qui suit la réponse"></textarea>
+    <textarea class="fld" id="qedExpl" style="min-height:56px" placeholder="Le petit topo qui suit la réponse" oninput="qedCtx.draft.explication=this.value"></textarea>
 
     <label class="lbl">🖼️ Image de la question</label>
     <div class="seg" data-for="img"><button class="on" type="button" onclick="segPick(this,'img','file')">Fichier</button><button type="button" onclick="segPick(this,'img','url')">Lien</button><button type="button" onclick="segPick(this,'img','ia')">IA</button></div>
@@ -560,9 +560,10 @@
     <div class="attach hidden" id="ansPrev"><img class="prev" id="ansPrevImg"><span class="sub" style="flex:1">Image ajoutée</span><button class="clr" type="button" onclick="clearMedia('imageReponse')">✕</button></div>
 
     <div class="row2" style="margin-top:16px">
-      <button class="ghost" style="margin:0" onclick="closeQed()">Annuler</button>
-      <button class="cta" style="margin:0;box-shadow:none" onclick="saveQed()">✅ Enregistrer</button>
+      <button class="ghost" style="margin:0" onclick="closeQed()">Fermer</button>
+      <button class="cta" style="margin:0;box-shadow:none" onclick="saveQed()">✅ Vérifier & fermer</button>
     </div>
+    <p class="sub" style="text-align:center;margin-top:8px">💾 Sauvegarde automatique — tes modifications sont conservées.</p>
   </div>
 </div>
 
@@ -1171,8 +1172,10 @@ function inputEl(val,on){const i=el("input","fld");i.value=val||"";i.oninput=()=
 function numEl(val,on){const i=el("input","fld");i.type="number";i.value=(val!=null&&!isNaN(val))?val:"";i.oninput=()=>on(i.value===""?null:parseFloat(i.value));return i;}
 const QED_TYPES=["reveal","choix","multi","vraifaux","texte","estimation"];
 function openQed(ti,qi){
-  const src=qi>=0?edQuiz.themes[ti].questions[qi]:{type:"reveal",difficulte:1,question:"",reponse:"",indice:""};
-  qedCtx={ti,qi,draft:clone(src)};
+  const th=edQuiz.themes[ti];const isNew=qi<0;
+  if(isNew){th.questions.push({type:"reveal",difficulte:1,question:"",reponse:"",indice:""});qi=th.questions.length-1;}
+  // draft = référence VIVE vers la vraie question → chaque modif est sauvegardée immédiatement (auto-save).
+  qedCtx={ti,qi,isNew,draft:th.questions[qi]};
   const d=qedCtx.draft;if(!d.type)d.type="reveal";
   document.getElementById("qedTitle").textContent=qi>=0?"Modifier la question":"Nouvelle question";
   renderQedDiffSel();
@@ -1189,7 +1192,15 @@ function openQed(ti,qi){
   ["image","son","video","imageReponse"].forEach(resetMediaUI);
   document.getElementById("qedOverlay").classList.remove("hidden");
 }
-function closeQed(){document.getElementById("qedOverlay").classList.add("hidden");qedCtx=null;}
+function qedIsBlank(q){return q&&!(q.question||"").trim()&&!q.reponse&&!(q.options&&q.options.some(o=>o&&o.trim()))&&!q.image&&!q.son&&!q.video&&!q.youtube&&!q.lien&&!q.imageReponse&&q.valeur==null;}
+let qedSaveT=null;
+// Persiste le quiz édité dans le navigateur (localStorage) — débounce léger. L'objet edQuiz est déjà à jour en mémoire (référence vive).
+function qedAutoSave(){if(qedSaveT)clearTimeout(qedSaveT);qedSaveT=setTimeout(()=>{try{if(edQuiz&&totalQuestions(edQuiz))localStorage.setItem("qp_draft",JSON.stringify(edQuiz));czMarkSaved&&czMarkSaved();}catch(e){}},400);}
+function closeQed(){
+  if(qedCtx&&qedCtx.isNew&&qedIsBlank(edQuiz.themes[qedCtx.ti].questions[qedCtx.qi]))edQuiz.themes[qedCtx.ti].questions.splice(qedCtx.qi,1);   // question neuve laissée vide → on l'enlève
+  document.getElementById("qedOverlay").classList.add("hidden");qedCtx=null;
+  renderCreator();qedAutoSave();
+}
 function renderQedTypeSel(){const sel=document.getElementById("qedTypeSel");sel.innerHTML="";QED_TYPES.forEach(t=>{const b=el("button",qedCtx.draft.type===t?"on":"",TYPE_META[t].icon+" "+TYPE_META[t].label);b.type="button";b.onclick=()=>{qedCtx.draft.type=t;renderQedTypeSel();renderQedType();};sel.appendChild(b);});}
 const DIFF_ICON={1:"🎈",2:"🎯",3:"🧠",4:"🔥"};
 function renderQedDiffSel(){
@@ -1610,6 +1621,9 @@ document.getElementById("schemaExample").textContent=JSON.stringify({
 loadEnv();
 loadFromHash();
 renderThemeInfo();
+// Auto-save : toute saisie/changement dans l'éditeur de question persiste le quiz (débounce).
+document.getElementById("qedOverlay").addEventListener("input",qedAutoSave);
+document.getElementById("qedOverlay").addEventListener("change",qedAutoSave);
 show("landing");
 </script>
 </body>
