@@ -1578,8 +1578,9 @@ async function callAI(prompt){
 }
 function extractJSON(txt){let s=String(txt||"").trim();const m=s.match(/```(?:json)?\s*([\s\S]*?)```/);if(m)s=m[1].trim();const a=s.indexOf("{"),b=s.lastIndexOf("}");if(a>=0&&b>a)s=s.slice(a,b+1);return s;}
 function addThemeFromData(data,titre){
-  const th=normTheme({titre:titre||data.titre||"Thème IA",mode:data.mode,chrono:data.chrono,questions:data.questions});
-  if(!th.questions.length)throw new Error("Thème vide.");
+  const qs=(data.questions||[]).filter(q=>q&&(q.question||"").trim());   // l'IA renvoie parfois des questions à énoncé vide → on les écarte
+  const th=normTheme({titre:titre||data.titre||"Thème IA",mode:data.mode,chrono:data.chrono,questions:qs});
+  if(!th.questions.length)throw new Error("L'IA n'a renvoyé aucune question exploitable (énoncés vides). Réessaie, éventuellement avec moins de questions.");
   edQuiz.themes.push(th);renderCreator();
   return th;
 }
@@ -1598,16 +1599,19 @@ async function aiGenerate(){
   try{
     const data=JSON.parse(extractJSON(await callAI(buildAIPrompt())));
     const {kept,removed}=dedupeQuestions(data.questions);   // filtre les doublons côté client (0 token)
-    data.questions=kept;
-    if(!kept.length)throw new Error("Toutes les questions générées existaient déjà dans le quiz. Relance avec un sujet plus précis.");
+    const clean=kept.filter(q=>q&&(q.question||"").trim());   // écarte les questions à énoncé vide renvoyées par l'IA
+    const empties=kept.length-clean.length;
+    data.questions=clean;
+    if(!clean.length)throw new Error("L'IA a renvoyé des questions vides. Réessaie (baisse le nombre de questions si besoin).");
     if(vId("aiDiff")==="random")data.surprise=true;   // difficulté masquée jusqu'à l'ouverture
-    const asked=parseInt(vId("aiNQ"))||kept.length;
+    const asked=parseInt(vId("aiNQ"))||clean.length;
     const dupNote=removed?" · "+removed+" doublon"+(removed>1?"s":"")+" retiré"+(removed>1?"s":""):"";
-    const countNote=" ("+kept.length+(kept.length<asked?"/"+asked:"")+" question"+(kept.length>1?"s":"")+")";
+    const emptyNote=empties?" · "+empties+" vide"+(empties>1?"s":"")+" écarté"+(empties>1?"s":""):"";
+    const countNote=" ("+clean.length+(clean.length<asked?"/"+asked:"")+" question"+(clean.length>1?"s":"")+")";
     const nq=addThemeFromData(data,vId("aiSujet"));
     const imgNote=(n)=>n?" · "+n+" image"+(n>1?"s":""):"";
-    if(document.getElementById("aiIllus").checked){const n=await autoIllustrate(nq,msg);renderCreator();msg.className="msg ok";msg.textContent="✅ Thème ajouté "+countNote+imgNote(n)+dupNote;}
-    else{msg.className="msg ok";msg.textContent="✅ Thème ajouté "+countNote+dupNote;}
+    if(document.getElementById("aiIllus").checked){const n=await autoIllustrate(nq,msg);renderCreator();msg.className="msg ok";msg.textContent="✅ Thème ajouté "+countNote+imgNote(n)+dupNote+emptyNote;}
+    else{msg.className="msg ok";msg.textContent="✅ Thème ajouté "+countNote+dupNote+emptyNote;}
     setTimeout(closeAI,1600);
   }
   catch(e){msg.className="msg err";msg.textContent="❌ "+e.message;}
