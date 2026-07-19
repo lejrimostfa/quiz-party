@@ -218,6 +218,7 @@
   .ed-qz{border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:10px;margin:10px 0 0;background:rgba(255,255,255,.03);}
   .ed-qz .thead{display:flex;gap:8px;align-items:center;}
   .ed-q{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:8px 10px;margin:6px 0;}
+  .ed-q .qnum{flex:0 0 auto;width:24px;height:24px;border-radius:8px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);color:var(--muted);font-size:12px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;}
   .ed-q .qt{flex:1;font-size:14px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--txt);}
   .media-warn{flex:0 0 auto;background:rgba(255,152,56,.16);color:#ffb168;border:1px solid rgba(255,152,56,.5);border-radius:20px;padding:3px 9px;font-size:11px;font-weight:800;white-space:nowrap;cursor:pointer;}
   .media-warn:hover{background:rgba(255,152,56,.3);}
@@ -1139,7 +1140,7 @@ function renderThemeLevel(c){
     const m=(hasImage(q)?'🖼️':'')+(q.son?'🔊':'')+(hasVideo(q)?'🎬':'');
     const needs=mediaNeeds(q);
     const row=el("div","ed-q");
-    row.innerHTML='<span class="pip" style="background:'+DIFF_COLOR[q.difficulte||1]+'">'+ptsFor(q)+'</span><span class="qt">'+TYPE_META[q.type||'reveal'].icon+' '+esc(q.question||"(vide)")+'</span><span class="micons">'+m+'</span>';
+    row.innerHTML='<span class="qnum">'+(qi+1)+'</span><span class="pip" style="background:'+DIFF_COLOR[q.difficulte||1]+'">'+ptsFor(q)+'</span><span class="qt">'+TYPE_META[q.type||'reveal'].icon+' '+esc(q.question||"(vide)")+'</span><span class="micons">'+m+'</span>';
     if(needs.length){
       const w=el("button","media-warn","⚠️ manque : "+needs.join(" + "));
       w.type="button";w.title="Média attendu mais absent — clique pour ajouter un lien (ou générer l'image)";
@@ -1175,7 +1176,7 @@ function openQed(ti,qi){
   document.getElementById("imgIaMsg").textContent="";
   document.getElementById("imgWikiResults").innerHTML="";
   renderQedTypeSel();renderQedType();
-  ["image","son","video","imageReponse"].forEach(refreshMediaUI);
+  ["image","son","video","imageReponse"].forEach(resetMediaUI);
   document.getElementById("qedOverlay").classList.remove("hidden");
 }
 function closeQed(){document.getElementById("qedOverlay").classList.add("hidden");qedCtx=null;}
@@ -1249,6 +1250,16 @@ function saveQed(){
 /* ----- médias (éditeur) ----- */
 const MEDIA_UI={image:{file:"imgFile",url:"imgUrl",prev:"imgPrev",img:"imgPrevImg"},son:{file:"sndFile",url:"sndUrl",prev:"sndPrev",img:null},video:{file:"vidFile",url:"vidUrl",prev:"vidPrev",img:null},imageReponse:{file:"ansFile",url:"ansUrl",prev:"ansPrev",img:"ansPrevImg"}};
 function refreshMediaUI(k){const u=MEDIA_UI[k],v=qedCtx.draft[k],prev=document.getElementById(u.prev);if(v){prev.classList.remove("hidden");if(u.img){const im=safeUrl(v);document.getElementById(u.img).src=im||"";}}else prev.classList.add("hidden");}
+const MEDIA_GRP={image:"img",son:"snd",video:"vid",imageReponse:"ans"};
+// Resynchronise TOUTE l'UI média d'un type sur la question courante (évite que le lien d'une question « fuite » sur une autre).
+function resetMediaUI(k){
+  const u=MEDIA_UI[k],v=qedCtx.draft[k],isUrl=typeof v==="string"&&/^https?:\/\//i.test(v);
+  const fd=document.getElementById(u.file),fi=fd&&fd.querySelector("input");if(fi)fi.value="";
+  const ud=document.getElementById(u.url),ui=ud&&ud.querySelector("input");if(ui)ui.value=isUrl?v:"";
+  const seg=document.querySelector('.seg[data-for="'+MEDIA_GRP[k]+'"]'),btns=seg&&seg.querySelectorAll("button");
+  if(btns&&btns.length){const idx=isUrl?1:0;segPick(btns[idx],MEDIA_GRP[k],isUrl?"url":"file");}
+  refreshMediaUI(k);
+}
 function segPick(btn,grp,mode){btn.parentElement.querySelectorAll("button").forEach(b=>b.classList.remove("on"));btn.classList.add("on");const map={img:["imgFile","imgUrl","imgIa"],snd:["sndFile","sndUrl"],vid:["vidFile","vidUrl"],ans:["ansFile","ansUrl"]}[grp];const want={file:map[0],url:map[1],ia:map[2]};map.forEach(id=>{if(id)document.getElementById(id).classList.toggle("hidden",id!==want[mode]);});}
 function pickMedia(e,k){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{qedCtx.draft[k]=r.result;refreshMediaUI(k);};r.readAsDataURL(f);}
 function setUrl(k,v){v=v.trim();if(v)qedCtx.draft[k]=v;else delete qedCtx.draft[k];refreshMediaUI(k);}
