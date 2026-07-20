@@ -1575,12 +1575,13 @@ function schemaBlock(type){
 function buildAIPrompt(){
   const sujet=vId("aiSujet")||"culture générale",type=vId("aiType"),mode=vId("aiMode"),nQ=vId("aiNQ")||10,lang=vId("aiLang")||"français",diff=vId("aiDiff")||"mixte";
   const SPECIAL_INSTR={
-    emoji:['Toutes les questions sont des RÉBUS EMOJI (type "reveal"). Le champ "question" est UNIQUEMENT une suite de 2 à 4 emojis.',
-'RÈGLE ABSOLUE : chaque emoji doit représenter un élément ICONIQUE et DIRECT de la réponse — un personnage, un objet, un animal, un symbole IMMÉDIATEMENT associé. INTERDIT : les associations phonétiques, géographiques ou tirées par les cheveux.',
-'Bons exemples : "Aladdin" → "🧞🪔" (le génie + la lampe) ; "Le Roi Lion" → "🦁👑" ; "Titanic" → "🚢🧊" ; "Harry Potter" → "⚡🧙" ; "Spider-Man" → "🕷️🕸️" ; "Nemo" → "🐠🔍".',
-'MAUVAIS exemple à NE JAMAIS faire : "Aladdin" → "⚓🌊" en justifiant par « la mer d\'Arabie » (aucun lien direct, c\'est faux et incompréhensible).',
-'Si tu ne trouves pas 2 emojis vraiment évocateurs et directs pour une réponse, CHANGE de réponse plutôt que d\'inventer un lien bancal.',
-'Donne "reponse" (la réponse exacte) et "explication" (dis à quoi correspond chaque emoji).'].join(" "),
+    emoji:['Toutes les questions sont des RÉBUS EMOJI (type "reveal"). Le champ "question" = 2 à 4 emojis.',
+'PRINCIPE N°1 (le plus important) : décompose le TITRE en mots et traduis CHAQUE mot par un emoji. Les emojis doivent représenter les MOTS DU TITRE, pas une idée vague ou un détail à côté de la plaque.',
+'Exemples de décomposition mot→emoji : "Demon Slayer" = Demon 👹 + Slayer 🗡️ → "👹🗡️". "Death Note" = Death 💀 + Note 📓 → "💀📓". "Dragon Ball" = Dragon 🐉 + Ball ⚪ → "🐉⚪". "Le Roi Lion" = Roi 👑 + Lion 🦁 → "👑🦁". "Attack on Titan" = Attack ⚔️ + Titan 🗿 → "⚔️🗿". "Fullmetal Alchemist" = Metal 🔩 + Alchimiste ⚗️ → "🔩⚗️".',
+'SEULEMENT si le titre est un nom propre non traduisible (ex. "Naruto", "Aladdin"), prends 2-3 éléments VISUELS ultra-connus : "Naruto" → "🍥🥷" ; "Aladdin" → "🧞🪔" ; "Pokémon" → "⚡🐭".',
+'TEST OBLIGATOIRE : un joueur voyant SEULEMENT les emojis doit pouvoir deviner la réponse. Sinon → jette-les et recommence.',
+'INTERDIT : associations phonétiques/géographiques/symboliques obscures. NE JAMAIS produire un truc comme "Demon Slayer" → "🦋🎨" (papillon + palette = à côté de la plaque).',
+'Si aucun emoji clair ne colle, CHANGE de réponse. Donne "reponse" (exacte) et "explication" (quel emoji = quel mot).'].join(" "),
     image:'Toutes les questions en DEVINETTE IMAGE : type "reveal". Le champ "question" pose la devinette de façon neutre (ex : "📸 Quel est ce monument ?", "Quelle est cette personnalité ?", "Quel est cet animal ?") SANS révéler la réponse. Ajoute "imageQuery" = terme de recherche Wikipédia COURT et CONCRET pointant vers LA RÉPONSE (ex : "Tour Eiffel", "Léonard de Vinci"). Donne "reponse" et "explication". N\'invente AUCUNE URL.',
     son:'Toutes les questions en BLIND TEST AUDIO : type "reveal". Le champ "question" = une consigne d\'écoute neutre (ex : "🎧 Quel est ce morceau ?", "🎧 De quel film vient cette musique ?", "🎧 Quelle est cette réplique culte ?"). Donne "reponse" et "explication". Ajoute la clé "youtube":"" (vide — l\'hôte collera le lien). N\'invente AUCUNE URL.',
     video:'Toutes les questions en DEVINETTE VIDÉO : type "reveal". Le champ "question" = une consigne neutre (ex : "🎬 De quel film vient cet extrait ?", "🎬 Quel est ce clip ?"). Donne "reponse" et "explication". Ajoute la clé "youtube":"" (vide — l\'hôte collera le lien). N\'invente AUCUNE URL.'
