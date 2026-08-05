@@ -8,8 +8,8 @@ Trois entrées, une UX simple :
 
 - **🛠️ Créateur** — crée des quiz **à la main ou avec l'IA** (texte **et génération d'images**),
   organisés en thèmes. Un bouton **💾 Enregistrer** garde le brouillon dans le navigateur.
-- **▶️ Jouer** — crée les équipes, joue les questions **en linéaire par difficulté**, compte les
-  points, avec **buzzer** et **timer**.
+- **▶️ Jouer** — crée les équipes, joue les questions et compte les points sur l'échelle
+  **Cash / Carré / Duo** (l'équipe parie avant de répondre), avec **buzzer** et **timer**.
 - **🏆 Classement** — le **palmarès des équipes** au fil des parties : chaque partie terminée est
   enregistrée localement (victoires, parties jouées, total de points, record), avec l'historique
   des dernières parties.
@@ -32,8 +32,8 @@ QUIZ  « Quizz d'anniversaire »
 - Un **fichier = un quiz** (l'événement : « Quizz entre potes », « Quizz d'anniversaire »).
 - Un quiz contient plusieurs **thèmes** (le sujet : histoire, géo, films…). Chaque thème a **un
   mode de jeu** et ses questions ; il peut mélanger plusieurs **types** de questions.
-- Chaque **question** a une **difficulté** (qui fixe les points), un **type**, d'éventuels médias,
-  et une **explication** (le topo affiché après la réponse).
+- Chaque **question** a un **type** (qui fixe les paliers de points), une **difficulté** (une prime
+  qui s'ajoute), d'éventuels médias, et une **explication** (le topo affiché après la réponse).
 
 **Le mode est fixé par le créateur, par thème** (les joueurs ne le choisissent pas) :
 
@@ -42,8 +42,43 @@ QUIZ  « Quizz d'anniversaire »
   question attribuée à ce numéro, puis c'est au tour de l'équipe suivante.
 - **🔔 Buzzer** — la première équipe à appuyer sur sa touche (`1` à `6`) répond.
 
-**Points par difficulté** : 🎈 Facile **2** · 🎯 Moyen **5** · 🧠 Difficile **10** · 🔥 Expert **20**.
-Avec un **timer** actif, la valeur décroît de 100 % à 50 % pendant le décompte.
+### Les points : l'échelle Cash / Carré / Duo
+
+**L'équipe annonce à quel prix elle joue _avant_ de répondre.** C'est elle qui décide, et la valeur
+ne fait que descendre — jamais remonter.
+
+- **💰 Cash — 10 pts** : elle répond **sans voir les propositions**.
+- **🔲 Carré — 5 pts** : elle répond **après avoir vu les 4 propositions**.
+- **⚖️ Duo — 3 pts** : un **joker** retire **2 mauvaises** propositions, il en reste 2.
+
+Tant qu'elle n'a pas répondu, elle peut redescendre d'un palier (« on ne trouve pas, montre-nous
+les 4 »). Le joker Duo est **libre** : son coût, ce sont les points.
+
+**La difficulté n'est plus qu'une prime** qui s'ajoute au palier : 🎈 Facile **+0** · 🎯 Moyen **+1** ·
+🧠 Difficile **+2** · 🔥 Expert **+4**.
+
+|          | Facile | Moyen | Difficile | Expert |
+|----------|:------:|:-----:|:---------:|:------:|
+| 💰 Cash  | 10 | 11 | 12 | 14 |
+| 🔲 Carré | 5  | 6  | 7  | 9  |
+| ⚖️ Duo   | 3  | 4  | 5  | 7  |
+
+**Les paliers disponibles dépendent du type** (l'éditeur les affiche pour chaque question) :
+
+| Type | Paliers | Pourquoi |
+|---|---|---|
+| `reveal`, `texte`, `estimation` | Cash | pas de propositions par nature |
+| `choix` (4 options) | Cash → Carré → Duo | le cas nominal |
+| `choix` (3 options) | Cash → Carré | retirer 2 mauvaises ne laisserait que la bonne |
+| `choix` (2 options) | Duo | c'est déjà un duo |
+| `multi` | Cash → Carré | éliminer casserait les bonnes réponses multiples |
+| `vraifaux` | Duo | 2 propositions = 50 % = c'est un duo |
+
+En **mode buzzer**, l'échelle devient une **enchère descendante** : personne ne buzze à 10 →
+l'animateur ouvre les 4 propositions (5 pts) → puis le Duo (3 pts). Descendre annule le buzz en
+cours, l'enchère repart.
+
+Le **timer**, lui, ne touche plus aux points : c'est une simple **deadline**.
 
 ---
 
@@ -146,10 +181,12 @@ OPENAI_API_KEY=sk-...
 
 1. **▶️ Jouer** → charge un thème (galerie, fichier, URL, ou celui que tu viens de créer).
 2. Nomme tes équipes (jusqu'à 6).
-3. **Commencer** : on joue thème par thème, questions **regroupées par difficulté** (sauf en
-   mode **🎲 surprise** — voir ci-dessous). Selon le **mode du thème** : tour par tour, au choix
-   (grille de numéros), ou buzzer.
-4. Pour chaque question : média + réponse → **Révéler** (réponse + **explication**) → attribuer.
+3. **Commencer** : on joue thème par thème, questions **de la plus facile à la plus difficile**
+   (sauf en mode **🎲 surprise** — voir ci-dessous). Selon le **mode du thème** : tour par tour,
+   au choix (grille de numéros), ou buzzer.
+4. Pour chaque question : l'énoncé s'affiche **sans les propositions**. L'équipe annonce son
+   **palier** (Cash / Carré / Duo), tu cliques dessus → **Révéler** (réponse + **explication**)
+   → attribuer les points du palier atteint.
 5. **Sons** : 👏 applaudissements quand une équipe marque, 🔔 buzz quand c'est raté (synthétisés,
    aucun fichier). Bouton **🔊/🔇** dans les contrôles pour couper.
 6. Le **⏱️ chrono est réglable en direct** (boutons **−/＋**, `↺` pour revenir au réglage du thème) :
@@ -212,7 +249,7 @@ questions cochées s'affiche en direct.
 | Thème    | `surprise`    | `true` = difficulté masquée jusqu'à l'ouverture (pas de tri, points cachés). |
 | Thème    | `questions`   | Liste des questions du thème.                                              |
 | Question | `type`        | `reveal` (défaut) · `choix` · `multi` · `vraifaux` · `texte` · `estimation`.|
-| Question | `difficulte`  | 1-4 → points (2/5/10/20).                                                  |
+| Question | `difficulte`  | 1-4 → prime ajoutée au palier (+0/+1/+2/+4). Sert aussi au tri et à l'affichage. |
 | Question | `question`    | L'énoncé (texte ou emojis).                                                |
 | Question | `explication` | Le topo affiché après la réponse.                                          |
 | Question | `reponse` / `options`+`correct` / `valeur` | Selon le type.                                |

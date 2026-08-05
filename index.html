@@ -297,6 +297,28 @@
   .cz-card .cz-main b{font-size:16px;color:#fff;}
   .cz-add{width:100%;padding:15px;font-size:15px;background:rgba(255,255,255,.04);color:var(--muted);border:2px dashed rgba(255,255,255,.2);border-radius:16px;margin-bottom:10px;font-weight:700;}
   .cz-fields{background:rgba(255,255,255,.05);border:1px solid var(--glass-border);border-radius:16px;padding:14px;margin-bottom:12px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:var(--txt);}
+
+  /* === LADDER — barème cash / carré / duo ============================ */
+  .ladder{display:flex;gap:8px;margin:0 0 14px;}
+  .rung{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:3px;padding:11px 6px;border-radius:16px;
+    background:rgba(255,255,255,.05);border:1px solid var(--glass-border);color:var(--muted);font-size:13px;font-weight:800;
+    transition:transform .15s,box-shadow .15s,border-color .15s;}
+  .rung .rv{font-size:19px;color:#fff;line-height:1;}
+  .rung .rh{font-size:10px;font-weight:600;color:var(--muted2);text-align:center;line-height:1.2;}
+  .rung.on{background:var(--grad);border:2px solid var(--accent-line);color:var(--ink-on);
+    box-shadow:0 0 50px rgba(52,231,240,.5),0 0 0 4px rgba(52,231,240,.2);transform:scale(1.04);}
+  .rung.on .rv,.rung.on .rh{color:var(--ink-on);}
+  .rung.spent{opacity:.35;text-decoration:line-through;pointer-events:none;}
+  .rung.next{border-color:rgba(52,231,240,.45);cursor:pointer;}
+  .rung.next:hover{box-shadow:0 0 30px rgba(52,231,240,.2);border-color:var(--accent);}
+  .rung.solo{cursor:default;}
+  .props-hidden{text-align:center;color:var(--muted);font-weight:700;padding:18px 14px;border-radius:16px;
+    background:rgba(255,255,255,.04);border:2px dashed rgba(255,255,255,.16);}
+  .opt.elim{opacity:.32;text-decoration:line-through;filter:grayscale(1);pointer-events:none;}
+  .mpts.r-cash{background:linear-gradient(120deg,#ffd166,#ff9838);}
+  .mpts.r-carre{background:var(--grad);}
+  .mpts.r-double{background:linear-gradient(120deg,#a855f7,#ff4d8d);color:#fff;}
+  @media(max-width:400px){.rung{padding:8px 4px;font-size:11px;}.rung .rv{font-size:16px;}.rung .rh{display:none;}}
 </style>
 </head>
 <body>
@@ -368,6 +390,8 @@
     <div id="qInteract" class="qinteract"></div>
     <div id="hintBox" class="hint-box hidden"></div>
     <div id="answerBox" class="answer-box hidden"></div>
+    <div class="award-title" id="ladderTitle">Palier de réponse — l'équipe annonce, tu cliques</div>
+    <div id="ladder" class="ladder"></div>
     <button class="mbtn hint" id="hintBtn" onclick="showHint()">💡 Afficher l'indice</button>
     <button class="mbtn reveal" id="revealBtn" onclick="revealAnswer()">👁️ Révéler la réponse</button>
     <div id="awardZone" class="hidden">
@@ -543,7 +567,7 @@
     <h2 id="qedTitle">Question</h2>
     <label class="lbl">Type de question</label>
     <div class="seg wrap" id="qedTypeSel"></div>
-    <label class="lbl">Difficulté</label>
+    <label class="lbl">Difficulté <span style="font-weight:600;opacity:.7">— une prime qui s'ajoute au palier, pas le barème</span></label>
     <div class="seg wrap diff-seg" id="qedDiffSel"></div>
     <label class="lbl">Question (texte ou emojis 🕵️‍♂️📜)</label>
     <textarea class="fld" id="qedQ" style="min-height:70px" placeholder="L'énoncé — peut être une suite d'emojis" oninput="qedCtx.draft.question=this.value"></textarea>
@@ -611,7 +635,7 @@
    ===================================================================== */
 const TEAM_COLORS=["var(--t1)","var(--t2)","var(--t3)","var(--t4)","var(--t5)","var(--t6)"];
 const DIFF_LABEL={1:"Facile",2:"Moyen",3:"Difficile",4:"Expert"};
-const DIFF_POINTS={1:2,2:5,3:10,4:20};
+const DIFF_BONUS={1:0,2:1,3:2,4:4};   // prime ajoutée au palier — la difficulté ne fixe plus le barème (cf. section 1b)
 const DIFF_COLOR={1:"#2dd36f",2:"#4361ee",3:"#fb8500",4:"#e5383b"};
 const TIER={1:{e:"🎈",l:"Faciles"},2:{e:"🎯",l:"Moyennes"},3:{e:"🧠",l:"Difficiles"},4:{e:"🔥",l:"Expert"}};
 const MODE_META={
@@ -619,13 +643,14 @@ const MODE_META={
   pick:{label:"Au choix",icon:"🔢",color:"#4361ee"},
   buzzer:{label:"Buzzer",icon:"🔔",color:"#fb8500"}
 };
+// `ladder` = paliers de réponse disponibles pour ce type (cf. section 1b).
 const TYPE_META={
-  reveal:   {label:"Réponse libre", icon:"🎙️", weight:1},
-  choix:    {label:"Choix unique",  icon:"🔘", weight:1},
-  multi:    {label:"Choix multiples",icon:"☑️", weight:1},
-  vraifaux: {label:"Vrai / Faux",   icon:"⚖️", weight:1},
-  texte:    {label:"Réponse écrite",icon:"⌨️", weight:1},
-  estimation:{label:"Estimation",   icon:"🔢", weight:1}
+  reveal:   {label:"Réponse libre", icon:"🎙️", ladder:["cash"]},
+  choix:    {label:"Choix unique",  icon:"🔘", ladder:["cash","carre","double"]},
+  multi:    {label:"Choix multiples",icon:"☑️", ladder:["cash","carre"]},   // jamais d'élimination : plusieurs bonnes réponses
+  vraifaux: {label:"Vrai / Faux",   icon:"⚖️", ladder:["double"]},          // 2 propositions = c'est déjà un duo
+  texte:    {label:"Réponse écrite",icon:"⌨️", ladder:["cash"]},
+  estimation:{label:"Estimation",   icon:"🔢", ladder:["cash"]}
 };
 const AI_MODELS={text:"gpt-4o-mini",image:"gpt-image-1",anthropic:"claude-haiku-4-5-20251001"};
 // (image : passer à "gpt-image-2" selon la disponibilité de ton compte OpenAI)
@@ -651,15 +676,67 @@ const SAMPLE={
 };
 
 /* =====================================================================
+   1b. BARÈME — ÉCHELLE CASH / CARRÉ / DUO
+   ---------------------------------------------------------------------
+   L'équipe annonce à quel prix elle joue AVANT de répondre :
+     💰 Cash  = elle répond sans voir les propositions
+     🔲 Carré = elle répond après avoir vu les 4 propositions
+     ⚖️ Duo   = un joker retire 2 mauvaises propositions, 2 restent
+   Valeur = palier + DIFF_BONUS[difficulté]. La difficulté n'est plus qu'une
+   prime : la hiérarchie cash > carré > duo reste vraie à tous les niveaux.
+
+   RÈGLE DE CE BLOC : tout y est PUR. Rien ne lit `current`, `quiz`, `teams`
+   ni `gameMode`, rien ne touche au DOM. Chaque fonction prend une question
+   (objet nu) ou une clé de palier et rend une valeur. Ce bloc part tel quel
+   dans un fichier séparé le jour du découpage multi-jeux.
+   ===================================================================== */
+const RUNGS={
+  cash:  {v:10,label:"Cash", icon:"💰",hint:"sans les propositions"},
+  carre: {v:5, label:"Carré",icon:"🔲",hint:"4 propositions"},
+  double:{v:3, label:"Duo",  icon:"⚖️",hint:"2 propositions"}
+};
+// Source unique de vérité : toute décision d'UI (chips, pastilles, tuiles,
+// garde-fou d'élimination) dérive de cette fonction.
+function ladderFor(q){
+  const L=(TYPE_META[q.type]||TYPE_META.reveal).ladder;
+  if(q.type!=="choix")return L;
+  const n=(q.options||[]).length;
+  if(n>=4)return L;                    // 10 / 5 / 3
+  if(n===3)return ["cash","carre"];    // retirer 2 mauvaises ne laisserait que la bonne
+  return ["double"];                   // 2 options = c'est un duo
+}
+function rungPts(q,r){return (RUNGS[r]||RUNGS.cash).v+(DIFF_BONUS[q.difficulte]||0);}
+function maxPtsFor(q){return rungPts(q,ladderFor(q)[0]);}   // « jusqu'à N pts »
+
+// Élimination du Duo — DÉTERMINISTE : seedée sur le contenu de la question, donc
+// les mêmes 2 options disparaissent à chaque render, au resume et sur chaque machine.
+function hash32(s){let h=0x811c9dc5;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,0x01000193);}return h>>>0;}
+const NO_ELIM=new Set();
+function eliminatedFor(q){
+  if(q.type!=="choix")return NO_ELIM;                 // multi : JAMAIS (plusieurs bonnes réponses)
+  const n=(q.options||[]).length;
+  if(n<4)return NO_ELIM;
+  const wrong=[];for(let i=0;i<n;i++)if(i!==q.correct)wrong.push(i);
+  if(wrong.length<2)return NO_ELIM;                   // garde-fou : `correct` hors bornes
+  let h=hash32((q.question||"")+" "+(q.options||[]).join(""));
+  const out=new Set();
+  // 2 pas de LCG : `h%len` deux fois de suite biaiserait vers le même index.
+  for(let k=0;k<2;k++){h=(Math.imul(h,1664525)+1013904223)>>>0;out.add(wrong.splice(h%wrong.length,1)[0]);}
+  return out;                                         // la bonne réponse est hors de `wrong` par construction
+}
+
+/* =====================================================================
    2. STATE + PERSISTANCE
    ===================================================================== */
 let quiz=normalizeQuiz(SAMPLE);
 let teams=[{name:"Équipe 1",score:0},{name:"Équipe 2",score:0}];
-let current=null;   // question ouverte : {ti,qzi,qi,revealed,buzz,liveValue}
+let current=null;   // question ouverte : {ti,qi,revealed,buzz,rung} — tout le reste est dérivé (cf. section 1b)
 let prog=null;      // progression : {ti,qzi,order,pos,played}
 let gameMode="tour", activeTeam=0, buzzerOn=false;
 
-function saveGame(){try{localStorage.setItem("qp_state",JSON.stringify({quiz,teams,prog,gameMode,activeTeam,chronoOverride,inGame:true}));}catch(e){}}
+// `cur` : le palier est un contrat verbal en tour/pick — reprendre à Cash rendrait un palier déjà dépensé.
+// On ne persiste ni `revealed` ni `buzz` : une question reprise se rouvre non révélée.
+function saveGame(){try{localStorage.setItem("qp_state",JSON.stringify({quiz,teams,prog,gameMode,activeTeam,chronoOverride,cur:current?{ti:current.ti,qi:current.qi,rung:current.rung}:null,inGame:true}));}catch(e){}}
 function clearState(){try{localStorage.removeItem("qp_state");}catch(e){}}
 function readState(){try{return JSON.parse(localStorage.getItem("qp_state"));}catch(e){return null;}}
 
@@ -668,7 +745,6 @@ function readState(){try{return JSON.parse(localStorage.getItem("qp_state"));}ca
    ===================================================================== */
 function clone(o){return JSON.parse(JSON.stringify(o));}
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
-function ptsFor(q){const w=(TYPE_META[q.type]||TYPE_META.reveal).weight;return Math.round((q.points||DIFF_POINTS[q.difficulte]||DIFF_POINTS[1])*w);}
 function hasImage(q){return q.image||q.imageReponse;}
 function hasVideo(q){return q.video||q.youtube;}
 // Média attendu (indice dans l'énoncé ou imageQuery) mais absent → à compléter par le créateur.
@@ -935,7 +1011,7 @@ function showPickBoard(){
   curTheme().questions.forEach((q,i)=>{
     const done=prog.played.includes(i);
     const b=document.createElement("button");b.className="picktile"+(done?" done":"");
-    b.innerHTML=done?"✓":((i+1)+(hidePts?'<span class="pt">❔</span>':'<span class="pt">'+ptsFor(q)+' pts</span>'));
+    b.innerHTML=done?"✓":((i+1)+(hidePts?'<span class="pt">❔</span>':'<span class="pt">≤'+maxPtsFor(q)+' pts</span>'));
     if(!done)b.onclick=()=>pickQuestion(i);
     grid.appendChild(b);
   });
@@ -947,29 +1023,80 @@ function openQ(qi){
   document.getElementById("pickBoard").classList.add("hidden");
   document.getElementById("qcard").classList.remove("hidden");     // la carte question doit être visible
   const th=curTheme();
-  current={ti:prog.ti,qi,revealed:false,buzz:null,liveValue:null};
+  current={ti:prog.ti,qi,revealed:false,buzz:null,rung:null};
   const q=cur();setHead();
+  current.rung=ladderFor(q)[0];        // on démarre toujours au palier le plus haut
   const d=q.difficulte||1;
   document.getElementById("qMeta").innerHTML=esc(th.titre)+" · <span class='dpip' style='background:"+DIFF_COLOR[d]+"'>"+DIFF_ICON[d]+" "+DIFF_LABEL[d]+"</span> · "+esc(TYPE_META[q.type].label);
-  document.getElementById("qPts").textContent=ptsFor(q)+" pts";
   const qt=document.getElementById("qText");qt.textContent=q.question;qt.classList.toggle("emoji",isEmojiQuestion(q.question));
   document.getElementById("qMedia").innerHTML=mediaHTML(q);initYtPlayers(document.getElementById("qMedia"));
-  renderInteract(q);
+  renderInteract(q);renderLadder(q);
   const hb=document.getElementById("hintBox");hb.classList.add("hidden");hb.textContent="";
   document.getElementById("answerBox").classList.add("hidden");
   document.getElementById("awardZone").classList.add("hidden");
   const hintBtn=document.getElementById("hintBtn");
   if(q.indice){hintBtn.classList.remove("hidden");hintBtn.disabled=false;hintBtn.style.opacity=1;}else hintBtn.classList.add("hidden");
   document.getElementById("revealBtn").classList.remove("hidden");
-  if(gameMode==="buzzer")renderModeBadge("Buzzez ! (touches 1 à "+teams.length+")");
-  else renderModeBadge("Au tour de "+teams[activeTeam].name);
-  setupTimer(q);renderChronoCtl();renderScore();
+  renderTurnBadge();
+  setupTimer(q);renderChronoCtl();renderScore();saveGame();
+}
+// Badge d'ambiance : rappelle en permanence ce qui est en jeu au palier courant.
+function renderTurnBadge(){
+  if(gameMode==="buzzer")renderModeBadge("Buzzez ! (touches 1 à "+teams.length+") · "+rungTag());
+  else renderModeBadge("Au tour de "+teams[activeTeam].name+" · "+rungTag());
 }
 function isEmojiQuestion(s){return s&&!/[0-9a-zA-ZÀ-ÖØ-öø-ÿ]/.test(s);}
+
+/* ----- échelle de paliers (cash / carré / duo) ----- */
+// Les propositions restent cachées tant qu'on est en Cash.
+function optionsVisible(){return current.revealed||current.rung!=="cash";}
+function rungTag(){const m=RUNGS[current.rung];return m.icon+" "+m.label+" "+rungPts(cur(),current.rung)+" pts";}
+// Seul chemin de mutation du palier — strictement descendant (valeur à cliquet).
+function setRung(r){
+  if(!current||current.revealed)return;
+  const q=cur(),L=ladderFor(q);
+  if(L.indexOf(r)<=L.indexOf(current.rung))return;   // on ne remonte JAMAIS
+  current.rung=r;
+  // Personne n'a pris à ce prix : l'enchère repart, le buzz est annulé.
+  if(current.buzz!=null)current.buzz=null;
+  renderInteract(q);renderLadder(q);renderTurnBadge();saveGame();
+  // NB : volontairement, on ne touche pas au chrono — descendre n'offre pas de temps.
+}
+function renderLadder(q){
+  const box=document.getElementById("ladder"),ttl=document.getElementById("ladderTitle");
+  const hide=current.revealed;
+  box.classList.toggle("hidden",hide);ttl.classList.toggle("hidden",hide);
+  box.innerHTML="";
+  const L=ladderFor(q),ci=L.indexOf(current.rung),solo=L.length===1;
+  L.forEach((r,i)=>{
+    const m=RUNGS[r];
+    const b=el("button","rung "+(solo?"on solo":i<ci?"spent":i===ci?"on":"next"));b.type="button";
+    b.innerHTML='<span class="rv">'+m.icon+" "+rungPts(q,r)+'</span><span>'+m.label+'</span><span class="rh">'+m.hint+'</span>';
+    if(i>ci)b.onclick=()=>setRung(r);
+    box.appendChild(b);
+  });
+  const p=document.getElementById("qPts");
+  p.className="mpts r-"+current.rung;
+  p.textContent=rungTag();
+}
+
 function renderInteract(q){
   const box=document.getElementById("qInteract");box.innerHTML="";
   if(q.type==="choix"||q.type==="multi"){
-    (q.options||[]).forEach((op,i)=>{const b=document.createElement("button");b.className="opt";b.dataset.i=i;b.innerHTML='<span class="optk">'+String.fromCharCode(65+i)+'</span><span>'+esc(op)+'</span>';b.onclick=()=>pickOption(b);box.appendChild(b);});
+    const opts=q.options||[];
+    if(!optionsVisible()){
+      box.appendChild(el("div","props-hidden","🙈 "+opts.length+" propositions cachées — réponse en "+RUNGS.cash.label+" ("+rungPts(q,"cash")+" pts)"));
+      return;
+    }
+    const elim=(current.rung==="double")?eliminatedFor(q):NO_ELIM;
+    opts.forEach((op,i)=>{
+      const gone=elim.has(i);
+      if(gone&&!current.revealed)return;              // retirée par le joker : pas rendue du tout
+      const b=document.createElement("button");b.className="opt"+(gone?" elim":"");b.dataset.i=i;
+      b.innerHTML='<span class="optk">'+String.fromCharCode(65+i)+'</span><span>'+esc(op)+'</span>';
+      if(!gone)b.onclick=()=>pickOption(b);
+      box.appendChild(b);
+    });
   }else if(q.type==="vraifaux"){
     [["Vrai / Oui","true"],["Faux / Non","false"]].forEach(([lbl,vv])=>{const b=document.createElement("button");b.className="opt vf";b.dataset.v=vv;b.textContent=lbl;b.onclick=()=>pickOption(b);box.appendChild(b);});
   }else if(q.type==="estimation"){
@@ -978,12 +1105,18 @@ function renderInteract(q){
 }
 function pickOption(btn){
   if(current.revealed)return;
-  const q=cur();revealAnswer();btn.classList.add("chosen");
+  // On lit le dataset AVANT : revealAnswer() re-rend #qInteract, ce qui fait de `btn` une référence morte.
+  const q=cur(),i=btn.dataset.i,v=btn.dataset.v;
+  revealAnswer();
+  const box=document.getElementById("qInteract");
+  const nb=(i!=null)?box.querySelector('.opt[data-i="'+i+'"]'):box.querySelector('.opt[data-v="'+v+'"]');
+  if(!nb)return;
+  nb.classList.add("chosen");
   let ok=false;
-  if(q.type==="choix")ok=(+btn.dataset.i===q.correct);
-  else if(q.type==="multi")ok=new Set(q.correct||[]).has(+btn.dataset.i);
-  else if(q.type==="vraifaux")ok=((btn.dataset.v==="true")===q.correct);
-  if(!ok){btn.classList.remove("dim");btn.classList.add("wrong");}
+  if(q.type==="choix")ok=(+i===q.correct);
+  else if(q.type==="multi")ok=new Set(q.correct||[]).has(+i);
+  else if(q.type==="vraifaux")ok=((v==="true")===q.correct);
+  if(!ok){nb.classList.remove("dim");nb.classList.add("wrong");}
 }
 function showHint(){const q=cur();const hb=document.getElementById("hintBox");hb.textContent="💡 "+q.indice;hb.classList.remove("hidden");const b=document.getElementById("hintBtn");b.disabled=true;b.style.opacity=.5;}
 function answerText(q){
@@ -995,6 +1128,8 @@ function answerText(q){
 }
 function revealAnswer(){
   const q=cur();current.revealed=true;clearTimer();
+  renderInteract(q);   // ré-affiche tout : propositions cachées en Cash, options éliminées en Duo (barrées)
+  renderLadder(q);     // masque les paliers et fige #qPts sur la valeur acquise
   const box=document.getElementById("qInteract");
   if(q.type==="choix")box.querySelectorAll(".opt").forEach(b=>{(+b.dataset.i===q.correct)?b.classList.add("correct"):b.classList.add("dim");});
   else if(q.type==="multi"){const set=new Set(q.correct||[]);box.querySelectorAll(".opt").forEach(b=>{set.has(+b.dataset.i)?b.classList.add("correct"):b.classList.add("dim");});}
@@ -1013,7 +1148,8 @@ function revealAnswer(){
 let timerId=null;
 let chronoOverride=null;   // réglage du chrono en direct pendant la partie (null = valeur d'origine du thème/question)
 function clearTimer(){if(timerId){clearInterval(timerId);timerId=null;}}
-function updateTimerUI(left,dur,val){document.getElementById("timerBar").style.width=(Math.max(0,left)/dur*100)+"%";document.getElementById("timerNum").textContent=Math.ceil(Math.max(0,left))+"s · "+val+" pts";}
+// Le chrono est une simple deadline : il ne touche plus à la valeur (c'est l'échelle qui la fixe).
+function updateTimerUI(left,dur){document.getElementById("timerBar").style.width=(Math.max(0,left)/dur*100)+"%";document.getElementById("timerNum").textContent=Math.ceil(Math.max(0,left))+"s";}
 function effChrono(q){return chronoOverride!=null?chronoOverride:(q&&q.chrono!=null?q.chrono:(curTheme()?(curTheme().chrono||0):0));}
 function curEffChrono(){return chronoOverride!=null?chronoOverride:(current?effChrono(cur()):(curTheme()?(curTheme().chrono||0):0));}
 function setChrono(v){chronoOverride=Math.max(0,Math.min(180,Math.round(v)));renderChronoCtl();saveGame();
@@ -1032,17 +1168,17 @@ function renderChronoCtl(){
 function setupTimer(q){
   clearTimer();
   const dur=effChrono(q),wrap=document.getElementById("timerWrap");
-  if(!dur||dur<=0){wrap.classList.add("hidden");current.liveValue=null;return;}
+  if(!dur||dur<=0){wrap.classList.add("hidden");return;}
   wrap.classList.remove("hidden");
-  const base=ptsFor(q);let left=dur;current.liveValue=base;updateTimerUI(left,dur,base);
-  timerId=setInterval(()=>{left-=0.1;if(left<=0){left=0;clearTimer();}const frac=left/dur;current.liveValue=Math.round(base*(0.5+0.5*frac));updateTimerUI(left,dur,current.liveValue);},100);
+  let left=dur;updateTimerUI(left,dur);
+  timerId=setInterval(()=>{left-=0.1;if(left<=0){left=0;clearTimer();}updateTimerUI(left,dur);},100);
 }
-function currentValue(q){return current.liveValue!=null?current.liveValue:ptsFor(q);}
+function currentValue(q){return (current&&current.rung)?rungPts(q,current.rung):maxPtsFor(q);}
 document.addEventListener("keydown",e=>{
   if(document.getElementById("game").classList.contains("hidden"))return;
   if(!buzzerOn||!current||current.revealed||current.buzz!=null)return;
   const n=parseInt(e.key);
-  if(n>=1&&n<=teams.length){current.buzz=n-1;clearTimer();renderModeBadge(teams[n-1].name+" a buzzé en premier !");}
+  if(n>=1&&n<=teams.length){current.buzz=n-1;clearTimer();renderModeBadge(teams[n-1].name+" a buzzé en premier ! · "+rungTag());}
 });
 // Échap ferme le modal ouvert (le plus au-dessus), via sa vraie fonction de fermeture (nettoyage inclus).
 const OVERLAY_CLOSE={importOverlay:hideImport,txtOverlay:closeTextImport,aiOverlay:closeAI,galleryOverlay:closeGallery,qedOverlay:closeQed};
@@ -1093,13 +1229,13 @@ function buildAwardGrid(q){
   if(gameMode==="tour"||gameMode==="pick"){
     document.getElementById("awardTitle").textContent="Équipe « "+teams[activeTeam].name+" » — a-t-elle trouvé ?";
     const yes=document.createElement("button");yes.className="award";yes.style.setProperty("--c",TEAM_COLORS[activeTeam%6]);yes.style.gridColumn="1/-1";
-    yes.textContent="✅ Oui  +"+val+" · "+teams[activeTeam].name;yes.onclick=()=>award(activeTeam);grid.appendChild(yes);
+    yes.textContent="✅ Oui  +"+val+" ("+RUNGS[current.rung].label+") · "+teams[activeTeam].name;yes.onclick=()=>award(activeTeam);grid.appendChild(yes);
     const no=document.createElement("button");no.className="award none";no.textContent="❌ Non / raté";no.onclick=()=>award(-1);grid.appendChild(no);
     return;
   }
   // Buzzer : toutes les équipes, celle qui a buzzé est pré-sélectionnée.
   document.getElementById("awardTitle").textContent="Qui remporte les points ?";
-  teams.forEach((t,i)=>{const btn=document.createElement("button");btn.className="award";btn.style.setProperty("--c",TEAM_COLORS[i%6]);btn.textContent="+"+val+" · "+t.name;btn.onclick=()=>award(i);if(current.buzz===i)btn.classList.add("buzzed");grid.appendChild(btn);});
+  teams.forEach((t,i)=>{const btn=document.createElement("button");btn.className="award";btn.style.setProperty("--c",TEAM_COLORS[i%6]);btn.textContent="+"+val+" ("+RUNGS[current.rung].label+") · "+t.name;btn.onclick=()=>award(i);if(current.buzz===i)btn.classList.add("buzzed");grid.appendChild(btn);});
   const none=document.createElement("button");none.className="award none";none.textContent="Personne / passer";none.onclick=()=>award(-1);grid.appendChild(none);
 }
 function award(i){const q=cur();if(i>=0){teams[i].score+=currentValue(q);playApplause();}else playBuzz();advancePlay();}
@@ -1317,7 +1453,7 @@ function renderThemeLevel(c){
     const m=(hasImage(q)?'🖼️':'')+(q.son?'🔊':'')+(hasVideo(q)?'🎬':'');
     const needs=mediaNeeds(q);
     const row=el("div","ed-q");
-    row.innerHTML='<span class="qnum">'+(qi+1)+'</span><span class="pip" style="background:'+DIFF_COLOR[q.difficulte||1]+'">'+ptsFor(q)+'</span><span class="qt">'+TYPE_META[q.type||'reveal'].icon+' '+esc(q.question||"(vide)")+'</span><span class="micons">'+m+'</span>';
+    row.innerHTML='<span class="qnum">'+(qi+1)+'</span><span class="pip" style="background:'+DIFF_COLOR[q.difficulte||1]+'">'+ladderFor(q).map(r=>rungPts(q,r)).join("·")+'</span><span class="qt">'+TYPE_META[q.type||'reveal'].icon+' '+esc(q.question||"(vide)")+'</span><span class="micons">'+m+'</span>';
     if(needs.length){
       const w=el("button","media-warn","⚠️ manque : "+needs.join(" + "));
       w.type="button";w.title="Média attendu mais absent — clique pour ajouter un lien (ou générer l'image)";
@@ -1374,14 +1510,24 @@ function renderQedDiffSel(){
   const cur=qedCtx.draft.difficulte||1;
   [1,2,3,4].forEach(d=>{
     const on=cur===d;
-    const b=el("button",on?"on":"",DIFF_ICON[d]+" "+DIFF_LABEL[d]+" · "+DIFF_POINTS[d]+" pts");b.type="button";
+    const b=el("button",on?"on":"",DIFF_ICON[d]+" "+DIFF_LABEL[d]+" · +"+DIFF_BONUS[d]+" pts");b.type="button";
     if(on){b.style.background=DIFF_COLOR[d];b.style.color="#fff";}else{b.style.color=DIFF_COLOR[d];}
-    b.onclick=()=>{qedCtx.draft.difficulte=d;renderQedDiffSel();};
+    b.onclick=()=>{qedCtx.draft.difficulte=d;renderQedDiffSel();renderQedLadder();};
     sel.appendChild(b);
   });
 }
+// Retour d'édition : montre à l'auteur ce que sa question rapportera vraiment,
+// et pourquoi un « choix » à moins de 4 options perd le palier Duo.
+function renderQedLadder(){
+  const box=document.getElementById("qedLadder");if(!box)return;
+  const d=qedCtx.draft;
+  const short=(d.type==="choix"&&(d.options||[]).length<4);
+  box.innerHTML="Paliers : "+ladderFor(d).map(r=>RUNGS[r].icon+" "+rungPts(d,r)).join(" · ")
+    +(short?' <b style="color:#ffb168">⚠️ moins de 4 options → pas de palier Duo</b>':"");
+}
 function renderQedType(){
   const d=qedCtx.draft,t=d.type,wrap=document.getElementById("qedAnswer");wrap.innerHTML="";
+  const lad=el("div","sub");lad.id="qedLadder";lad.style.margin="0 0 10px";wrap.appendChild(lad);
   if(t==="reveal"||t==="texte"){
     wrap.appendChild(field("Réponse",inputEl(d.reponse,v=>d.reponse=v)));
     if(t==="texte")wrap.appendChild(field("Réponses alternatives acceptées (séparées par ;)",inputEl((d.alt||[]).join("; "),v=>d.alt=v.split(";").map(s=>s.trim()).filter(Boolean))));
@@ -1401,6 +1547,7 @@ function renderQedType(){
     wrap.appendChild(field("Unité (facultatif)",inputEl(d.unite,v=>d.unite=v)));
     wrap.appendChild(field("Tolérance ± (facultatif)",numEl(d.tolerance,v=>d.tolerance=v)));
   }
+  renderQedLadder();
   wrap.appendChild(field("Indice (facultatif)",inputEl(d.indice,v=>d.indice=v)));
 }
 function optionsEditor(d,t){
@@ -1416,6 +1563,7 @@ function optionsEditor(d,t){
       row.appendChild(sel);row.appendChild(inp);row.appendChild(del);wrap.appendChild(row);
     });
     const add=el("button","mini","＋ Ajouter une option");add.type="button";add.onclick=()=>{d.options.push("");render();};wrap.appendChild(add);
+    renderQedLadder();   // le nombre d'options change les paliers disponibles
   };
   render();return wrap;
 }
@@ -1550,7 +1698,7 @@ function vId(id){return (document.getElementById(id).value||"").trim();}
 function schemaBlock(type){
   const S={
     reveal:'- reveal : {"type":"reveal","difficulte":1-4,"question":"…","reponse":"…","explication":"…"}',
-    choix:'- choix : {"type":"choix","difficulte":1-4,"question":"…","options":["a","b","c","d"],"correct":<index 0-based>,"explication":"…"}',
+    choix:'- choix : {"type":"choix","difficulte":1-4,"question":"…","options":["a","b","c","d"],"correct":<index 0-based>,"explication":"…"} — EXACTEMENT 4 options, sinon la question perd le palier Duo.',
     multi:'- multi : {"type":"multi","difficulte":1-4,"question":"…","options":[…],"correct":[<indices 0-based>],"explication":"…"}',
     vraifaux:'- vraifaux : {"type":"vraifaux","difficulte":1-4,"question":"<affirmation>","correct":true|false,"explication":"…"}',
     texte:'- texte : {"type":"texte","difficulte":1-4,"question":"…","reponse":"…","alt":["variantes"],"explication":"…"}',
@@ -1596,7 +1744,8 @@ function buildAIPrompt(){
     :'Toutes les questions au niveau '+DIFF_LABEL[diff]+' : mets "difficulte":'+diff+' pour chacune, et calibre réellement la difficulté à ce niveau.';
   const avoid=aiAvoidBlock();
   return ["Tu génères UN questionnaire de quiz. Réponds UNIQUEMENT avec un objet JSON valide, sans texte ni balises autour.",
-"Sujet : "+sujet+". Langue : "+lang+". Produis EXACTEMENT "+nQ+" questions (ni plus, ni moins).",typeInstr,diffInstr,schemaBlock(type),avoid,
+"Sujet : "+sujet+". Langue : "+lang+". Produis EXACTEMENT "+nQ+" questions (ni plus, ni moins).",typeInstr,diffInstr,schemaBlock(type),
+"Barème du jeu : les points viennent du mode de réponse (Cash 10 sans propositions / Carré 5 avec les 4 propositions / Duo 3 avec 2 propositions), la difficulté n'ajoute qu'une petite prime. Une question \"choix\" doit donc TOUJOURS proposer exactement 4 options.",avoid,
 "Structure attendue :",'{"titre":"'+sujet+'","mode":"'+mode+'","questions":[ … ]}'].filter(Boolean).join("\n");
 }
 // Version compressée du quiz en cours (énoncés seuls, tronqués) injectée pour éviter les redondances. Peu de tokens.
@@ -1849,7 +1998,15 @@ function resumeGame(){
   if(prog.onBoard||prog.ti==null){showThemeBoard();return;}
   gameMode=curTheme().mode;buzzerOn=(gameMode==="buzzer");
   if(gameMode==="pick")showPickBoard();
-  else openQ((prog.order&&prog.order[prog.pos]!=null)?prog.order[prog.pos]:orderFor(prog.ti)[0]);
+  else{
+    const qi=(prog.order&&prog.order[prog.pos]!=null)?prog.order[prog.pos]:orderFor(prog.ti)[0];
+    openQ(qi);
+    // Restaure le palier atteint. Affectation directe : setRung() refuse l'égalité et effacerait le buzz.
+    const c=s.cur;
+    if(c&&c.ti===prog.ti&&c.qi===qi&&ladderFor(cur()).indexOf(c.rung)>=0){
+      current.rung=c.rung;renderInteract(cur());renderLadder(cur());renderTurnBadge();
+    }
+  }
 }
 function discardResume(){clearState();document.getElementById("resumeCard").classList.add("hidden");}
 
