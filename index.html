@@ -265,6 +265,11 @@
   .msg.err{color:var(--bad);} .msg.ok{color:var(--good);}
   code{background:rgba(255,255,255,.08);color:#c9a6ff;padding:2px 6px;border-radius:6px;font-size:12px;font-family:ui-monospace,Menlo,monospace;}
   details{margin-top:10px;} summary{cursor:pointer;font-weight:700;color:var(--accent);font-size:14px;}
+  /* Médias de la question : repliés par défaut — 7 % des questions en portent un.
+     Le résumé du <summary> dit ce qui est attaché sans qu'on ait à déplier. */
+  #qedMedia{border:1px dashed rgba(255,255,255,.18);border-radius:12px;padding:10px 12px;margin-top:16px;}
+  #qedMedia[open]{border-style:solid;background:rgba(255,255,255,.03);}
+  #qedMedia>summary .sub{font-weight:600;}
   .row2{display:flex;gap:10px;} .row2>*{flex:1;}
   #czActions .row2{margin-bottom:8px;} #czActions .row2 .ghost{margin-bottom:0;}
 
@@ -327,6 +332,9 @@
   .cz-card .cz-main{flex:1;min-width:0;}
   .cz-card .cz-main b{font-size:16px;color:#fff;}
   .cz-add{width:100%;padding:15px;font-size:15px;background:rgba(255,255,255,.04);color:var(--muted);border:2px dashed rgba(255,255,255,.2);border-radius:16px;margin-bottom:10px;font-weight:700;}
+  /* même gabarit que « ＋ Ajouter », teinté accent : c'est une alternative, pas une action de plus */
+  .cz-add.ai{border-style:solid;border-color:rgba(52,231,240,.35);color:var(--accent);background:rgba(52,231,240,.07);}
+  .cz-add.ai:hover{background:rgba(52,231,240,.14);}
   .cz-fields{background:rgba(255,255,255,.05);border:1px solid var(--glass-border);border-radius:16px;padding:14px;margin-bottom:12px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:var(--txt);}
 
   /* === LADDER — barème cash / carré / duo ============================ */
@@ -493,7 +501,7 @@
     <h2>🛠️ Créateur de quiz</h2>
     <div id="czPicker"></div>
     <label class="lbl">Nom du quiz</label>
-    <input class="fld" id="czTitle" placeholder="Ex : Soirée anniversaire" oninput="edQuiz.titre=this.value;renderBreadcrumb()">
+    <input class="fld" id="czTitle" placeholder="Ex : Soirée anniversaire" oninput="edQuiz.titre=this.value;renderBreadcrumb();czTouch()">
     <div class="sub" id="czCount" style="margin-top:8px"></div>
     <div class="row2" style="margin-top:12px">
       <button class="ghost" onclick="openAI()">🤖 Générer un thème (IA)</button>
@@ -555,13 +563,14 @@
 <!-- ================= AI MODAL ================= -->
 <div id="aiOverlay" class="overlay hidden">
   <div class="modal">
-    <h2>🤖 Générer un thème (IA)</h2>
+    <h2 id="aiTitle">🤖 Générer un thème (IA)</h2>
+    <div id="aiTargetNote" class="sub hidden" style="margin-bottom:10px"></div>
     <label class="lbl">Thème / sujet</label>
     <input class="fld" id="aiSujet" placeholder="Ex : histoire des samouraïs">
     <div class="row2">
       <div><label class="lbl">Type</label>
-        <select class="fld" id="aiType" onchange="if(this.value==='image')document.getElementById('aiIllus').checked=true"><option value="mixte">🎲 Mixte</option><option value="choix">🔘 Choix unique</option><option value="vraifaux">⚖️ Vrai / Faux</option><option value="reveal">🎙️ Réponse libre</option><option value="emoji">🧩 Rébus emoji</option><option value="image">📸 Image (à deviner)</option><option value="son">🎧 Son / blind test</option><option value="video">🎬 Vidéo (à deviner)</option><option value="multi">☑️ Choix multiples</option><option value="estimation">🔢 Estimation</option></select></div>
-      <div><label class="lbl">Mode</label>
+        <select class="fld" id="aiType" onchange="aiTypeSync()"><option value="mixte">🎲 Mixte</option><option value="choix">🔘 Choix unique</option><option value="vraifaux">⚖️ Vrai / Faux</option><option value="reveal">🎙️ Réponse libre</option><option value="emoji">🧩 Rébus emoji</option><option value="image">📸 Image (à deviner)</option><option value="son">🎧 Son / blind test</option><option value="video">🎬 Vidéo (à deviner)</option><option value="multi">☑️ Choix multiples</option><option value="estimation">🔢 Estimation</option></select></div>
+      <div id="aiModeWrap"><label class="lbl">Mode</label>
         <select class="fld" id="aiMode"><option value="tour">🔄 Tour par tour</option><option value="pick">🔢 Au choix</option><option value="buzzer">🔔 Buzzer</option></select></div>
     </div>
     <div class="row2">
@@ -569,10 +578,20 @@
         <select class="fld" id="aiDiff"><option value="mixte">🎚️ Variées (paliers)</option><option value="random">🎲 Aléatoire (surprise)</option><option value="1">🎈 Facile</option><option value="2">🎯 Moyen</option><option value="3">🧠 Difficile</option><option value="4">🔥 Expert</option></select></div>
       <div><label class="lbl">Nombre de questions</label><input class="fld" id="aiNQ" type="number" value="10" min="1" max="40"></div>
     </div>
+    <!-- Ce que le type choisi implique côté médias, dit AVANT de générer (et non dans le bilan). -->
+    <div id="aiHint" class="msg hidden"></div>
     <label class="lbl">Langue</label>
     <input class="fld" id="aiLang" value="français">
-    <label class="lbl" style="display:flex;align-items:center;gap:8px;cursor:pointer">
-      <input type="checkbox" id="aiIllus" checked style="width:auto;flex:0 0 auto"> 🖼️ Illustrer automatiquement (Wikipédia, gratuit)
+    <!-- Deux images, deux moments, deux champs : celle de la question s'affiche avec l'énoncé,
+         celle de la réponse après le reveal. Une case chacune, jamais l'une à la place de l'autre. -->
+    <label class="lbl" id="aiIllusRow" style="display:flex;align-items:center;gap:8px;cursor:pointer">
+      <input type="checkbox" id="aiIllus" checked style="width:auto;flex:0 0 auto"> <span id="aiIllusLbl">🖼️ Illustrer la question (image affichée avec l'énoncé)</span>
+    </label>
+    <label class="lbl" id="aiIllusARow" style="display:flex;align-items:center;gap:8px;cursor:pointer">
+      <input type="checkbox" id="aiIllusA" style="width:auto;flex:0 0 auto"> 🏅 Illustrer la réponse (image montrée après le reveal)
+    </label>
+    <label class="lbl" id="aiYTRow" style="display:flex;align-items:center;gap:8px;cursor:pointer">
+      <input type="checkbox" id="aiYT" checked style="width:auto;flex:0 0 auto"> 🎬 Chercher les extraits YouTube (questions 🎧 / 🎬)
     </label>
     <div id="aiMsg" class="msg"></div>
     <div class="row2" style="margin:12px 0">
@@ -608,6 +627,9 @@
     <label class="lbl">💬 Explication (affichée après la réponse)</label>
     <textarea class="fld" id="qedExpl" style="min-height:56px" placeholder="Le petit topo qui suit la réponse" oninput="qedCtx.draft.explication=this.value"></textarea>
 
+    <details id="qedMedia">
+    <summary>➕ Médias <span class="sub" id="qedMediaSum"></span></summary>
+
     <label class="lbl">🖼️ Image de la question</label>
     <div class="seg" data-for="img"><button class="on" type="button" onclick="segPick(this,'img','file')">Fichier</button><button type="button" onclick="segPick(this,'img','url')">Lien</button><button type="button" onclick="segPick(this,'img','ia')">IA</button></div>
     <div id="imgFile"><input type="file" accept="image/*" class="fld" onchange="pickMedia(event,'image')"></div>
@@ -637,20 +659,22 @@
     <div class="attach hidden" id="vidPrev"><span class="prev" style="display:flex;align-items:center;justify-content:center;font-size:22px">🎬</span><span class="sub" style="flex:1">Vidéo ajoutée</span><button class="clr" type="button" onclick="clearMedia('video')">✕</button></div>
 
     <label class="lbl">▶️ YouTube (idéal pour « quel est ce son ? »)</label>
-    <input class="fld" id="qedYt" placeholder="URL ou ID YouTube" oninput="qedCtx.draft.youtube=this.value.trim()">
-    <div class="row2" style="margin-top:8px">
+    <input class="fld" id="qedYt" placeholder="URL ou ID YouTube" oninput="qedCtx.draft.youtube=this.value.trim();qedMediaSync()">
+    <!-- bornes de lecture : n'ont de sens qu'avec un lien YouTube → masquées sinon -->
+    <div class="row2 hidden" id="qedYtTimes" style="margin-top:8px">
       <div><label class="lbl" style="margin-top:4px">Début (s)</label><input class="fld" id="qedYtS" type="number" min="0" oninput="qedCtx.draft.ytStart=this.value?parseInt(this.value):undefined"></div>
       <div><label class="lbl" style="margin-top:4px">Fin (s)</label><input class="fld" id="qedYtE" type="number" min="0" oninput="qedCtx.draft.ytEnd=this.value?parseInt(this.value):undefined"></div>
     </div>
 
     <label class="lbl">🔗 Lien cliquable</label>
-    <input class="fld" id="qedLien" placeholder="https://..." oninput="qedCtx.draft.lien=this.value.trim()">
+    <input class="fld" id="qedLien" placeholder="https://..." oninput="qedCtx.draft.lien=this.value.trim();qedMediaSync()">
 
     <label class="lbl">🖼️ Image de la réponse (facultatif)</label>
     <div class="seg" data-for="ans"><button class="on" type="button" onclick="segPick(this,'ans','file')">Fichier</button><button type="button" onclick="segPick(this,'ans','url')">Lien</button></div>
     <div id="ansFile"><input type="file" accept="image/*" class="fld" onchange="pickMedia(event,'imageReponse')"></div>
     <div id="ansUrl" class="hidden"><input class="fld" placeholder="https://..." oninput="setUrl('imageReponse',this.value)"></div>
     <div class="attach hidden" id="ansPrev"><img class="prev" id="ansPrevImg"><span class="sub" style="flex:1">Image ajoutée</span><button class="clr" type="button" onclick="clearMedia('imageReponse')">✕</button></div>
+    </details>
 
     <div class="row2" style="margin-top:16px">
       <button class="ghost" style="margin:0" onclick="closeQed()">Fermer</button>
@@ -778,10 +802,18 @@ function clone(o){return JSON.parse(JSON.stringify(o));}
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
 function hasImage(q){return q.image||q.imageReponse;}
 function hasVideo(q){return q.video||q.youtube;}
+// L'image EST l'énigme (📸 « devine la personnalité / le monument ») : elle doit rester DIRECTE
+// quelle que soit la difficulté, sinon la question n'a plus d'objet. Partout ailleurs l'image
+// n'est qu'un appui — et sur une question difficile, un visuel trop explicite donne la réponse.
+function isPictureQ(q){const t=(q&&q.question)||"";return ["📸","🖼️","🏞️"].some(e=>t.includes(e));}
+// Rébus emoji : l'énoncé n'a ni lettre ni chiffre, c'est LUI l'énigme. Une image de la réponse
+// posée à côté la résoudrait d'office → on n'illustre jamais la question d'un rébus.
+// L'image de RÉPONSE reste bienvenue : elle ne s'affiche qu'après le reveal.
+function isRebusQ(q){const s=String((q&&q.question)||"").trim();return !!s&&!/[\p{L}\p{N}]/u.test(s);}
 // Média attendu (indice dans l'énoncé ou imageQuery) mais absent → à compléter par le créateur.
 function mediaNeeds(q){
   const t=q.question||"",has=arr=>arr.some(e=>t.includes(e)),needs=[];
-  if((q.imageQuery&&!q.image)||(has(["📸","🖼️","🏞️"])&&!q.image))needs.push("image");
+  if((q.imageQuery&&!q.image)||(isPictureQ(q)&&!q.image))needs.push("image");
   if(has(["🎧","🔊","🎵","🎶"])&&!q.son&&!q.youtube)needs.push("son");
   if(has(["🎬","🎥","📹","📽️"])&&!q.video&&!q.youtube)needs.push("vidéo");
   return needs;
@@ -963,6 +995,45 @@ function ytBusStart(){
 const YT_ERR={2:"Lien YouTube invalide",5:"Lecteur HTML5 indisponible",100:"Vidéo supprimée ou privée",
   101:"Le propriétaire interdit la lecture hors de YouTube",150:"Le propriétaire interdit la lecture hors de YouTube"};
 function fmtTime(s){s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+":"+String(s%60).padStart(2,"0");}
+/* ---------------------------------------------------------------------
+   Vérification d'embarquabilité.
+   Le filtre videoEmbeddable de l'API YouTube ment régulièrement (les clips de
+   label passent le filtre puis renvoient onError 150 dans le lecteur). Seul le
+   chargement réel tranche : on monte une iframe hors écran et on écoute le bus.
+   --------------------------------------------------------------------- */
+function ytProbe(id,timeoutMs){
+  return new Promise(resolve=>{
+    ytBusStart();
+    const pid="probe"+(++ytSeq);
+    const box=document.createElement("div");
+    box.style.cssText="position:fixed;left:-9999px;top:0;width:1px;height:1px;overflow:hidden";
+    const f=document.createElement("iframe");
+    f.allow="encrypted-media";
+    f.src="https://www.youtube.com/embed/"+encodeURIComponent(id)+"?enablejsapi=1&controls=0&playsinline=1";
+    let done=false,hi=null,to=null,grace=null;
+    const finish=ok=>{
+      if(done)return;done=true;
+      clearInterval(hi);clearTimeout(to);clearTimeout(grace);YT_BUS.delete(pid);
+      try{box.remove();}catch(e){}
+      resolve(ok);
+    };
+    // ORDRE RÉEL des messages : onReady arrive AVANT onError. Conclure sur onReady
+    // déclarerait jouable une vidéo qui va refuser 200 ms plus tard — d'où le délai de grâce.
+    YT_BUS.set(pid,d=>{
+      if(d.event==="onError")finish(false);            // 101/150 : lecture hors YouTube interdite
+      else if(d.event==="onReady"&&!grace)grace=setTimeout(()=>finish(true),2500);
+    });
+    f.onload=()=>{
+      let n=0;
+      hi=setInterval(()=>{
+        try{f.contentWindow.postMessage(JSON.stringify({event:"listening",id:pid,channel:"widget"}),"*");}catch(e){}
+        if(++n>20)clearInterval(hi);
+      },300);
+    };
+    to=setTimeout(()=>finish(false),timeoutMs||8000);   // pas de réponse = inutilisable en jeu
+    box.appendChild(f);document.body.appendChild(box);
+  });
+}
 // Lecteur YouTube « anti-spoiler » : masque le titre (et la vidéo si c'est une question audio). Contrôlé par postMessage.
 function initYtPlayers(root){
   ytBusStart();
@@ -1586,20 +1657,22 @@ function renderQuizLevel(c){
   edQuiz.themes.forEach((th,ti)=>{
     c.appendChild(czCard(th.titre,themeQuestions(th)+" questions"+(th.chrono?" · ⏱️ "+th.chrono+"s":""),' <span class="badge mode">'+MODE_META[th.mode].icon+" "+MODE_META[th.mode].label+"</span>",
       ()=>{czNav={level:"theme",ti};renderCreator();},
-      ()=>{if(confirm("Supprimer ce thème ?")){edQuiz.themes.splice(ti,1);renderCreator();}}));
+      ()=>{if(confirm("Supprimer ce thème ?")){edQuiz.themes.splice(ti,1);czTouch();renderCreator();}}));
   });
   if(!edQuiz.themes.length)c.appendChild(el("div","sub","Aucun thème — ajoute-en un (ex : Histoire, Géo, Films)."));
-  c.appendChild(czAddBtn("＋ Ajouter un thème",()=>{edQuiz.themes.push({titre:"Nouveau thème",mode:"tour",chrono:0,questions:[]});czNav={level:"theme",ti:edQuiz.themes.length-1};renderCreator();}));
+  c.appendChild(czAddBtn("＋ Ajouter un thème",()=>{edQuiz.themes.push({titre:"Nouveau thème",mode:"tour",chrono:0,questions:[]});czNav={level:"theme",ti:edQuiz.themes.length-1};czTouch();renderCreator();}));
+  // Pas d'action de masse ici : la racine du quiz gère des THÈMES, pas des questions.
+  // Illustration et recherche d'extraits vivent dans la liste de questions d'un thème.
 }
 function renderThemeLevel(c){
   const th=edQuiz.themes[czNav.ti];if(!th){czNav={level:"quiz"};return renderCreator();}
   const f=el("div","cz-fields");
-  f.appendChild(labeledInput("Nom du thème (ex : Histoire, Géo, Films…)",th.titre,v=>{th.titre=v;renderBreadcrumb();}));
+  f.appendChild(labeledInput("Nom du thème (ex : Histoire, Géo, Films…)",th.titre,v=>{th.titre=v;renderBreadcrumb();czTouch();}));
   f.appendChild(el("label","lbl","Mode (imposé aux joueurs)"));
-  const seg=el("div","seg wrap");["tour","pick","buzzer"].forEach(m=>{const b=el("button",th.mode===m?"on":"",MODE_META[m].icon+" "+MODE_META[m].label);b.type="button";b.onclick=()=>{th.mode=m;renderCreator();};seg.appendChild(b);});
+  const seg=el("div","seg wrap");["tour","pick","buzzer"].forEach(m=>{const b=el("button",th.mode===m?"on":"",MODE_META[m].icon+" "+MODE_META[m].label);b.type="button";b.onclick=()=>{th.mode=m;czTouch();renderCreator();};seg.appendChild(b);});
   f.appendChild(seg);
-  f.appendChild(labeledNum("Chrono par question (s, 0 = off)",th.chrono,v=>th.chrono=parseInt(v)||0));
-  const sw=el("label","lbl toggle-line");const cb=el("input");cb.type="checkbox";cb.checked=!!th.surprise;cb.onchange=()=>{th.surprise=cb.checked;if(!cb.checked)delete th.surprise;};
+  f.appendChild(labeledNum("Chrono par question (s, 0 = off)",th.chrono,v=>{th.chrono=parseInt(v)||0;czTouch();}));
+  const sw=el("label","lbl toggle-line");const cb=el("input");cb.type="checkbox";cb.checked=!!th.surprise;cb.onchange=()=>{th.surprise=cb.checked;if(!cb.checked)delete th.surprise;czTouch();};
   sw.appendChild(cb);sw.appendChild(el("span",null,"🎲 Difficulté surprise — masquée jusqu'à l'ouverture (pas d'ordre facile→difficile, points cachés sur le plateau)"));
   f.appendChild(sw);
   c.appendChild(f);
@@ -1616,11 +1689,19 @@ function renderThemeLevel(c){
       row.appendChild(w);
     }
     const edit=el("button","mini","✎");edit.onclick=()=>openQed(czNav.ti,qi);
-    const dq=el("button","mini del","✕");dq.onclick=()=>{th.questions.splice(qi,1);renderCreator();};
+    const dq=el("button","mini del","✕");dq.onclick=()=>{th.questions.splice(qi,1);czTouch();renderCreator();};
     row.appendChild(edit);row.appendChild(dq);c.appendChild(row);
   });
   if(!th.questions.length)c.appendChild(el("div","sub","Aucune question."));
   c.appendChild(czAddBtn("＋ Ajouter une question",()=>openQed(czNav.ti,-1)));
+  // Même générateur qu'au niveau du quiz, mais il remplit CE thème au lieu d'en créer un autre.
+  const ai=el("button","cz-add ai","🤖 Générer des questions (IA)");
+  ai.onclick=()=>openAI(czNav.ti);
+  c.appendChild(ai);
+  const ill=illustrateBtn(th.questions);if(ill)c.appendChild(ill);
+  const illA=illustrateAnswerBtn(th.questions);if(illA)c.appendChild(illA);
+  const med=findMediaBtn(th.questions);if(med)c.appendChild(med);
+  if(czIllusMsg)c.appendChild(el("div","sub",czIllusMsg));
 }
 
 /* ----- éditeur de question ----- */
@@ -1647,12 +1728,18 @@ function openQed(ti,qi){
   document.getElementById("imgWikiResults").innerHTML="";
   renderQedTypeSel();renderQedType();
   ["image","son","video","imageReponse"].forEach(resetMediaUI);
+  // le bloc médias reste replié tant que la question n'en porte aucun (le cas de 93 % d'entre elles)
+  const med=document.getElementById("qedMedia");if(med)med.open=qedMediaList(d).length>0;
+  qedMediaSync();
   document.getElementById("qedOverlay").classList.remove("hidden");
 }
 function qedIsBlank(q){return q&&!(q.question||"").trim()&&!q.reponse&&!(q.options&&q.options.some(o=>o&&o.trim()))&&!q.image&&!q.son&&!q.video&&!q.youtube&&!q.lien&&!q.imageReponse&&q.valeur==null;}
 let qedSaveT=null;
 // Persiste le quiz édité dans le navigateur (localStorage) — débounce léger. L'objet edQuiz est déjà à jour en mémoire (référence vive).
-function qedAutoSave(){if(qedSaveT)clearTimeout(qedSaveT);qedSaveT=setTimeout(()=>{czSaveLocal();try{czMarkSaved&&czMarkSaved();}catch(e){}czWriteFileIfLinked();},500);}
+// À appeler après TOUTE mutation du créateur. Longtemps seul l'éditeur de question l'appelait :
+// renommer un thème, changer son mode ou supprimer une question ne survivait donc pas à un rechargement.
+function czTouch(){if(qedSaveT)clearTimeout(qedSaveT);qedSaveT=setTimeout(()=>{czSaveLocal();try{czMarkSaved&&czMarkSaved();}catch(e){}czWriteFileIfLinked();},500);}
+function qedAutoSave(){czTouch();}
 function closeQed(){
   if(qedCtx&&qedCtx.isNew&&qedIsBlank(edQuiz.themes[qedCtx.ti].questions[qedCtx.qi]))edQuiz.themes[qedCtx.ti].questions.splice(qedCtx.qi,1);   // question neuve laissée vide → on l'enlève
   document.getElementById("qedOverlay").classList.add("hidden");qedCtx=null;
@@ -1739,7 +1826,18 @@ function saveQed(){
 
 /* ----- médias (éditeur) ----- */
 const MEDIA_UI={image:{file:"imgFile",url:"imgUrl",prev:"imgPrev",img:"imgPrevImg"},son:{file:"sndFile",url:"sndUrl",prev:"sndPrev",img:null},video:{file:"vidFile",url:"vidUrl",prev:"vidPrev",img:null},imageReponse:{file:"ansFile",url:"ansUrl",prev:"ansPrev",img:"ansPrevImg"}};
-function refreshMediaUI(k){const u=MEDIA_UI[k],v=qedCtx.draft[k],prev=document.getElementById(u.prev);if(v){prev.classList.remove("hidden");if(u.img){const im=safeUrl(v);document.getElementById(u.img).src=im||"";}}else prev.classList.add("hidden");}
+function refreshMediaUI(k){const u=MEDIA_UI[k],v=qedCtx.draft[k],prev=document.getElementById(u.prev);if(v){prev.classList.remove("hidden");if(u.img){const im=safeUrl(v);document.getElementById(u.img).src=im||"";}}else prev.classList.add("hidden");qedMediaSync();}
+// Ce que la question porte comme média, en clair. Sert au résumé du bloc replié
+// ET à décider s'il s'ouvre d'office — une seule liste, donc jamais de désaccord entre les deux.
+const QED_MEDIA=[["image","🖼️ image"],["son","🔊 son"],["video","🎬 vidéo"],["youtube","▶️ YouTube"],["lien","🔗 lien"],["imageReponse","🖼️ image de réponse"]];
+function qedMediaList(q){return QED_MEDIA.filter(m=>q[m[0]]).map(m=>m[1]);}
+function qedMediaSync(){
+  if(!qedCtx)return;
+  const d=qedCtx.draft,list=qedMediaList(d);
+  const sum=document.getElementById("qedMediaSum");
+  if(sum)sum.textContent=list.length?"— "+list.join(" · "):"— image, son, vidéo, YouTube… (facultatif)";
+  const t=document.getElementById("qedYtTimes");if(t)t.classList.toggle("hidden",!d.youtube);
+}
 const MEDIA_GRP={image:"img",son:"snd",video:"vid",imageReponse:"ans"};
 // Resynchronise TOUTE l'UI média d'un type sur la question courante (évite que le lien d'une question « fuite » sur une autre).
 function resetMediaUI(k){
@@ -1771,6 +1869,7 @@ function cleanQuestion(q){
   if(o.type==="vraifaux")o.correct=!!q.correct;
   if(o.type==="estimation"){o.valeur=q.valeur;if(q.unite)o.unite=q.unite;if(q.tolerance!=null)o.tolerance=q.tolerance;}
   if(q.indice)o.indice=q.indice;if(q.explication)o.explication=q.explication;if(q.imagePrompt)o.imagePrompt=q.imagePrompt;if(q.imageQuery)o.imageQuery=q.imageQuery;
+  if(q.youtubeQuery)o.youtubeQuery=q.youtubeQuery;   // terme de recherche : conservé pour pouvoir relancer la recherche plus tard
   ["image","imageReponse","son","video","youtube","lien"].forEach(k=>{if(q[k])o[k]=q[k];});
   if(q.ytStart)o.ytStart=q.ytStart;if(q.ytEnd)o.ytEnd=q.ytEnd;
   return o;
@@ -1829,7 +1928,7 @@ function czOk(m){const e=document.getElementById("czMsg");e.className="msg ok";e
 /* =====================================================================
    13. IA — clé (.env/UI), questionnaire, import texte, image
    ===================================================================== */
-let envKey=null,envProvider=null,envOpenAI=null;
+let envKey=null,envProvider=null,envOpenAI=null,envYT=null;
 async function loadEnv(){
   try{
     const r=await fetch(".env",{cache:"no-store"});if(!r.ok)return;
@@ -1839,16 +1938,64 @@ async function loadEnv(){
     envKey=envProvider==="anthropic"?anth:(envProvider==="openai"?oai:(oai||anth));
     if(envKey&&!envProvider)envProvider="openai";
     envOpenAI=oai||(envProvider==="openai"?envKey:null);
+    envYT=env.YOUTUBE_API_KEY||null;   // clé Google distincte : API YouTube Data v3
   }catch(e){}
 }
 function getAIKey(){return envKey||localStorage.getItem("qp_ai_key")||"";}
+function getYTKey(){return envYT||localStorage.getItem("qp_yt_key")||"";}
 function getAIProvider(){return envKey?(envProvider||"openai"):(localStorage.getItem("qp_ai_provider")||"openai");}
 function getOpenAIKey(){return envOpenAI||(getAIProvider()==="openai"?getAIKey():"")||"";}
-function openAI(){
+// aiTarget = index du thème à REMPLIR, ou null = créer un nouveau thème (comportement d'origine).
+// Sans ça le générateur ne savait faire qu'une chose : pousser un thème de plus en fin de quiz.
+let aiTarget=null;
+function openAI(ti){
+  aiTarget=(typeof ti==="number"&&edQuiz.themes[ti])?ti:null;
+  const th=aiTarget!=null?edQuiz.themes[aiTarget]:null;
+  document.getElementById("aiTitle").textContent=th?"🤖 Générer des questions (IA)":"🤖 Générer un thème (IA)";
+  const note=document.getElementById("aiTargetNote");
+  note.classList.toggle("hidden",!th);
+  if(th)note.textContent="Les questions iront dans « "+(th.titre||"Thème")+" » ("+th.questions.length+" déjà). Son mode, son chrono et sa difficulté surprise ne bougent pas.";
+  document.getElementById("aiModeWrap").classList.toggle("hidden",!!th);   // le mode appartient au thème existant
+  if(th&&!vId("aiSujet"))document.getElementById("aiSujet").value=th.titre||"";
   document.getElementById("aiProv").value=getAIProvider();
   document.getElementById("aiKey").placeholder=(envKey?"•••• (clé .env)":(localStorage.getItem("qp_ai_key")?"•••• (clé enregistrée)":"sk-..."));
   const m=document.getElementById("aiMsg");if(envKey){m.className="msg ok";m.textContent="🔑 Clé chargée depuis .env ("+getAIProvider()+").";}else m.textContent="";
+  aiTypeSync();
   document.getElementById("aiOverlay").classList.remove("hidden");
+}
+// Le type choisi décide de ce qui sera cherché et de OÙ ça atterrit. On le dit avant
+// de générer : le bilan d'après-coup arrivait trop tard pour changer d'avis.
+const AI_YT_TYPES=["son","video","mixte"];      // les seuls lots pouvant contenir des questions 🎧 / 🎬
+const AI_PUZZLE_TYPES=["emoji","son","video"];  // l'énigme y est portée par le média, pas par l'énoncé
+function aiTypeSync(){
+  const t=vId("aiType"),hint=document.getElementById("aiHint"),lbl=document.getElementById("aiIllusLbl");
+  if(t==="image")document.getElementById("aiIllus").checked=true;   // sans image, la devinette n'a plus d'objet
+  if(lbl)lbl.textContent=t==="image"
+    ? "🖼️ Trouver l'image de chaque devinette (Wikipédia, gratuit)"
+    : "🖼️ Illustrer la question (image affichée avec l'énoncé)";
+  const ytRow=document.getElementById("aiYTRow");if(ytRow)ytRow.classList.toggle("hidden",AI_YT_TYPES.indexOf(t)<0);
+  // Types où l'énigme est portée par le média : la question ne s'illustre pas (cf. mediaIsThePuzzle),
+  // et l'image de réponse devient la seule utile → cochée d'office, sans l'imposer ailleurs.
+  const puzzle=AI_PUZZLE_TYPES.indexOf(t)>=0;
+  const ilRow=document.getElementById("aiIllusRow");if(ilRow)ilRow.classList.toggle("hidden",puzzle);
+  const ilA=document.getElementById("aiIllusA");if(ilA)ilA.checked=puzzle;
+  if(!hint)return;
+  const media=t==="son"?"🎧 extraits audio":"🎬 extraits vidéo",hasKey=!!getYTKey();
+  let txt="",cls="msg";
+  if(t==="son"||t==="video"){
+    txt=hasKey
+      ? "Les "+media+" seront cherchés sur YouTube, vérifiés jouables, puis attachés aux questions."
+      : "🔑 Aucune clé YouTube : les questions arriveront SANS "+media+". Ajoute YOUTUBE_API_KEY dans .env (puis recharge) ou colle les liens à la main.";
+    cls=hasKey?"msg ok":"msg err";
+  }else if(t==="image"){
+    txt="📸 L'image EST l'énigme : elle est cherchée directement sur la réponse et s'affiche avec l'énoncé.";
+    cls="msg ok";
+  }else if(t==="emoji"){
+    txt="🧩 La question d'un rébus n'est jamais illustrée (l'énoncé est l'énigme) — seule l'image de réponse, après le reveal, a du sens.";
+  }else if(t==="mixte"&&!hasKey){
+    txt="🔑 Si le lot contient des questions 🎧 / 🎬, leurs extraits resteront vides (pas de clé YouTube dans .env).";
+  }
+  hint.className=cls+(txt?"":" hidden");hint.textContent=txt;
 }
 function closeAI(){document.getElementById("aiOverlay").classList.add("hidden");}
 function vId(id){return (document.getElementById(id).value||"").trim();}
@@ -1885,7 +2032,8 @@ function schemaBlock(type){
   lines.push('Clé optionnelle "indice" : un coup de pouce qui resserre le champ SANS livrer la réponse (l\'hôte l\'affiche à la demande via 💡). Mets-en un sur les questions de difficulté 3-4.');
   lines.push("N'invente AUCUNE URL de média.");
   if(type==="mixte"||type==="reveal"||type==="image"){
-    lines.push('Ajoute une clé optionnelle "imageQuery" à chaque question qui gagnerait à être illustrée : un terme de recherche COURT et CONCRET (lieu, personne, monument, animal, œuvre, objet) correspondant à la réponse — ex. "Tour Eiffel", "Léonard de Vinci", "girafe". Omets "imageQuery" pour les questions abstraites (dates, nombres, notions).');
+    lines.push('Ajoute une clé optionnelle "imageQuery" à chaque question qui gagnerait à être illustrée : un terme de recherche COURT et CONCRET (lieu, personne, monument, animal, œuvre, objet) permettant de trouver une PHOTO — ex. "Tour Eiffel", "Léonard de Vinci", "girafe". Omets "imageQuery" pour les questions abstraites (dates, nombres, notions).');
+    lines.push(imageHintRule());
   }
   return lines.join("\n");
 }
@@ -1900,8 +2048,8 @@ function buildAIPrompt(){
 'INTERDIT : associations phonétiques/géographiques/symboliques obscures. NE JAMAIS produire un truc comme "Demon Slayer" → "🦋🎨" (papillon + palette = à côté de la plaque).',
 'Si aucun emoji clair ne colle, CHANGE de réponse. Donne "reponse" (exacte) et "explication" (quel emoji = quel mot).'].join(" "),
     image:'Toutes les questions en DEVINETTE IMAGE : type "reveal". Le champ "question" pose la devinette de façon neutre (ex : "📸 Quel est ce monument ?", "Quelle est cette personnalité ?", "Quel est cet animal ?") SANS révéler la réponse. Ajoute "imageQuery" = terme de recherche Wikipédia COURT et CONCRET pointant vers LA RÉPONSE (ex : "Tour Eiffel", "Léonard de Vinci"). Donne "reponse" et "explication". N\'invente AUCUNE URL.',
-    son:'Toutes les questions en BLIND TEST AUDIO : type "reveal". Le champ "question" = une consigne d\'écoute neutre (ex : "🎧 Quel est ce morceau ?", "🎧 De quel film vient cette musique ?", "🎧 Quelle est cette réplique culte ?"). Donne "reponse" et "explication". Ajoute la clé "youtube":"" (vide — l\'hôte collera le lien). N\'invente AUCUNE URL.',
-    video:'Toutes les questions en DEVINETTE VIDÉO : type "reveal". Le champ "question" = une consigne neutre (ex : "🎬 De quel film vient cet extrait ?", "🎬 Quel est ce clip ?"). Donne "reponse" et "explication". Ajoute la clé "youtube":"" (vide — l\'hôte collera le lien). N\'invente AUCUNE URL.'
+    son:'Toutes les questions en BLIND TEST AUDIO : type "reveal". Le champ "question" = une consigne d\'écoute neutre (ex : "🎧 Quel est ce morceau ?", "🎧 De quel film vient cette musique ?", "🎧 Quelle est cette réplique culte ?"). Donne "reponse" et "explication". '+ytQueryRule(),
+    video:'Toutes les questions en DEVINETTE VIDÉO : type "reveal". Le champ "question" = une consigne neutre (ex : "🎬 De quel film vient cet extrait ?", "🎬 Quel est ce clip ?"). Donne "reponse" et "explication". '+ytQueryRule()
   };
   // mixte : la variété est pondérée par le barème — le vrai/faux ne donne accès qu'au palier Duo,
   // il ne doit donc pas dominer un thème sous peine de le rendre peu rémunérateur.
@@ -1919,12 +2067,19 @@ function buildAIPrompt(){
 baremeLine(),avoid,
 "Structure attendue :",'{"titre":"'+sujet+'","mode":"'+mode+'","questions":[ … ]}'].filter(Boolean).join("\n");
 }
-// Version compressée du quiz en cours (énoncés seuls, tronqués) injectée pour éviter les redondances. Peu de tokens.
+// Version compressée du quiz en cours injectée pour éviter les redondances. Peu de tokens.
+// « énoncé → réponse » et non l'énoncé seul : sur un thème image/son/vidéo, les énoncés sont
+// tous identiques et la liste ne disait rien à l'IA (voire la dissuadait d'en produire d'autres).
 function aiAvoidBlock(){
-  const ex=(edQuiz.themes||[]).flatMap(th=>(th.questions||[]).map(q=>q&&q.question)).filter(Boolean).slice(-80);
+  const cut=(s,n)=>String(s||"").replace(/\s+/g," ").trim().slice(0,n);
+  const ex=(edQuiz.themes||[]).flatMap(th=>(th.questions||[]).map(q=>{
+    if(!q||!(q.question||"").trim())return null;
+    let a="";try{a=answerText(q)||"";}catch(e){}
+    return cut(q.question,60)+(a?" → "+cut(a,40):"");
+  })).filter(Boolean).slice(-80);
   if(!ex.length)return "";
-  return "IMPORTANT — le quiz contient déjà les questions ci-dessous : n'en répète AUCUNE, propose du contenu DIFFÉRENT :\n"+
-    ex.map(s=>"- "+String(s).replace(/\s+/g," ").trim().slice(0,80)).join("\n");
+  return "IMPORTANT — le quiz contient déjà les questions ci-dessous (énoncé → réponse) : n'en répète AUCUNE, propose du contenu DIFFÉRENT :\n"+
+    ex.map(s=>"- "+s).join("\n");
 }
 function aiCopyPrompt(){const p=buildAIPrompt(),msg=document.getElementById("aiMsg");navigator.clipboard.writeText(p).then(()=>{msg.className="msg ok";msg.textContent="📋 Prompt copié ! Colle-le dans ChatGPT/Claude, puis « Importer un JSON ».";},()=>{document.getElementById("jsonInput").value=p;showImport();});}
 async function callAI(prompt){
@@ -1937,12 +2092,34 @@ function addThemeFromData(data,titre){
   const qs=(data.questions||[]).filter(q=>q&&(q.question||"").trim());   // l'IA renvoie parfois des questions à énoncé vide → on les écarte
   const th=normTheme({titre:titre||data.titre||"Thème IA",mode:data.mode,chrono:data.chrono,questions:qs});
   if(!th.questions.length)throw new Error("L'IA n'a renvoyé aucune question exploitable (énoncés vides). Réessaie, éventuellement avec moins de questions.");
-  edQuiz.themes.push(th);renderCreator();
+  edQuiz.themes.push(th);czTouch();renderCreator();
   return th;
 }
-// Signature d'une question pour détecter les doublons (accents/ponctuation/casse ignorés, emojis conservés). 0 token.
+// Variante « remplir un thème déjà là » : on n'ajoute que des questions, les réglages du
+// thème (mode, chrono, surprise) sont ceux que l'utilisateur a posés à la main.
+// Renvoie uniquement les nouvelles questions, pour que l'illustration auto ne repasse
+// pas sur celles qui existaient déjà.
+function addQuestionsToTheme(ti,data){
+  const th=edQuiz.themes[ti];
+  if(!th)throw new Error("Thème introuvable — il a peut-être été supprimé entre-temps.");
+  const qs=(data.questions||[]).filter(q=>q&&(q.question||"").trim()).map(normQ);
+  if(!qs.length)throw new Error("L'IA n'a renvoyé aucune question exploitable (énoncés vides). Réessaie, éventuellement avec moins de questions.");
+  th.questions.push(...qs);czTouch();renderCreator();
+  return {questions:qs};
+}
+// Signature d’une question pour détecter les doublons (accents/ponctuation/casse ignorés, emojis conservés). 0 token.
 function qSig(txt){return String(txt||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[\s.,;:!?¿¡'"«»“”’()\[\]{}\-–—…]/g,"");}
-function existingQSigs(){const s=new Set();(edQuiz.themes||[]).forEach(th=>(th.questions||[]).forEach(q=>{const k=qSig(q.question);if(k)s.add(k);}));return s;}
+// Clé de doublon = énoncé + RÉPONSE. L’énoncé seul ne suffit pas : les types « à deviner »
+// (📸 image, 🎧 son, 🎬 vidéo) posent tous la MÊME phrase neutre imposée par le prompt
+// (« Quelle est cette personnalité ? ») — seule la réponse les distingue. Sans la réponse,
+// une fournée de 10 questions image s’écrasait en 1 seule.
+function qKey(q){
+  if(!q)return "";
+  const t=qSig(q.question);if(!t)return "";
+  let a="";try{a=answerText(q)||"";}catch(e){}   // answerText couvre choix/multi/vraifaux/estimation
+  return t+"|"+qSig(a);
+}
+function existingQSigs(){const s=new Set();(edQuiz.themes||[]).forEach(th=>(th.questions||[]).forEach(q=>{const k=qKey(q);if(k)s.add(k);}));return s;}
 // Récupère l'énoncé / la réponse / les options quand le modèle utilise d'autres noms de champs.
 function coerceQuestion(q){
   if(!q||typeof q!=="object")return q;
@@ -1971,7 +2148,7 @@ function extractQuestions(data){
 // Retire les questions déjà présentes dans le quiz en cours + les doublons internes au lot.
 function dedupeQuestions(questions){
   const seen=existingQSigs(),kept=[];let removed=0;
-  (questions||[]).forEach(q=>{const k=qSig(q&&q.question);if(k&&seen.has(k)){removed++;return;}if(k)seen.add(k);kept.push(q);});
+  (questions||[]).forEach(q=>{const k=qKey(q);if(k&&seen.has(k)){removed++;return;}if(k)seen.add(k);kept.push(q);});
   return {kept,removed};
 }
 async function aiGenerate(){
@@ -2002,11 +2179,27 @@ async function aiGenerate(){
     const dupNote=removed?" · "+removed+" doublon"+(removed>1?"s":"")+" retiré"+(removed>1?"s":""):"";
     const emptyNote=empties?" · "+empties+" vide"+(empties>1?"s":"")+" écarté"+(empties>1?"s":""):"";
     const countNote=" ("+clean.length+(clean.length<asked?"/"+asked:"")+" question"+(clean.length>1?"s":"")+")";
-    const nq=addThemeFromData(data,vId("aiSujet"));
-    const imgNote=(n)=>n?" · "+n+" image"+(n>1?"s":""):"";
-    if(document.getElementById("aiIllus").checked){const n=await autoIllustrate(nq,msg);renderCreator();msg.className="msg ok";msg.textContent="✅ Thème ajouté "+countNote+imgNote(n)+dupNote+emptyNote;}
-    else{msg.className="msg ok";msg.textContent="✅ Thème ajouté "+countNote+dupNote+emptyNote;}
-    setTimeout(closeAI,1600);
+    const into=aiTarget;   // figé ici : renderCreator() peut se rejouer pendant l'illustration
+    const nq=into!=null?addQuestionsToTheme(into,data):addThemeFromData(data,vId("aiSujet"));
+    const what=into!=null?"✅ Questions ajoutées ":"✅ Thème ajouté ";
+    const imgNote=(n,what)=>n?" · "+n+" image"+(n>1?"s":"")+(what?" de "+what:""):"";
+    const say=s=>{msg.className="msg";msg.textContent=s;};
+    let extra="";
+    if(document.getElementById("aiIllus").checked){const r=await autoIllustrate(nq,say,ILLUS_Q);renderCreator();extra+=imgNote(r.ok);}
+    // Passe séparée : l'image de réponse vit dans un autre champ et se cherche sur des termes
+    // DIRECTS (la réponse vient d'être donnée) — d'où deux appels et non un seul paramétré.
+    if(document.getElementById("aiIllusA").checked){const r=await autoIllustrate(nq,say,ILLUS_A);renderCreator();extra+=imgNote(r.ok,"réponse");}
+    // Chaîne complète : la recherche d'extraits enchaîne sur la génération, sans second clic.
+    if(document.getElementById("aiYT").checked&&nq.questions.some(needsYoutube)){
+      if(!getYTKey())extra+=" · 🔑 extraits YouTube : ajoute YOUTUBE_API_KEY dans .env";
+      else{
+        const m=await autoMedia(nq,say);renderCreator();
+        extra+=m.error?(" · ❌ "+m.error):(m.ok?" · "+m.ok+"/"+m.todo+" extrait"+(m.ok>1?"s":""):"");
+        if(!m.error&&m.todo>m.ok)extra+=" ("+(m.todo-m.ok)+" sans candidat jouable)";
+      }
+    }
+    msg.className="msg ok";msg.textContent=what+countNote+extra+dupNote+emptyNote;
+    setTimeout(closeAI,2200);
   }
   catch(e){msg.className="msg err";msg.textContent="❌ "+e.message;}
 }
@@ -2028,8 +2221,8 @@ async function txtGenerate(){
   try{
     const data=JSON.parse(extractJSON(await callAI(buildTextPrompt(txt))));
     const nq=addThemeFromData(data,data.titre||"Import");
-    const n=await autoIllustrate(nq,msg);if(n)renderCreator();
-    msg.className="msg ok";msg.textContent="✅ Thème ajouté !"+(n?" ("+n+" image"+(n>1?"s":"")+")":"");setTimeout(closeTextImport,1100);
+    const r=await autoIllustrate(nq,s=>{msg.className="msg";msg.textContent=s;});if(r.ok)renderCreator();
+    msg.className="msg ok";msg.textContent="✅ Thème ajouté !"+(r.ok?" ("+r.ok+" image"+(r.ok>1?"s":"")+")":"");setTimeout(closeTextImport,1100);
   }
   catch(e){msg.className="msg err";msg.textContent="❌ "+e.message;}
 }
@@ -2090,20 +2283,269 @@ function pickWikiImage(url){
   document.getElementById("imgWikiResults").innerHTML="";
   const msg=document.getElementById("imgIaMsg");msg.className="msg ok";msg.textContent="✅ Image choisie.";
 }
+// Termes de recherche d'image pour une question, du plus précis au plus général.
+// L'ÉNONCÉ est volontairement exclu : sur les types « à deviner » il est neutre
+// (« Quelle est cette personnalité ? ») et ne cherche rien. C'est la RÉPONSE qui décrit l'image.
+// Règle d'illustration calibrée sur la difficulté — partagée par le générateur de thème ET par
+// le repêchage IA, pour que les deux chemins produisent le même genre de terme.
+// Une image trop explicite sur une question difficile la rend triviale ; trop vague sur une
+// question facile, elle n'aide pas. Sauf quand l'image EST l'énigme : là, toujours direct.
+function imageHintRule(){
+  return "CALIBRE le terme sur la difficulté de la question : "
+    +"difficulté 1-2 → terme DIRECT (le sujet de la réponse lui-même) ; "
+    +"difficulté 3-4 → terme ALLUSIF : un objet, un lieu, une époque ou un détail LIÉ à la réponse "
+    +"sans la nommer ni la montrer (ex. réponse « Titanic » → « iceberg » ou « paquebot » ; "
+    +"réponse « Napoléon » → « bicorne » ; réponse « Jurassic Park » → « ambre fossile »). "
+    +"EXCEPTION : si l'image EST l'énigme (question du genre « 📸 Quelle est cette personnalité ? »), "
+    +"le terme reste DIRECT quelle que soit la difficulté — sinon la question n'a plus d'objet.";
+}
+function imageQueriesFor(q){
+  const out=[];
+  const add=s=>{s=String(s||"").trim();if(s&&out.indexOf(s)<0)out.push(s);};
+  if(q){
+    add(q.imagePrompt);add(q.imageQuery);
+    // Le repli sur la réponse est DIRECT : réservé aux questions où l'image est l'énigme,
+    // et aux difficultés 1-2. En 3-4 ce serait vendre la mèche → on laisse le repêchage IA
+    // proposer un terme allusif, quitte à ne pas illustrer du tout.
+    if(isPictureQ(q)||(q.difficulte||1)<=2){try{add(answerText(q));}catch(e){}}
+  }
+  return out;
+}
+// Wikimedia Commons : rattrape ce qui n'a pas d'article Wikipédia (objets, plantes, modèles…).
+async function commonsImageSearch(query){
+  const url="https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*"
+    +"&generator=search&gsrsearch="+encodeURIComponent(query)+"&gsrlimit=8&gsrnamespace=6"
+    +"&prop=imageinfo&iiprop=url&iiurlwidth=800";
+  try{
+    const r=await fetch(url);if(!r.ok)return [];
+    const pages=((await r.json()).query||{}).pages;if(!pages)return [];
+    return Object.values(pages)
+      .filter(p=>p.imageinfo&&p.imageinfo[0]&&p.imageinfo[0].thumburl&&/\.(jpe?g|png|webp)$/i.test(p.title||""))
+      .sort((a,b)=>(a.index||99)-(b.index||99))
+      .map(p=>({title:p.title,thumb:p.imageinfo[0].thumburl}));
+  }catch(e){return [];}
+}
+/* ---------------------------------------------------------------------
+   Extraits YouTube automatiques (🎧 blind test / 🎬 devinette vidéo).
+   Même schéma que les images : l'IA produit un terme de recherche, on cherche,
+   puis on VÉRIFIE que le candidat joue réellement en embed avant de le retenir.
+   Le filtre videoEmbeddable de l'API ne suffit pas : les clips de label le
+   passent puis renvoient onError 150 dans le lecteur.
+   --------------------------------------------------------------------- */
+const YT_AUDIO_EMO=["🎧","🔊","🎵","🎶"],YT_VIDEO_EMO=["🎬","🎥","📹","📽️"];
+function qHasEmo(q,arr){const t=(q&&q.question)||"";return arr.some(e=>t.indexOf(e)>=0);}
+// L'ÉNIGME EST PORTÉE PAR LE MÉDIA : rébus emoji, blind test audio, extrait vidéo. Dans ces
+// trois cas l'énoncé ne se suffit pas, et une image piochée sur la réponse la vendrait avant
+// même qu'on ait joué l'extrait. On n'illustre donc jamais la question — seulement la réponse,
+// qui n'apparaît qu'après le reveal.
+function mediaIsThePuzzle(q){
+  return isRebusQ(q)||isAudioQ(q)||hasVideo(q)||qHasEmo(q,YT_AUDIO_EMO)||qHasEmo(q,YT_VIDEO_EMO);
+}
+// Consigne donnée à l'IA pour produire "youtubeQuery" — reprend la calibration des images.
+function ytQueryRule(){
+  return 'Ajoute la clé "youtubeQuery" : la requête de recherche YouTube qui trouvera l\'extrait '
+    +'(titre + artiste, ou film + scène — ex. "Mozart Requiem Lacrimosa", "SpaceX Falcon 9 launch"). '
+    +'Ajoute aussi "ytStart" : le nombre de SECONDES à partir duquel démarrer pour tomber sur le passage '
+    +'reconnaissable (refrain, moment clé) plutôt que sur l\'intro. '
+    +'N\'invente AUCUNE URL ni AUCUN identifiant YouTube : donne seulement la requête.';
+}
+// La question attend un extrait YouTube qu'aucun média local ne fournit.
+function needsYoutube(q){
+  if(!q||q.youtube)return false;
+  if(qHasEmo(q,YT_AUDIO_EMO)&&!q.son)return true;
+  if(qHasEmo(q,YT_VIDEO_EMO)&&!q.video)return true;
+  return !!String(q.youtubeQuery||"").trim();
+}
+// Termes de recherche, calibrés comme les images : direct quand le média EST l'énigme.
+function youtubeQueriesFor(q){
+  const out=[];const add=s=>{s=String(s||"").trim();if(s&&out.indexOf(s)<0)out.push(s);};
+  if(q){
+    add(q.youtubeQuery);
+    const puzzle=qHasEmo(q,YT_AUDIO_EMO)||qHasEmo(q,YT_VIDEO_EMO);
+    if(puzzle||(q.difficulte||1)<=2){try{add(answerText(q));}catch(e){}}
+  }
+  return out;
+}
+async function youtubeSearch(query,max){
+  const key=getYTKey();
+  if(!key)throw new Error("Clé YouTube absente — ajoute YOUTUBE_API_KEY dans .env");
+  const url="https://www.googleapis.com/youtube/v3/search?part=snippet&type=video"
+    +"&videoEmbeddable=true&videoSyndicated=true&maxResults="+(max||5)
+    +"&q="+encodeURIComponent(query)+"&key="+encodeURIComponent(key);
+  const r=await fetch(url);
+  if(!r.ok){
+    let d="";try{d=(((await r.json()).error)||{}).message||"";}catch(e){}
+    throw new Error("API YouTube "+r.status+(d?" — "+d:"")); // 403 = quota épuisé ou clé invalide
+  }
+  return ((await r.json()).items||[])
+    .map(it=>({id:(it.id||{}).videoId,title:((it.snippet||{}).title)||""}))
+    .filter(x=>x.id);
+}
+// Cherche puis vérifie : on ne retient que le premier candidat qui joue vraiment.
+async function findVideoFor(q,onProgress){
+  const terms=youtubeQueriesFor(q);
+  for(let i=0;i<terms.length;i++){
+    const cands=await youtubeSearch(terms[i],5);
+    for(let j=0;j<cands.length;j++){
+      if(onProgress)onProgress("🎬 Vérification "+(j+1)+"/"+cands.length+"…");
+      if(await ytProbe(cands[j].id,8000))return {cand:cands[j],term:terms[i]};
+    }
+  }
+  return null;
+}
+// Séquentiel à dessein : une recherche coûte 100 unités sur les 10 000/jour du quota gratuit,
+// et chaque vérification monte une iframe. Mieux vaut lent que du quota brûlé pour rien.
+async function autoMedia(qz,onProgress){
+  const todo=(qz.questions||[]).filter(q=>needsYoutube(q)&&youtubeQueriesFor(q).length);
+  if(!todo.length)return {ok:0,todo:0,misses:[],error:""};
+  let ok=0;const misses=[];let error="";
+  for(let i=0;i<todo.length;i++){
+    const q=todo[i];
+    if(onProgress)onProgress("🎬 Extrait "+(i+1)+"/"+todo.length+"…");
+    try{
+      const v=await findVideoFor(q,s=>{if(onProgress)onProgress("🎬 "+(i+1)+"/"+todo.length+" · "+s);});
+      if(v){
+        q.youtube="https://www.youtube.com/watch?v="+v.cand.id;
+        q.youtubeQuery=v.term;
+        ok++;
+      }else misses.push(q);
+    }catch(e){error=e.message;break;}   // clé absente / quota épuisé : insister ne sert à rien
+  }
+  return {ok,todo:todo.length,misses,error};
+}
+// Candidate à l'illustration : soit on a déjà un terme à chercher, soit on a de quoi en faire
+// proposer un par le modèle. Le second cas est celui des questions difficiles sans "imageQuery" :
+// leur repli direct est coupé, seul le repêchage IA peut sortir un terme allusif.
+function illustrable(q){
+  if(!q||q.image||mediaIsThePuzzle(q))return false;   // rébus/blind test illustré = énigme résolue d'avance
+  if(imageQueriesFor(q).length)return true;
+  let a="";try{a=answerText(q);}catch(e){}
+  return !!String(a||"").trim();
+}
+/* --- Image de RÉPONSE (affichée après le reveal) -----------------------
+   Aucune calibration de difficulté ici : la réponse vient d'être donnée, donc
+   l'image doit être la plus DIRECTE possible. C'est l'inverse de l'image de
+   question, qui doit rester allusive sur les questions difficiles. */
+function answerQueriesFor(q){
+  const out=[];const add=s=>{s=String(s||"").trim();if(s&&out.indexOf(s)<0)out.push(s);};
+  if(q){
+    // « Vrai / Oui » ne cherche rien : sur ce type on retombe sur le sujet de la question.
+    if(q.type!=="vraifaux"){try{add(answerText(q));}catch(e){}}
+    add(q.imagePrompt);add(q.imageQuery);
+  }
+  return out;
+}
+function illustrableAnswer(q){return !!q&&!q.imageReponse&&answerQueriesFor(q).length>0;}
+// Les deux modes du même moteur : quel champ remplir, quels termes chercher, qui est éligible.
+const ILLUS_Q={field:"image",     terms:imageQueriesFor, can:illustrable,       icon:"🖼️", what:"question"};
+const ILLUS_A={field:"imageReponse",terms:answerQueriesFor,can:illustrableAnswer,icon:"🏅", what:"réponse"};
+// Première image trouvée : Wikipédia (fr→en) puis Commons, sur chaque terme candidat.
+async function findImageForTerms(terms){
+  for(let i=0;i<terms.length;i++){
+    let r=await wikiImageSearch(terms[i]);if(r[0])return r[0].thumb;
+    r=await commonsImageSearch(terms[i]);if(r[0])return r[0].thumb;
+  }
+  return "";
+}
+function findImageFor(q){return findImageForTerms(imageQueriesFor(q));}
+// Dernier recours : demander au modèle un MEILLEUR terme de recherche pour les questions
+// restées sans image. Un seul appel pour tout le lot → coût négligeable. Sans clé, on passe.
+async function aiRetryQueries(misses,onProgress,mode){
+  mode=mode||ILLUS_Q;
+  if(!misses.length||!getAIKey())return 0;
+  if(onProgress)onProgress("🤖 Meilleurs termes de recherche… ("+misses.length+")");
+  const answers=mode===ILLUS_A;
+  const items=misses.map((q,i)=>{
+    let a="";try{a=answerText(q);}catch(e){}
+    return answers
+      ? i+". "+(a||q.question||"")
+      : i+". réponse : "+(a||q.question||"")+" — difficulté "+(q.difficulte||1)+(isPictureQ(q)?" — L'IMAGE EST L'ÉNIGME":"");
+  }).join("\n");
+  const prompt=["Pour chaque entrée numérotée ci-dessous, donne UN terme de recherche court et concret permettant de trouver une PHOTO sur Wikipédia ou Wikimedia Commons (nom propre complet, nom d'espèce, monument, œuvre, objet).",
+    // L'image de réponse s'affiche APRÈS le reveal : elle doit montrer la réponse, sans détour.
+    answers?"Ces images illustrent la RÉPONSE, montrée une fois qu'elle est révélée : le terme doit être le plus DIRECT possible, pas allusif.":imageHintRule(),
+    'Réponds UNIQUEMENT en JSON : {"termes":["…","…"]} — un terme par entrée, dans le MÊME ordre.',
+    items].join("\n");
+  let terms=[];
+  try{terms=(JSON.parse(extractJSON(await callAI(prompt))).termes)||[];}catch(e){return 0;}
+  let ok=0;
+  for(let i=0;i<misses.length;i++){
+    const t=String(terms[i]||"").trim();if(!t)continue;
+    let r=await wikiImageSearch(t);if(!r[0])r=await commonsImageSearch(t);
+    if(r[0]){misses[i][mode.field]=r[0].thumb;if(!answers)misses[i].imageQuery=t;ok++;}
+    if(onProgress)onProgress("🤖 Nouvelle recherche… "+(i+1)+"/"+misses.length);
+  }
+  return ok;
+}
 // Illustre en lot les questions ayant un "imageQuery" (sans image), après génération IA.
-async function autoIllustrate(qz,msgEl){
-  const todo=(qz.questions||[]).filter(q=>!q.image&&(q.imageQuery||"").trim());
-  if(!todo.length)return 0;
-  let done=0,ok=0,i=0;
+// onProgress : fonction(texte). Renvoie {ok, todo, misses} — misses sert au repêchage IA.
+async function autoIllustrate(qz,onProgress,mode){
+  mode=mode||ILLUS_Q;
+  const todo=(qz.questions||[]).filter(mode.can);
+  if(!todo.length)return {ok:0,todo:0,misses:[]};
+  let done=0,ok=0,i=0;const misses=[];
   const worker=async()=>{
     while(i<todo.length){
       const q=todo[i++];
-      try{const res=await wikiImageSearch(q.imageQuery.trim());if(res[0]){q.image=res[0].thumb;ok++;}}catch(e){}
-      done++;if(msgEl){msgEl.className="msg";msgEl.textContent="🖼️ Illustration… "+done+"/"+todo.length;}
+      try{const u=await findImageForTerms(mode.terms(q));if(u){q[mode.field]=u;ok++;}else misses.push(q);}catch(e){misses.push(q);}
+      done++;if(onProgress)onProgress(mode.icon+" Illustration… "+done+"/"+todo.length);
     }
   };
   await Promise.all([worker(),worker(),worker()]); // 3 requêtes en parallèle max
-  return ok;
+  return {ok,todo:todo.length,misses};
+}
+// Bouton « Illustrer » : Wikipédia → Commons sur chaque question sans image, puis repêchage IA.
+let czIllusMsg="";
+async function illustrateBatch(btn,questions,mode){
+  mode=mode||ILLUS_Q;
+  const set=s=>{btn.textContent=s;};
+  btn.disabled=true;czIllusMsg="";
+  const r=await autoIllustrate({questions},set,mode);
+  if(!r.todo){czIllusMsg="Rien à illustrer : tout est déjà pourvu (ou aucun terme de recherche exploitable).";btn.disabled=false;renderCreator();return;}
+  const aiOk=await aiRetryQueries(r.misses,set,mode);
+  const got=r.ok+aiOk,reste=r.todo-got;
+  czIllusMsg="✅ "+got+"/"+r.todo+" image"+(got>1?"s":"")+" de "+mode.what+" trouvée"+(got>1?"s":"")
+    +(aiOk?" (dont "+aiOk+" via repêchage IA)":"")
+    +(reste?" · "+reste+" sans résultat — à compléter à la main":"");
+  czTouch();renderCreator();   // détruit le bouton : le bilan est ré-affiché par le rendu
+}
+function illustrateBtn(questions){
+  const n=questions.filter(illustrable).length;
+  if(!n)return null;
+  const b=el("button","cz-add ai",n>1?("🖼️ Illustrer les "+n+" questions sans image"):"🖼️ Illustrer la question sans image");
+  b.onclick=()=>illustrateBatch(b,questions,ILLUS_Q);
+  return b;
+}
+// Image montrée après le reveal, à côté de la réponse. Champ distinct : remplir l'un
+// n'empêche jamais de remplir l'autre.
+function illustrateAnswerBtn(questions){
+  const n=questions.filter(illustrableAnswer).length;
+  if(!n)return null;
+  const b=el("button","cz-add ai",n>1?("🏅 Illustrer les "+n+" réponses sans image"):"🏅 Illustrer la réponse sans image");
+  b.onclick=()=>illustrateBatch(b,questions,ILLUS_A);
+  return b;
+}
+// Pendant vidéo/son du bouton d'illustration.
+async function findMediaBatch(btn,questions){
+  btn.disabled=true;czIllusMsg="";
+  if(!getYTKey()){
+    czIllusMsg="🔑 Clé YouTube manquante. Crée-la sur console.cloud.google.com (activer « YouTube Data API v3 »), puis ajoute YOUTUBE_API_KEY=… dans .env et recharge.";
+    btn.disabled=false;renderCreator();return;
+  }
+  const r=await autoMedia({questions},s=>{btn.textContent=s;});
+  const reste=r.todo-r.ok;
+  czIllusMsg=r.error
+    ? "❌ "+r.error+(r.ok?" · "+r.ok+" extrait(s) trouvé(s) avant l'arrêt":"")
+    : "✅ "+r.ok+"/"+r.todo+" extrait(s) trouvé(s) et vérifié(s) jouable(s)"
+      +(reste?" · "+reste+" sans candidat jouable — à compléter à la main":"");
+  czTouch();renderCreator();
+}
+function findMediaBtn(questions){
+  const n=questions.filter(q=>needsYoutube(q)&&youtubeQueriesFor(q).length).length;
+  if(!n)return null;
+  const b=el("button","cz-add ai",n>1?("🎬 Trouver les "+n+" extraits YouTube manquants"):"🎬 Trouver l'extrait YouTube manquant");
+  b.onclick=()=>findMediaBatch(b,questions);
+  return b;
 }
 
 /* =====================================================================
@@ -2153,7 +2595,13 @@ function renderLibrary(){
     const info=el("div");info.style.flex="1";info.innerHTML="<b>"+esc(it.quiz.titre)+"</b> "+modes+"<div class='sub'>"+it.quiz.themes.length+" thèmes · "+totalQuestions(it.quiz)+" questions"+(it.removed?" · ⚠️ "+it.removed+" question"+(it.removed>1?"s":"")+" incomplète"+(it.removed>1?"s":"")+" ignorée"+(it.removed>1?"s":""):"")+"</div>";
     row.appendChild(info);row.appendChild(el("span","gal-go","▶"));
     const del=el("button","clr","🗑️");del.type="button";del.title="Retirer « "+it.name+" » de la liste (le fichier reste dans le dossier)";
-    del.onclick=e=>{e.stopPropagation();hideQuiz(it);};   // sans stopPropagation, la ligne chargerait le quiz
+    // sans stopPropagation, la ligne chargerait le quiz. Le 🗑️ est collé au ▶ dans une
+    // ligne entièrement cliquable : on confirme avant, comme partout ailleurs dans l'app.
+    del.onclick=e=>{
+      e.stopPropagation();
+      if(!confirm("Retirer « "+it.quiz.titre+" » de la liste ?\n\nLe fichier « "+it.name+" » reste dans le dossier — « Tout réafficher » le remet."))return;
+      hideQuiz(it);
+    };
     row.appendChild(del);
     // Un clic charge ce quiz, point. Le choix des thèmes se fait ensuite sur le plateau, en jeu.
     row.onclick=()=>{quiz=clone(it.quiz);renderThemeInfo();};

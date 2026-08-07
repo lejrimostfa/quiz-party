@@ -85,9 +85,17 @@ Le **timer**, lui, ne touche plus aux points : c'est une simple **deadline**.
 ## 🚀 Lancer le jeu
 
 ### Le plus simple
-Double-clique sur `index.html`. Le jeu marche **hors ligne** si tes médias sont embarqués.
+Double-clique sur **`Quiz Party.command`** dans le Finder. Il démarre le serveur local,
+ouvre le navigateur sur la bonne adresse, et affiche une fenêtre à garder ouverte pendant
+la partie — la fermer arrête le serveur. Relancé alors qu'il tourne déjà, il se contente
+de rouvrir l'onglet. Pour un second jeu en parallèle : `PORT=3001 ./Quiz\ Party.command`.
 
-### Via un petit serveur (recommandé)
+### Sans serveur
+Double-clique sur `index.html`. Le jeu marche **hors ligne** si tes médias sont embarqués,
+mais la bibliothèque ne peut plus lister `quizzes/` (les `fetch` sont bloqués en `file://`) :
+il reste **« 📂 Charger un .json »**.
+
+### En ligne de commande
 ```bash
 npm start                       # http://127.0.0.1:3000 (python, liste le dossier quizzes/)
 npm run start:lan               # idem mais accessible depuis le réseau local (pour jouer sur une TV)
@@ -130,6 +138,10 @@ Chaque thème a un **titre**, un **mode** et un **chrono**. Trois façons de le 
    jusqu'à l'ouverture** de la question (voir plus bas).
    Le thème s'ajoute au quiz ; tu peux ensuite **modifier ou supprimer** chaque question — dont sa
    **difficulté**, via un sélecteur **coloré** (🟢 Facile / 🔵 Moyen / 🟠 Difficile / 🔴 Expert).
+   Le même générateur est disponible **à l'intérieur d'un thème** (bouton **« 🤖 Générer des
+   questions (IA) »**, sous « ＋ Ajouter une question ») : là il **remplit le thème ouvert** au lieu
+   d'en créer un nouveau, et laisse ses réglages (mode, chrono, difficulté surprise) tels que tu les
+   as posés. Pratique pour démarrer un thème à la main puis le compléter, ou l'inverse.
    Les questions générées qui **existent déjà** dans le quiz en cours sont **filtrées automatiquement**
    (comparaison de texte normalisée, côté navigateur, **sans coût de tokens**) ; le nombre de doublons
    ignorés est indiqué.
@@ -147,7 +159,79 @@ Puis **▶️ Jouer ce thème**, **💾 Exporter (.json)** ou **🔗 Lien de par
 (plusieurs bonnes réponses), `vraifaux`, `texte` (correction souple), `estimation` (le plus
 proche gagne).
 
-### 🖼️ Génération d'images (IA)
+### 🖼️ Illustrer en lot (gratuit)
+Bouton **« 🖼️ Illustrer les N questions sans image »**, dans la liste de questions d'un thème
+(les actions de masse portent sur des questions : elles n'existent donc pas à la racine du quiz,
+qui gère des thèmes). Pour chaque question sans image il cherche, dans
+l'ordre : `imagePrompt` → `imageQuery` → **la réponse**, sur **Wikipédia** (fr puis en) puis sur
+**Wikimedia Commons**. La réponse en dernier recours, c'est ce qui permet d'illustrer les
+questions écrites à la main, qui n'ont pas d'`imageQuery`.
+
+Les questions restées sans image passent par un **repêchage IA** : un **seul** appel demande au
+modèle un meilleur terme de recherche pour tout le lot, puis on relance la recherche. Sans clé
+API, cette étape est simplement sautée. Le bilan indique combien d'images ont été trouvées, dont
+combien via le repêchage, et combien restent à compléter à la main.
+
+Ce sont de **vraies photos** (contrairement à la génération ci-dessous) : c'est ce qu'il faut pour
+les questions « 📸 devine la personnalité / le monument ».
+
+**L'image est calibrée sur la difficulté** — une photo trop explicite rend une question difficile
+triviale :
+
+| Difficulté | Image cherchée | Exemple — « Dans quel film DiCaprio a-t-il tourné sous Cameron ? » |
+|---|---|---|
+| 🎈 1 · 🎯 2 | **directe** (le sujet de la réponse) | le paquebot *Titanic* |
+| 🧠 3 · 🔥 4 | **allusive** (un détail lié, sans nommer la réponse) | un iceberg |
+
+La règle est injectée **à la génération** (l'IA calibre `imageQuery` question par question) **et**
+au repêchage. Une question difficile **sans** `imageQuery` ne retombe **jamais** sur sa réponse :
+ce serait vendre la mèche. Elle attend un terme allusif du repêchage IA, ou reste sans image.
+
+**Exception** : quand l'image **est** l'énigme (📸 « Quelle est cette personnalité ? »), le terme
+reste direct quelle que soit la difficulté — sinon la question n'a plus d'objet.
+
+**Bouton jumeau : « 🏅 Illustrer les N réponses sans image »**, juste en dessous. Il remplit
+`imageReponse`, l'image affichée **après** le reveal, à côté de la réponse. Champ distinct de
+`image` : les deux se remplissent indépendamment.
+
+Là, **aucune calibration** — la réponse vient d'être donnée, donc le terme est le plus **direct**
+possible. Sur une même question difficile les deux images diffèrent donc, et c'est voulu :
+
+| Question (difficulté 4) | Image de question | Image de réponse |
+|---|---|---|
+| « Quel film DiCaprio sous Cameron ? » → *Titanic* | un fjord / iceberg | le paquebot *Titanic* |
+
+Cas particuliers : sur un **QCM** c'est la bonne option qui est cherchée ; sur un **vrai/faux**
+(« Vrai / Oui » ne cherche rien) on retombe sur le sujet de la question.
+
+### 🎬 Trouver les extraits YouTube (🎧 blind test · 🎬 vidéo)
+Bouton **« 🎬 Trouver les N extraits YouTube manquants »**, au même endroit que l'illustration. Il remplit `youtube` sur les questions 🎧/🎬 qui n'ont ni son local ni lien.
+
+Chaîne : l'IA produit un **`youtubeQuery`** à la génération (requête de recherche + un `ytStart`
+pour tomber sur le refrain plutôt que l'intro) → recherche via l'**API YouTube Data v3** →
+**vérification réelle** de chaque candidat → on retient le premier qui joue.
+
+Cette recherche s'enchaîne **automatiquement** après une génération IA, comme l'illustration :
+case **« 🎬 Chercher les extraits YouTube »** dans la fenêtre de génération, cochée par défaut.
+Un thème blind test sort donc complet en un seul clic — questions, images, extraits vérifiés.
+Le bouton reste utile pour rattraper un thème existant, ou après un ajout à la main.
+
+La vérification est le cœur du dispositif : le filtre `videoEmbeddable` de l'API **ment**. Les
+clips de label le passent puis renvoient `onError 150` dans le lecteur. Chaque candidat est donc
+chargé dans une iframe hors écran et écouté sur le bus `postMessage` ; on ne garde que ceux qui
+répondent `onReady` **sans** erreur derrière. Mesuré sur 9 vidéos de verdict connu : **9/9**.
+
+Comme pour les images, la requête est **calibrée sur la difficulté**, et une question difficile
+sans `youtubeQuery` ne retombe **jamais** sur sa réponse.
+
+**Clé requise** : `YOUTUBE_API_KEY` dans `.env` (voir `.env.example`). Gratuite —
+console.cloud.google.com → activer « YouTube Data API v3 » → créer une clé API. Quota 10 000
+unités/jour, une recherche coûte 100 unités, soit **~100 recherches/jour**. Le traitement est
+**séquentiel** exprès : mieux vaut lent que du quota brûlé. Sans clé, le bouton explique quoi
+faire ; en cas de 403 (quota épuisé, clé invalide) le lot s'arrête immédiatement au lieu
+d'insister.
+
+### 🎨 Génération d'images (IA, payant)
 Dans l'éditeur d'une question, onglet image **IA** : décris l'image et clique **« Générer »**
 (API **OpenAI Images**, modèle `gpt-image-1` par défaut).
 ⚠️ Les images générées sont **illustratives**, pas des photos réelles (peu fiable pour « identifie

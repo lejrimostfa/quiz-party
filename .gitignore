@@ -12,9 +12,10 @@ Thumbs.db
 .idea/
 
 # Secrets — clés API locales (jamais committées ni déployées publiquement)
-.env
-.env.local
-# on garde .env.example (modèle) suivi par git
+# Tout .env* est ignoré (.env, .env.local, .env.prod, .env.backup…) SAUF le modèle,
+# qui doit rester suivi pour documenter la config — et donc ne jamais contenir de vraie clé.
+.env*
+!.env.example
 
 # Divers
 *.tmp

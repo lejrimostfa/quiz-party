@@ -1,0 +1,724 @@
+{
+  "titre": "Quizz 8 aout 2026",
+  "themes": [
+    {
+      "titre": "Faune et flore",
+      "mode": "tour",
+      "chrono": 0,
+      "questions": [
+        {
+          "type": "choix",
+          "difficulte": 1,
+          "question": "Quel est l'animal le plus rapide sur terre ?",
+          "options": [
+            "Aigle",
+            "Guépard",
+            "Hirondelle",
+            "Léopard"
+          ],
+          "correct": 1,
+          "explication": "Le guépard est capable d'atteindre des vitesses allant jusqu'à 110 km/h, ce qui en fait l'animal terrestre le plus rapide.",
+          "imageReponse": "https://upload.wikimedia.org/wikipedia/commons/0/09/TheCheethcat.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "type": "choix",
+          "difficulte": 1,
+          "question": "Quelle est la plante vivace qui produit des fleurs de couleur jaune et est souvent utilisée dans les jardins ?",
+          "options": [
+            "Pavot",
+            "Mimosa",
+            "Tournesol",
+            "Lys"
+          ],
+          "correct": 2,
+          "explication": "Le tournesol est une plante connue pour sa grande fleur jaune qui tourne pour suivre le soleil.",
+          "imageReponse": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/Helianthus_annuus_0001.JPG/960px-Helianthus_annuus_0001.JPG?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        },
+        {
+          "type": "choix",
+          "difficulte": 1,
+          "question": "Quel type d'animal est un python ?",
+          "options": [
+            "Mammifère",
+            "Oiseau",
+            "Reptile",
+            "Amphibien"
+          ],
+          "correct": 2,
+          "explication": "Le python est un serpent, donc un reptile.",
+          "imageReponse": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c4/Reptile003d.jpg/960px-Reptile003d.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        },
+        {
+          "type": "choix",
+          "difficulte": 1,
+          "question": "Quelle est la plus grande espèce de chêne ?",
+          "options": [
+            "Chêne rouvre",
+            "Chêne vert",
+            "Chêne pédonculé",
+            "Chêne blanc"
+          ],
+          "correct": 2,
+          "explication": "Le chêne pédonculé est le plus grand des chênes, pouvant atteindre 40 mètres de hauteur.",
+          "imageReponse": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ef/Quercus_robur_JPG_%28d1%29.jpg/960px-Quercus_robur_JPG_%28d1%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        },
+        {
+          "type": "choix",
+          "difficulte": 1,
+          "question": "Quel est l'habitat naturel du panda géant ?",
+          "options": [
+            "Savane",
+            "Désert",
+            "Forêt tropicale",
+            "Forêt de bambous"
+          ],
+          "correct": 3,
+          "explication": "Le panda géant vit principalement dans les forêts de bambous en haute montagne.",
+          "imageReponse": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f8/Bambouseraie.JPG/960px-Bambouseraie.JPG?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        },
+        {
+          "type": "choix",
+          "difficulte": 1,
+          "question": "Quel animal est connu pour construire des barrages ?",
+          "options": [
+            "Castor",
+            "Sanglier",
+            "Cerf",
+            "Loutre"
+          ],
+          "correct": 0,
+          "explication": "Le castor est célèbre pour construire des barrages dans les rivières.",
+          "imageReponse": "https://upload.wikimedia.org/wikipedia/commons/c/cc/Beaver_pho34.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "type": "choix",
+          "difficulte": 1,
+          "question": "Quelle fleur est souvent associée à l'amour ?",
+          "options": [
+            "Tulipe",
+            "Rose",
+            "Chrysanthème",
+            "Jacinthe"
+          ],
+          "correct": 1,
+          "explication": "La rose est souvent symbolique de l'amour et de la passion.",
+          "imageReponse": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c4/Pink_rose_%287837959486%29.jpg/960px-Pink_rose_%287837959486%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        },
+        {
+          "type": "choix",
+          "difficulte": 1,
+          "question": "Quel insecte est essentiel à la pollinisation des plantes ?",
+          "options": [
+            "Mante",
+            "Fourmi",
+            "Abeille",
+            "Libellule"
+          ],
+          "correct": 2,
+          "explication": "Les abeilles jouent un rôle crucial dans la pollinisation des fleurs.",
+          "imageReponse": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/Bee_montage.jpg/960px-Bee_montage.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        },
+        {
+          "type": "choix",
+          "difficulte": 1,
+          "question": "Quel est l'oiseau le plus grand au monde ?",
+          "options": [
+            "Aigle royal",
+            "Autruche",
+            "Buse",
+            "Condor des Andes"
+          ],
+          "correct": 1,
+          "explication": "L'autruche est l'oiseau le plus grand et le plus lourd du monde.",
+          "imageReponse": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/Struthio_Diversity.jpg/960px-Struthio_Diversity.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        },
+        {
+          "type": "choix",
+          "difficulte": 1,
+          "question": "Quelle plante est connue pour ses propriétés médicinales et son utilisation dans les tisanes ?",
+          "options": [
+            "Camomille",
+            "Orchidée",
+            "Mélisse",
+            "Sureau"
+          ],
+          "correct": 0,
+          "explication": "La camomille est souvent utilisée dans les tisanes pour ses propriétés calmantes.",
+          "imageReponse": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/Kamomillasaunio_%28Matricaria_recutita%29.JPG/960px-Kamomillasaunio_%28Matricaria_recutita%29.JPG?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        }
+      ]
+    },
+    {
+      "titre": "Stars d'hollywood",
+      "mode": "tour",
+      "chrono": 0,
+      "questions": [
+        {
+          "type": "reveal",
+          "difficulte": 2,
+          "question": "Quelle est cette personnalité ?",
+          "reponse": "Leonardo DiCaprio",
+          "explication": "Leonardo DiCaprio est un acteur et producteur américain connu pour ses rôles dans des films comme 'Titanic' et 'Inception'.",
+          "imageQuery": "Leonardo DiCaprio",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/2/2d/LeoPTABFI191125-28_%28cropped%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "type": "reveal",
+          "difficulte": 2,
+          "question": "Quelle est cette personnalité ?",
+          "reponse": "Meryl Streep",
+          "explication": "Meryl Streep est une actrice américaine, souvent considérée comme l'une des meilleures actrices de sa génération, ayant remporté de nombreux prix. Elle est célèbre pour son rôle dans des films tels que 'Le Diable s'habille en Prada' et 'Kramer contre Kramer'.",
+          "imageQuery": "Meryl Streep",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Meryl_Streep-_Press_conference_for_the_film_%22The_Devil_Wears_Prada_2%22_-_55194765350_%28cropped1%29.jpg/960px-Meryl_Streep-_Press_conference_for_the_film_%22The_Devil_Wears_Prada_2%22_-_55194765350_%28cropped1%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        },
+        {
+          "type": "reveal",
+          "difficulte": 2,
+          "question": "Quelle est cette personnalité ?",
+          "reponse": "Will Smith",
+          "explication": "Will Smith est un acteur, producteur, et rappeur américain, connu pour ses rôles dans 'Men in Black' et 'The Pursuit of Happyness'.",
+          "imageQuery": "Will Smith",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/3/3f/TechCrunch_Disrupt_2019_%2848834434641%29_%28cropped%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "type": "reveal",
+          "difficulte": 2,
+          "question": "Quel est ce réalisateur ?",
+          "reponse": "Steven Spielberg",
+          "explication": "Steven Spielberg est un réalisateur, producteur et scénariste américain, connu pour ses films à succès comme 'Jurassic Park', 'E.T.', et 'Schindler's List'.",
+          "imageQuery": "Steven Spielberg",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/MKr25402_Steven_Spielberg_%28Berlinale_2023%29_%283x4_cropped%29.jpg/960px-MKr25402_Steven_Spielberg_%28Berlinale_2023%29_%283x4_cropped%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        },
+        {
+          "type": "reveal",
+          "difficulte": 2,
+          "question": "Quelle est cette personnalité ?",
+          "reponse": "Jennifer Lawrence",
+          "explication": "Jennifer Lawrence est une actrice américaine, célèbre pour ses performances dans 'The Hunger Games' et 'Silver Linings Playbook', pour lequel elle a remporté l'Oscar de la meilleure actrice.",
+          "imageQuery": "Jennifer Lawrence",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/Jennifer_Lawrence%2C_Cannes_Film_Festival_2025.jpg/960px-Jennifer_Lawrence%2C_Cannes_Film_Festival_2025.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        },
+        {
+          "type": "reveal",
+          "difficulte": 2,
+          "question": "Quelle est cette personnalité ?",
+          "reponse": "Chris Pratt",
+          "explication": "Chris Pratt est un acteur américain connu pour ses rôles dans 'Guardians of the Galaxy' et 'Jurassic World'.",
+          "imageQuery": "Chris Pratt",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/79/Chris_Pratt_%2828046106184%29_%28cropped%29.jpg/960px-Chris_Pratt_%2828046106184%29_%28cropped%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        },
+        {
+          "type": "reveal",
+          "difficulte": 2,
+          "question": "Quelle est cette personnalité ?",
+          "reponse": "Scarlett Johansson",
+          "explication": "Scarlett Johansson est une actrice et chanteuse américaine, reconnue pour ses rôles dans le Marvel Cinematic Universe et des films comme 'Lost in Translation'.",
+          "imageQuery": "Scarlett Johansson",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/Scarlett_Johansson_293_%28cropped2%29.jpg/960px-Scarlett_Johansson_293_%28cropped2%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        },
+        {
+          "type": "reveal",
+          "difficulte": 2,
+          "question": "Quel est ce film ?",
+          "reponse": "Inception",
+          "explication": "Inception est un film de science-fiction réalisé par Christopher Nolan, explorant le monde des rêves et la manipulation de la réalité.",
+          "imageQuery": "Inception",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1c/ChristopherNolan-byPhilipRomano.jpg/960px-ChristopherNolan-byPhilipRomano.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        },
+        {
+          "type": "reveal",
+          "difficulte": 2,
+          "question": "Quel est ce film ?",
+          "reponse": "Titanic",
+          "explication": "Titanic est un film romantique et catastrophe réalisé par James Cameron, se déroulant lors du naufrage du RMS Titanic en 1912.",
+          "imageQuery": "Titanic",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fd/RMS_Titanic_3.jpg/960px-RMS_Titanic_3.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        },
+        {
+          "type": "reveal",
+          "difficulte": 2,
+          "question": "Quel est ce film ?",
+          "reponse": "The Godfather",
+          "explication": "The Godfather est un film culte de Francis Ford Coppola, centré sur la famille mafieuse Corleone et mettant en lumière le monde du crime organisé.",
+          "imageQuery": "The Godfather",
+          "image": "https://upload.wikimedia.org/wikipedia/fr/3/31/Le_Parrain%2C_3e_partie.png?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ]
+    },
+    {
+      "titre": "Musique Classique",
+      "mode": "tour",
+      "chrono": 0,
+      "questions": [
+        {
+          "type": "reveal",
+          "difficulte": 1,
+          "question": "🎧 Quel est ce morceau ?",
+          "reponse": "Symphonie n°5 en do mineur de Beethoven",
+          "explication": "Cette symphonie, connue pour son motif d'ouverture célèbre, est l'une des œuvres les plus reconnues de la musique classique.",
+          "youtubeQuery": "Beethoven Symphony No. 5",
+          "youtube": "https://www.youtube.com/watch?v=a9UApyClFKA"
+        },
+        {
+          "type": "reveal",
+          "difficulte": 1,
+          "question": "🎧 Quel est ce morceau ?",
+          "reponse": "Le Boléro de Ravel",
+          "explication": "Le Boléro est célèbre pour sa répétition rythmique et son crescendo, incarnant la passion et la dynamique de la musique française.",
+          "youtubeQuery": "Ravel Bolero",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/51/Bol%C3%A9ro_de_Ravel%2C_Orchestre_de_l%27Association_des_Concerts_Lamoureux%2C_1935.jpg/960px-Bol%C3%A9ro_de_Ravel%2C_Orchestre_de_l%27Association_des_Concerts_Lamoureux%2C_1935.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+          "youtube": "https://www.youtube.com/watch?v=r30D3SW4OVw",
+          "ytStart": 20
+        },
+        {
+          "type": "reveal",
+          "difficulte": 1,
+          "question": "🎧 Quel est ce morceau ?",
+          "reponse": "L'air de la Reine de la Nuit de La Flûte enchantée de Mozart",
+          "explication": "L'air est célèbre pour son interprétation vocalement exigeante et son fameux thème mémorable qui représente la méchante Reine de la Nuit.",
+          "youtubeQuery": "Mozart Queen of the Night Aria",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/8/83/Papageno.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+          "youtube": "https://www.youtube.com/watch?v=YuBeBjqKSGQ",
+          "ytStart": 30
+        },
+        {
+          "type": "reveal",
+          "difficulte": 1,
+          "question": "🎧 Quel est ce morceau ?",
+          "reponse": "La Marche Turque de Mozart",
+          "explication": "Cette pièce est un mouvement de la sonate pour piano, elle est joyeuse et connue pour son rythme vif et entraînant.",
+          "youtubeQuery": "Mozart Turkish March",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/4/47/Croce-Mozart-Detail.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+          "youtube": "https://www.youtube.com/watch?v=HMjQygwPI1c",
+          "ytStart": 15
+        },
+        {
+          "type": "reveal",
+          "difficulte": 1,
+          "question": "🎧 De quel film vient cette musique ?",
+          "reponse": "Amadeus",
+          "explication": "Le film 'Amadeus' retrace la vie de Mozart, et utilise plusieurs de ses œuvres emblématiques dans sa bande originale.",
+          "youtubeQuery": "Amadeus soundtrack",
+          "youtube": "https://www.youtube.com/watch?v=1uaLaFNzwgc",
+          "ytStart": 40
+        },
+        {
+          "type": "reveal",
+          "difficulte": 1,
+          "question": "🎧 Quel est ce morceau ?",
+          "reponse": "La Nuit transfigurée de Schoenberg",
+          "explication": "Cette œuvre est représentative du mouvement expressionniste et est souvent appréciée pour sa richesse harmonique.",
+          "youtubeQuery": "Schoenberg Transfigured Night",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/5/5e/Schiele_-_Bildnis_des_Komponisten_Arnold_Sch%C3%B6nberg._1917.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+          "youtube": "https://www.youtube.com/watch?v=c4eCHbBqfrA",
+          "ytStart": 25
+        },
+        {
+          "type": "reveal",
+          "difficulte": 1,
+          "question": "🎧 Quel est ce morceau ?",
+          "reponse": "Les Quatre Saisons de Vivaldi - Printemps",
+          "explication": "Chaque concerto de cette série évoque une saison, et celui du Printemps est particulièrement joyeux et dynamique.",
+          "youtubeQuery": "Vivaldi Four Seasons Spring",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/9/98/Antonio_Vivaldi_portrait.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+          "youtube": "https://www.youtube.com/watch?v=mFWQgxXM_b8",
+          "ytStart": 10
+        },
+        {
+          "type": "reveal",
+          "difficulte": 1,
+          "question": "🎧 Quel est ce morceau ?",
+          "reponse": "Adagio pour cordes de Barber",
+          "explication": "Cette pièce est très émotive et souvent utilisée dans des contextes dramatiques, elle sait toucher le public profondément.",
+          "youtubeQuery": "Barber Adagio for Strings",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/9/91/Samuel_Barber.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+          "youtube": "https://www.youtube.com/watch?v=izQsgE0L450"
+        },
+        {
+          "type": "reveal",
+          "difficulte": 1,
+          "question": "🎧 Quel est ce morceau ?",
+          "reponse": "La Suite de Danses de Bach",
+          "explication": "La suite de danses est une collection de mouvements, souvent jouée par des instrumentistes solistes, célébrée pour sa beauté harmonieuse.",
+          "youtubeQuery": "Bach Suite for Solo Cello",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/9/93/Young_Bach2.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+          "youtube": "https://www.youtube.com/watch?v=mGQLXRTl3Z0",
+          "ytStart": 15
+        },
+        {
+          "type": "reveal",
+          "difficulte": 1,
+          "question": "🎧 Quel est ce morceau ?",
+          "reponse": "Le Clair de Lune de Debussy",
+          "explication": "Cette pièce est connue pour son ambiance rêveuse et son impressionnisme musical, souvent associée à la nature et aux émotions.",
+          "youtubeQuery": "Debussy Clair de Lune",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b4/Clair_de_lune_%28m%C3%A9lodie%29_de_Debussy.jpg/960px-Clair_de_lune_%28m%C3%A9lodie%29_de_Debussy.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+          "youtube": "https://www.youtube.com/watch?v=WNcsUNKlAKw",
+          "ytStart": 10
+        }
+      ]
+    },
+    {
+      "titre": "Physique quantique",
+      "mode": "buzzer",
+      "chrono": 0,
+      "questions": [
+        {
+          "type": "choix",
+          "difficulte": 1,
+          "question": "Quelle particule subatomique est responsable de la charge électrique positive ?",
+          "options": [
+            "Électron",
+            "Proton",
+            "Neutron",
+            "Positron"
+          ],
+          "correct": 1,
+          "explication": "Le proton est la particule subatomique qui porte une charge électrique positive.",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/Wpdms_physics_proton_proton_chain_1.svg/960px-Wpdms_physics_proton_proton_chain_1.svg.png?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        },
+        {
+          "type": "choix",
+          "difficulte": 1,
+          "question": "Qu'est-ce que le principe d'incertitude de Heisenberg stipule ?",
+          "options": [
+            "On peut connaître à la fois la position et la vitesse d'une particule.",
+            "On ne peut pas connaître à la fois la position et la vitesse d'une particule.",
+            "La lumière se comporte uniquement comme une onde.",
+            "Les particules peuvent être à deux endroits en même temps."
+          ],
+          "correct": 1,
+          "explication": "Le principe d'incertitude de Heisenberg stipule que l'on ne peut pas connaître à la fois la position et la vitesse d'une particule avec précision.",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Onde_Corpuscule.png/960px-Onde_Corpuscule.png?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        },
+        {
+          "type": "reveal",
+          "difficulte": 1,
+          "question": "Comment appelle-t-on le phénomène où une particule peut exister dans plusieurs états simultanément ?",
+          "reponse": "Superposition",
+          "explication": "La superposition est un concept fondamental en mécanique quantique, où une particule peut être dans plusieurs états en même temps.",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/6/6f/Mesure_quantique2.png?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "type": "choix",
+          "difficulte": 1,
+          "question": "Quel est le nom du phénomène qui permet à des particules de communiquer instantanément, indépendamment de la distance ?",
+          "options": [
+            "Intrication quantique",
+            "Mécanique classique",
+            "Transposition quantique",
+            "Fission nucléaire"
+          ],
+          "correct": 0,
+          "explication": "L'intrication quantique est le phénomène par lequel deux particules peuvent être corrélées de manière à ce que le changement d'état de l'une entraîne un changement instantané de l'autre.",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/b/b8/SPDC_figure_%28fr%29.png?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "type": "vraifaux",
+          "difficulte": 1,
+          "question": "La mécanique quantique décrit le comportement des objets à l'échelle macroscopique.",
+          "correct": false,
+          "explication": "La mécanique quantique s'applique principalement aux systèmes à l'échelle microscopique, comme les atomes et les particules subatomiques.",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/Lorem_ipsum_design.svg/960px-Lorem_ipsum_design.svg.png?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        },
+        {
+          "type": "choix",
+          "difficulte": 1,
+          "question": "Qui est considéré comme le père de la mécanique quantique ?",
+          "options": [
+            "Albert Einstein",
+            "Niels Bohr",
+            "Max Planck",
+            "Richard Feynman"
+          ],
+          "correct": 2,
+          "explication": "Max Planck est souvent associé à la fondation de la mécanique quantique grâce à ses travaux sur la quantification de l'énergie.",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/f/fc/Bundesarchiv_Bild_183-R0116-504%2C_Max_Planck.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "type": "multi",
+          "difficulte": 1,
+          "question": "Quelles de ces affirmations sont vraies concernant les photons ?",
+          "options": [
+            "Ils n'ont pas de masse au repos.",
+            "Ils se déplacent à la vitesse de la lumière.",
+            "Ils sont des particules de matière.",
+            "Ils transportent l'énergie."
+          ],
+          "correct": [
+            0,
+            1,
+            3
+          ],
+          "explication": "Les photons n'ont pas de masse au repos, se déplacent à la vitesse de la lumière et transportent de l'énergie.",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/2/2e/Earth_to_Sun_-_en.png?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "type": "reveal",
+          "difficulte": 1,
+          "question": "Quel est le nom de la théorie qui unifie la mécanique quantique et la relativité général ?",
+          "reponse": "Théorie des cordes",
+          "explication": "La théorie des cordes propose que les particules fondamentales sont des vibrations de cordes dans un espace-temps multidimensionnel.",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/Th%C3%A9orie_des_cordes-%C3%A9chelle.PNG/960px-Th%C3%A9orie_des_cordes-%C3%A9chelle.PNG?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        },
+        {
+          "type": "choix",
+          "difficulte": 1,
+          "question": "Quel terme désigne le passage d'une particule d'un état quantique à un autre ?",
+          "options": [
+            "Transition",
+            "Transmutation",
+            "Transformation",
+            "Transversale"
+          ],
+          "correct": 0,
+          "explication": "Le terme 'transition' est utilisé en mécanique quantique pour décrire le changement d'état d'une particule.",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/de/Getting_ready_in_mirror_-_Campbell_Royales_for_Disabled_And_Here_%28cropped%29.jpg/960px-Getting_ready_in_mirror_-_Campbell_Royales_for_Disabled_And_Here_%28cropped%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        },
+        {
+          "type": "choix",
+          "difficulte": 1,
+          "question": "Quel phénomène permet de produire un courant électrique via le mouvement d'électrons dans un matériau conducteur ?",
+          "options": [
+            "Effet photoélectrique",
+            "Effet Doppler",
+            "Effet Compton",
+            "Effet tunnel"
+          ],
+          "correct": 0,
+          "explication": "L'effet photoélectrique se produit lorsque des photons frappent un matériau et libèrent des électrons, créant ainsi un courant électrique.",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/Photoelectric_effect_in_a_solid_-_diagram.svg/960px-Photoelectric_effect_in_a_solid_-_diagram.svg.png?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        }
+      ]
+    },
+    {
+      "titre": "Mystère non résolus",
+      "mode": "buzzer",
+      "chrono": 0,
+      "questions": [
+        {
+          "type": "choix",
+          "difficulte": 1,
+          "question": "Quel est le mystère entourant la disparition du vol MH370 de Malaysia Airlines ?",
+          "options": [
+            "A. L'avion a été détourné",
+            "B. L'avion a subi une défaillance technique",
+            "C. L'avion a été abattu",
+            "D. L'avion s'est écrasé en mer"
+          ],
+          "correct": 0,
+          "explication": "Le vol MH370 a disparu dans des circonstances mystérieuses en 2014. La théorie la plus largement discutée est qu'il a été détourné, mais cela n'a jamais été prouvé.",
+          "image": "https://i.ytimg.com/vi/ELMsWof5s1M/hqdefault.jpg"
+        },
+        {
+          "type": "reveal",
+          "difficulte": 1,
+          "question": "Quel est le nom du mystère de l'île de Pâques concernant ses statues géantes ?",
+          "reponse": "Moai",
+          "explication": "Les Moai sont des statues géantes créées par les habitants de l'île de Pâques, mais le mystère réside dans la façon dont elles ont été transportées sur l'île.",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/72/Ahu_Tongariki.jpg/960px-Ahu_Tongariki.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        },
+        {
+          "type": "vraifaux",
+          "difficulte": 1,
+          "question": "Le mystère du Désert de Sonora est dû à des phénomènes géologiques inexpliqués.",
+          "correct": true,
+          "explication": "Le désert de Sonora présente de nombreux phénomènes géologiques et climatiques qui intriguent les scientifiques, comme les formations rocheuses uniques."
+        },
+        {
+          "type": "choix",
+          "difficulte": 1,
+          "question": "Quelle est la raison supposée de la disparition de la colonie de Roanoke ?",
+          "options": [
+            "A. Maladie",
+            "B. Guerre",
+            "C. Famine",
+            "D. Migration vers un autre endroit"
+          ],
+          "correct": 3,
+          "explication": "La colonie de Roanoke a mystérieusement disparu à la fin du XVIe siècle, et il est supposé qu'ils ont migré vers un autre endroit."
+        },
+        {
+          "type": "reveal",
+          "difficulte": 1,
+          "question": "Quel est le nom du célèbre manuscrit ancien au contenu indéchiffrable ?",
+          "reponse": "Manuscrit de Voynich",
+          "explication": "Le Manuscrit de Voynich est un livre ancien rempli de textes écrits dans une langue mystérieuse et accompagnés d'illustrations bizarres, qui n'ont jamais été déchiffrés.",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b0/Voynich_Manuscript_%28107%29.jpg/960px-Voynich_Manuscript_%28107%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        },
+        {
+          "type": "choix",
+          "difficulte": 1,
+          "question": "Quel est le phénomène mystérieux lié aux lumières de Hessdalen en Norvège ?",
+          "options": [
+            "A. Phénomènes naturels",
+            "B. Activité extraterrestre",
+            "C. Mirage",
+            "D. Phénomènes électriques"
+          ],
+          "correct": 0,
+          "explication": "Les lumières de Hessdalen sont un phénomène mystérieux observé dans la vallée de Hessdalen, dont l'origine reste en partie inexpliquée malgré plusieurs théories.",
+          "image": "https://www.cnes-geipan.fr/sites/default/files/styles/large/public/RTEmagicC_101129_hessdalen-phenomene.jpg?itok=jLtTPnP7"
+        },
+        {
+          "type": "reveal",
+          "difficulte": 1,
+          "question": "Quel est le nom de l'artéfact préhistorique qui reste un mystère pour les archéologues ?",
+          "reponse": "La pierre de Sakharov",
+          "explication": "La pierre de Sakharov est un artefact préhistorique qui reste un mystère pour les archéologues en raison de ses inscriptions indéchiffrables et de son origine incertaine."
+        },
+        {
+          "type": "choix",
+          "difficulte": 1,
+          "question": "Quel est le nom du célèbre bateau qui a mystérieusement disparu en 1872 ?",
+          "options": [
+            "A. Le Titanic",
+            "B. Le Mary Celeste",
+            "C. Le HMS Terror",
+            "D. Le Lusitania"
+          ],
+          "correct": 1,
+          "explication": "Le Mary Celeste est un bateau qui a été retrouvé abandonné et dérivant en 1872, et son équipage a disparu sans explication.",
+          "image": "https://www.kingmanyachtcenter.com/wp-content/uploads/2016/10/Mary-Celeste.jpg"
+        },
+        {
+          "type": "vraifaux",
+          "difficulte": 1,
+          "question": "Les pyramides d'Égypte ont été construites par des extraterrestres.",
+          "correct": false,
+          "explication": "Les pyramides ont été construites par des humains, principalement des ouvriers et des artisans, et non par des extraterrestres, malgré des théories conspirationnistes.",
+          "image": "https://fr.web.img6.acsta.net/medias/nmedia/18/36/11/06/19853864.jpg"
+        },
+        {
+          "type": "reveal",
+          "difficulte": 1,
+          "question": "Quel est le nom du phénomène où se produisent des sons mystérieux dans des lieux reculés ?",
+          "reponse": "Son de Taos",
+          "explication": "Le Son de Taos est un phénomène mystérieux où des habitants de Taos, au Nouveau-Mexique, rapportent avoir entendu un son sourd et incompréhensible, dont l'origine reste inconnue.",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/Taos_plaza_la_fonda.jpg/960px-Taos_plaza_la_fonda.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        }
+      ]
+    },
+    {
+      "titre": "Dessins animés classiques des années 90'",
+      "mode": "tour",
+      "chrono": 0,
+      "questions": [
+        {
+          "type": "reveal",
+          "difficulte": 2,
+          "question": "🎬 De quel film vient cet extrait ?",
+          "reponse": "Le Roi Lion",
+          "explication": "Cet extrait provient du classique Disney 'Le Roi Lion', sorti en 1994, qui raconte l'histoire de Simba, un jeune lion qui doit reprendre son héritage.",
+          "youtubeQuery": "Le Roi Lion - Bande-annonce",
+          "imageReponse": "https://upload.wikimedia.org/wikipedia/fr/4/44/Mufasa_-_Le_Roi_lion.png?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+          "youtube": "https://www.youtube.com/watch?v=tvvQitXftGk",
+          "ytStart": 30
+        },
+        {
+          "type": "reveal",
+          "difficulte": 3,
+          "question": "🎬 Quel est ce clip ?",
+          "reponse": "Les Simpson",
+          "indice": "C'est une série qui suit les aventures d'une famille loufoque.",
+          "explication": "Cet extrait est tiré de la série animée emblématique 'Les Simpson', qui a débuté en 1989 et est devenue un phénomène culturel mondial.",
+          "youtubeQuery": "Les Simpson - Extrait",
+          "imageReponse": "https://upload.wikimedia.org/wikipedia/commons/7/79/Les_simpson_logo_France.png?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+          "youtube": "https://www.youtube.com/watch?v=YoD9gV6z-Aw",
+          "ytStart": 15
+        },
+        {
+          "type": "reveal",
+          "difficulte": 4,
+          "question": "🎬 De quel film vient cet extrait ?",
+          "reponse": "L'Inspecteur Gadget",
+          "indice": "Le personnage principal a un équipement unique.",
+          "explication": "Cet extrait fait partie de 'L'Inspecteur Gadget', un film sorti en 1999 basé sur la série télé qui suit un détective robotisé.",
+          "youtubeQuery": "L'Inspecteur Gadget - Extrait",
+          "imageReponse": "https://upload.wikimedia.org/wikipedia/fr/thumb/2/2c/Inspectorgadget1983.gif/960px-Inspectorgadget1983.gif?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+          "youtube": "https://www.youtube.com/watch?v=tzNmlADlVnI",
+          "ytStart": 10
+        },
+        {
+          "type": "reveal",
+          "difficulte": 1,
+          "question": "🎬 Quel est ce clip ?",
+          "reponse": "Pokémon",
+          "explication": "Cet extrait provient de 'Pokémon', une franchise qui a captivé le monde entier depuis sa création, notamment avec l'anime qui a commencé en 1997.",
+          "youtubeQuery": "Pokémon - Intro",
+          "imageReponse": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/98/International_Pok%C3%A9mon_logo.svg/960px-International_Pok%C3%A9mon_logo.svg.png?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+          "youtube": "https://www.youtube.com/watch?v=6xKWiCMKKJg"
+        },
+        {
+          "type": "reveal",
+          "difficulte": 3,
+          "question": "🎬 De quel film vient cet extrait ?",
+          "reponse": "Aladdin",
+          "indice": "Le héros retrouve une lampe magique.",
+          "explication": "Cet extrait est de 'Aladdin', un classique de Disney sorti en 1992 qui raconte l'histoire d'un jeune homme et d'un génie.",
+          "youtubeQuery": "Aladdin - Bande-annonce",
+          "imageReponse": "https://upload.wikimedia.org/wikipedia/fr/f/f8/Aladdin_%28film%2C_1992%29_Logo.png?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+          "youtube": "https://www.youtube.com/watch?v=NZqFRTbi7IE",
+          "ytStart": 25
+        },
+        {
+          "type": "reveal",
+          "difficulte": 1,
+          "question": "🎬 Quel est ce clip ?",
+          "reponse": "Dragon Ball Z",
+          "explication": "Cet extrait est tiré de 'Dragon Ball Z', une série animée très populaire qui a débuté en 1989, connue pour ses combats épiques et ses personnages emblématiques.",
+          "youtubeQuery": "Dragon Ball Z - Extrait",
+          "imageReponse": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f2/Dragon_Ball_Z_Logo_A.png/960px-Dragon_Ball_Z_Logo_A.png?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+          "youtube": "https://www.youtube.com/watch?v=WvUZaHGAtcY",
+          "ytStart": 5
+        },
+        {
+          "type": "reveal",
+          "difficulte": 2,
+          "question": "🎬 De quel film vient cet extrait ?",
+          "reponse": "Toy Story",
+          "explication": "Cet extrait provient de 'Toy Story', un film d'animation pionnier de Pixar sorti en 1995, qui explore la vie secrète des jouets.",
+          "youtubeQuery": "Toy Story - Extrait",
+          "imageReponse": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/Toy_Story_logo.svg/960px-Toy_Story_logo.svg.png?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+          "youtube": "https://www.youtube.com/watch?v=dXlGyVsMzB8",
+          "ytStart": 20
+        },
+        {
+          "type": "reveal",
+          "difficulte": 4,
+          "question": "🎬 Quel est ce clip ?",
+          "reponse": "Les Mystérieuses Cités d'Or",
+          "indice": "L'histoire se déroule en Amérique du Sud.",
+          "explication": "Cet extrait est de 'Les Mystérieuses Cités d'Or', une série d'animation des années 80-90 qui raconte l'aventure de trois enfants à la recherche de civilisations anciennes.",
+          "youtubeQuery": "Les Mystérieuses Cités d'Or - Extrait",
+          "imageReponse": "https://upload.wikimedia.org/wikipedia/fr/0/0f/Cites-d-or.gif?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+          "youtube": "https://www.youtube.com/watch?v=n0OKu8RctSc",
+          "ytStart": 15
+        },
+        {
+          "type": "reveal",
+          "difficulte": 2,
+          "question": "🎬 De quel film vient cet extrait ?",
+          "reponse": "Space Jam",
+          "explication": "Cet extrait fait partie de 'Space Jam', un film combinant animation et live-action sorti en 1996, mettant en vedette les Looney Tunes et Michael Jordan.",
+          "youtubeQuery": "Space Jam - Extrait",
+          "imageReponse": "https://upload.wikimedia.org/wikipedia/fr/6/69/Logo_Space_Jam.png?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+          "youtube": "https://www.youtube.com/watch?v=eQjIG6ya-30",
+          "ytStart": 35
+        },
+        {
+          "type": "reveal",
+          "difficulte": 3,
+          "question": "🎬 A quel dessin animé vous fait penser ce clip ?",
+          "reponse": "Beethoven",
+          "indice": "C'est un film sur un chien très spécial.",
+          "explication": "Cet extrait est tiré de 'Beethoven', un film sur un Saint-Bernard espiègle sorti en 1992 qui a charmé les familles.",
+          "youtubeQuery": "Beethoven - Extrait",
+          "imageReponse": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/Beethoven.jpg/960px-Beethoven.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+          "youtube": "https://www.youtube.com/watch?v=Xkj0TeZeZuo",
+          "ytStart": 10
+        }
+      ]
+    }
+  ]
+}
