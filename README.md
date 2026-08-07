@@ -154,6 +154,18 @@ Dans l'éditeur d'une question, onglet image **IA** : décris l'image et clique 
 ce monument précis ») ; chaque génération **coûte** ; une image en base64 **alourdit** le JSON.
 Le **son** (YouTube) reste à coller à la main.
 
+### 🎧 Lecteur YouTube
+Le lecteur masque le titre de la vidéo (et l'image entière sur une question 🎧) pour ne pas
+vendre la mèche. Sous le lecteur : une **barre de position** pour zapper directement au passage
+intéressant, et un lien **↗ YouTube** toujours disponible.
+
+⚠️ **Toutes les vidéos ne sont pas intégrables.** Beaucoup de clips officiels (chaînes VEVO,
+labels) interdisent la lecture hors de youtube.com : le lecteur renvoie l'erreur `150`/`101`.
+Dans ce cas la carte l'affiche noir sur blanc (« Le propriétaire interdit la lecture hors de
+YouTube ») **dès l'ouverture de la question**, avant même d'appuyer sur Écouter — vérifie tes
+extraits avant la soirée et remplace-les par un upload tiers (lyric video, reprise, chaîne
+non-officielle).
+
 ---
 
 ## 🤖 Clé API pour l'IA
@@ -179,7 +191,7 @@ OPENAI_API_KEY=sk-...
 
 ## 🎮 Comment jouer
 
-1. **▶️ Jouer** → charge un thème (galerie, fichier, URL, ou celui que tu viens de créer).
+1. **▶️ Jouer** → la bibliothèque s'affiche : clique le quiz à jouer (ou charge un fichier / une URL).
 2. Nomme tes équipes (jusqu'à 6).
 3. **Commencer** : on joue thème par thème, questions **de la plus facile à la plus difficile**
    (sauf en mode **🎲 surprise** — voir ci-dessous). Selon le **mode du thème** : tour par tour,
@@ -200,15 +212,25 @@ OPENAI_API_KEY=sk-...
 
 ---
 
-## 📚 Bibliothèque & parcours (50-100 questions)
+## 📚 Bibliothèque
 
-Dans **▶️ Jouer → 📚 Bibliothèque** : l'app **liste automatiquement** tous les `.json` du dossier
-[`quizzes/`](./quizzes) (aucun ajout manuel). **Coche** les quiz que tu veux enchaîner, puis
-**« ✅ Composer le parcours »** : leurs thèmes sont mis bout à bout pour former une session
-de la longueur que tu veux (par ex. 50 à 100 questions, de catégories et modes variés). Le total de
-questions cochées s'affiche en direct.
+**La bibliothèque _est_ l'écran Jouer.** Il n'y a pas de quiz par défaut : à l'ouverture, l'app
+**liste automatiquement** tous les `.json` du dossier [`quizzes/`](./quizzes) (aucun ajout manuel),
+avec leur nombre de thèmes, de questions et leurs modes. **Un clic choisit le quiz**, la carte
+bascule sur son détail, et « ↩︎ Changer de quiz » ramène à la liste.
+
+Pas besoin de composer quoi que ce soit en amont : si le quiz a plusieurs thèmes, tu choisis
+lesquels jouer et dans quel ordre **sur le plateau de thèmes, en cours de partie**. Pour bâtir une
+soirée à partir de plusieurs sources, assemble tes thèmes une bonne fois dans le **🛠️ Créateur**.
+
+Si le dossier est vide ou que tu es en `file://` (sans serveur), la liste est vide : utilise
+**📂 Charger un .json**, l'**URL**, ou **🎲 Essayer l'exemple** (un petit quiz de démo intégré au
+code, pour voir à quoi ça ressemble).
 
 - Pour ajouter un quiz : dépose son `.json` dans `quizzes/` — il apparaît au prochain scan.
+- 🗑️ **retire un quiz de la liste** sans rien effacer : le `.json` reste dans le dossier, seul
+  l'affichage change. Un bandeau « 🙈 N quiz retirés · Tout réafficher » permet de revenir en
+  arrière. Pour supprimer un quiz pour de bon, efface le fichier à la main.
 - Fallback : si le serveur ne liste pas les dossiers, l'app lit `quizzes/index.json` (liste de
   fichiers). En double-clic (`file://`), utilise plutôt « Charger un JSON » ou l'URL.
 - **URL** — dans la bibliothèque, « Charger un seul fichier depuis une URL » (lien « raw » ; CORS requis).

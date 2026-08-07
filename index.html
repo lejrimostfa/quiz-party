@@ -126,6 +126,12 @@
   .theme-tile .tt-title{font-weight:800;font-size:19px;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
   .theme-tile .tt-meta{color:var(--muted2);font-size:14px;margin-top:2px;}
   .theme-tile .tt-mode{flex:0 0 auto;color:#fff;font-weight:800;font-size:13px;padding:6px 14px;border-radius:999px;white-space:nowrap;}
+  /* résumé du contenu : types de questions (avec compte) puis médias, ces derniers en accent */
+  .tt-content{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px;}
+  .tc{display:inline-flex;align-items:center;gap:3px;font-size:11px;color:var(--muted2);background:rgba(255,255,255,.06);
+    border:1px solid rgba(255,255,255,.1);border-radius:8px;padding:2px 7px;line-height:1.6;}
+  .tc b{color:#fff;font-weight:800;}
+  .tc-m{color:var(--accent);border-color:rgba(52,231,240,.4);background:rgba(52,231,240,.12);font-size:12px;}
   .theme-tile.done{opacity:.5;pointer-events:none;}
   .theme-tile .tt-check{flex:0 0 auto;width:34px;height:34px;border-radius:50%;background:var(--good);color:var(--ink-on);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;}
 
@@ -160,6 +166,29 @@
   .ytwrap.audio.on .yt-eq span:nth-child(3){animation-delay:.3s;}
   .ytwrap.audio.on .yt-eq span:nth-child(4){animation-delay:.45s;}
   @keyframes eqbar{0%,100%{height:25%}50%{height:95%}}
+  /* le lecteur a répondu « je ne peux pas jouer » : on le dit, au lieu de faire semblant */
+  .ytwrap .yt-err{display:none;flex-direction:column;align-items:center;gap:10px;padding:0 20px;text-align:center;}
+  .ytwrap.ko .yt-err{display:flex;}
+  .ytwrap.ko .yt-ic,.ytwrap.ko .yt-btn,.ytwrap.ko .yt-eq,.ytwrap.ko .yt-unmute{display:none;}
+  .ytwrap.ko.soft .yt-btn{display:block;}   /* échec passager : on laisse réessayer */
+  .ytwrap.ko .yt-shield{background:linear-gradient(135deg,#4a2740,#221a35);}
+  .ytwrap .yt-err-t{font-size:15px;font-weight:800;line-height:1.35;}
+  .ytwrap .yt-err-s{font-size:12.5px;font-weight:600;color:rgba(255,255,255,.7);}
+  .ytwrap .yt-out{background:rgba(0,0,0,.55);color:#fff;border-radius:30px;padding:9px 18px;font-size:14px;font-weight:800;text-decoration:none;}
+  /* le lecteur tourne mais le navigateur l'a forcé en muet : un clic de plus le débloque */
+  .ytwrap .yt-unmute{display:none;background:var(--t4);color:#20130a;padding:9px 18px;font-size:14px;border-radius:30px;}
+  .ytwrap.muted .yt-unmute{display:block;}
+  .ytwrap.muted .yt-eq span{animation:none!important;opacity:.35;}
+  /* barre sous le lecteur : on zappe où on veut dans l'extrait, et la sortie YouTube reste
+     toujours dispo (vidéo non intégrable, son bloqué, ou juste envie d'écouter plus loin). */
+  .ytbar{display:flex;align-items:center;gap:10px;margin-top:8px;padding:8px 12px;flex-wrap:wrap;
+    background:rgba(255,255,255,.05);border:1px solid var(--glass-border);border-radius:12px;}
+  .ytbar .ytt{flex:0 0 auto;font-size:12px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums;}
+  .ytbar .ytseek{flex:1 1 120px;min-width:90px;height:22px;accent-color:var(--accent);cursor:pointer;}
+  .ytbar .ytseek:disabled{opacity:.35;cursor:default;}
+  .ytbar .ytout{flex:0 0 auto;font-size:12px;font-weight:800;text-decoration:none;color:var(--accent);
+    background:rgba(52,231,240,.1);border:1px solid rgba(52,231,240,.32);border-radius:9px;padding:6px 10px;white-space:nowrap;}
+  .ytbar .ytout:hover{background:rgba(52,231,240,.2);}
   .qlink{display:inline-block;margin-top:8px;background:rgba(255,255,255,.06);border:1px solid var(--glass-border);color:#fff;padding:10px 16px;border-radius:12px;font-weight:700;text-decoration:none;}
 
   .qinteract{display:grid;gap:8px;margin:12px 0;}
@@ -280,11 +309,13 @@
   .opt-row{display:flex;gap:8px;align-items:center;margin-bottom:6px;}
   .opt-row input[type=radio],.opt-row input[type=checkbox]{width:22px;height:22px;flex:0 0 auto;accent-color:var(--accent);}
   .gal-item{display:flex;gap:10px;align-items:center;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:14px;margin-bottom:8px;cursor:pointer;color:var(--txt);}
-  .gal-item:hover{border-color:rgba(52,231,240,.5);}
+  /* la liste vit dans l'écran Jouer : on la borne pour ne pas repousser les équipes */
+  #libList{max-height:min(46vh,360px);overflow-y:auto;}
+  /* survol = la ligne s'allume et le chevron avance : un clic charge le quiz */
+  .gal-item:hover{border-color:rgba(52,231,240,.5);background:linear-gradient(120deg,rgba(52,231,240,.12),rgba(168,85,247,.08));}
   .gal-item b{color:#fff;}
-  /* item bibliothèque coché = fond dégradé translucide + bordure cyan */
-  .gal-item:has(input:checked){background:linear-gradient(120deg,rgba(52,231,240,.14),rgba(168,85,247,.1));border-color:rgba(52,231,240,.4);}
-  .gal-item input[type=checkbox]{accent-color:var(--accent);}
+  .gal-item .gal-go{flex:0 0 auto;color:var(--accent);font-size:18px;font-weight:800;opacity:.45;transition:opacity .15s,transform .15s;}
+  .gal-item:hover .gal-go{opacity:1;transform:translateX(3px);}
   /* créateur : navigation par profondeur */
   .crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-bottom:12px;}
   .crumb{background:rgba(255,255,255,.06);border:1px solid var(--glass-border);color:#cfc9e6;padding:8px 12px;border-radius:10px;font-size:13px;font-weight:700;max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
@@ -349,11 +380,35 @@
   </div>
 
   <div class="card">
-    <h2>🎲 Le quiz</h2>
-    <div id="themeInfo" class="sub"></div>
-    <div class="row2" style="margin-top:12px">
-      <button class="ghost" onclick="openGallery()">📚 Bibliothèque</button>
-      <button class="ghost" onclick="showImport()">📥 Charger un JSON</button>
+    <h2 id="quizCardTitle">🎲 Choisis ton quiz</h2>
+
+    <!-- État 1 — la bibliothèque, directement ici : un clic choisit. -->
+    <div id="quizPicker">
+      <p class="sub" style="margin:0 0 10px">Tes <code>.json</code> déposés dans le dossier ci-dessous apparaissent automatiquement (mode serveur requis).</p>
+      <div class="row2" style="margin-bottom:8px">
+        <input class="fld" id="libFolder" value="quizzes/" placeholder="quizzes/">
+        <button class="ghost" style="margin:0" onclick="scanLibrary()">🔄 Scanner</button>
+      </div>
+      <div id="libList"></div>
+      <div id="libDirInfo"></div>
+      <div id="galMsg" class="msg"></div>
+      <div class="row2" style="margin-top:10px">
+        <button class="ghost" style="margin:0" onclick="showImport()">📂 Charger un .json</button>
+        <button class="ghost" style="margin:0" onclick="useSample()">🎲 Essayer l'exemple</button>
+      </div>
+      <details>
+        <summary>Charger depuis une URL</summary>
+        <div class="row2" style="margin-top:8px">
+          <input class="fld" id="galUrl" placeholder="https://.../quiz.json">
+          <button class="ghost" style="margin:0" onclick="loadFromUrl()">Charger</button>
+        </div>
+      </details>
+    </div>
+
+    <!-- État 2 — le quiz retenu. -->
+    <div id="quizChosen" class="hidden">
+      <div id="themeInfo" class="sub"></div>
+      <button class="ghost" style="margin-top:12px" onclick="unpickQuiz()">↩︎ Changer de quiz</button>
     </div>
   </div>
 
@@ -537,30 +592,6 @@
   </div>
 </div>
 
-<!-- ================= GALLERY / LIBRARY MODAL ================= -->
-<div id="galleryOverlay" class="overlay hidden">
-  <div class="modal">
-    <h2>📚 Bibliothèque</h2>
-    <p class="sub">Coche les quiz à enchaîner dans le parcours. Dépose tes <code>.json</code> dans le dossier ci-dessous — ils apparaissent automatiquement (mode serveur requis).</p>
-    <div class="row2" style="margin-bottom:8px">
-      <input class="fld" id="libFolder" value="quizzes/" placeholder="quizzes/">
-      <button class="ghost" style="margin:0" onclick="scanLibrary()">🔄 Scanner</button>
-    </div>
-    <div id="libList"></div>
-    <div id="libTotal" class="sub" style="margin-top:6px"></div>
-    <div id="galMsg" class="msg"></div>
-    <button class="cta" style="margin-top:10px;box-shadow:none" onclick="composeParcours()">✅ Composer le parcours</button>
-    <details>
-      <summary>Charger un seul fichier depuis une URL</summary>
-      <div class="row2" style="margin-top:8px">
-        <input class="fld" id="galUrl" placeholder="https://.../quiz.json">
-        <button class="ghost" style="margin:0" onclick="loadFromUrl()">Charger</button>
-      </div>
-    </details>
-    <button class="ghost" style="margin-top:8px" onclick="closeGallery()">Fermer</button>
-  </div>
-</div>
-
 <!-- ================= QUESTION EDIT MODAL ================= -->
 <div id="qedOverlay" class="overlay hidden">
   <div class="modal">
@@ -728,7 +759,7 @@ function eliminatedFor(q){
 /* =====================================================================
    2. STATE + PERSISTANCE
    ===================================================================== */
-let quiz=normalizeQuiz(SAMPLE);
+let quiz=null;      // null = aucun quiz choisi → l'écran Jouer affiche la bibliothèque
 let teams=[{name:"Équipe 1",score:0},{name:"Équipe 2",score:0}];
 let current=null;   // question ouverte : {ti,qi,revealed,buzz,rung} — tout le reste est dérivé (cf. section 1b)
 let prog=null;      // progression : {ti,qzi,order,pos,played}
@@ -756,6 +787,26 @@ function mediaNeeds(q){
   return needs;
 }
 function themeQuestions(th){return th.questions?th.questions.length:0;}
+// Résumé du contenu d'un thème : types de questions (avec leur compte) + médias présents.
+// Sert au plateau de thèmes ET à l'aperçu de l'écran Jouer — une seule source.
+function themeContent(th){
+  const qs=th.questions||[];
+  if(!qs.length)return {html:"",title:""};
+  const byType={};
+  qs.forEach(q=>{const t=TYPE_META[q.type]?q.type:"reveal";byType[t]=(byType[t]||0)+1;});
+  const types=Object.keys(byType).sort((a,b)=>byType[b]-byType[a]);
+  const media=[];
+  // On suit isAudioQ() — la même règle que mediaHTML() : une vidéo annoncée 🎧/🔊/🎵/🎶
+  // est jouée son seul (blind test), elle doit compter comme audio, pas comme vidéo.
+  if(qs.some(hasImage))media.push(["🖼️","images"]);
+  if(qs.some(isAudioQ))media.push(["🔊","audio"]);
+  if(qs.some(q=>hasVideo(q)&&!isAudioQ(q)))media.push(["🎬","vidéo"]);
+  return {
+    html:types.map(t=>'<span class="tc">'+TYPE_META[t].icon+'<b>'+byType[t]+'</b></span>').join("")
+        +media.map(m=>'<span class="tc tc-m">'+m[0]+'</span>').join(""),
+    title:types.map(t=>byType[t]+" × "+TYPE_META[t].label).join(" · ")+(media.length?" · "+media.map(m=>m[1]).join(", "):"")
+  };
+}
 function totalQuestions(q){return (q.themes||[]).reduce((n,th)=>n+themeQuestions(th),0);}
 
 // Normalise + migre vers v6 : Quiz → Thèmes (un thème porte son mode + ses questions) → Questions.
@@ -851,14 +902,23 @@ function applyQuiz(data,opt){
 /* =====================================================================
    5. ÉQUIPES + APERÇU QUIZ (écran Jouer)
    ===================================================================== */
+// La carte « Le quiz » a deux états : la bibliothèque (rien de choisi) ou le quiz retenu.
 function renderThemeInfo(){
   const c=document.getElementById("themeInfo");if(!c)return;
+  const has=!!quiz, picker=document.getElementById("quizPicker"), chosen=document.getElementById("quizChosen");
+  if(picker)picker.classList.toggle("hidden",has);
+  if(chosen)chosen.classList.toggle("hidden",!has);
+  const t=document.getElementById("quizCardTitle");
+  if(t)t.textContent=has?"🎲 Le quiz":"🎲 Choisis ton quiz";
+  if(!has){c.innerHTML="";return;}
   let html="<b style='font-size:17px;color:var(--ink)'>"+esc(quiz.titre)+"</b><br>"+
     quiz.themes.length+" thèmes · "+totalQuestions(quiz)+" questions";
   html+="<div style='margin-top:8px'>";
   quiz.themes.forEach(th=>{
+    const c=themeContent(th);
     html+="<div class='qz-info'><div class='emo'>📗</div><div class='info'><b>"+esc(th.titre)+"</b><span class='badge mode'>"+MODE_META[th.mode].icon+" "+MODE_META[th.mode].label+"</span>"+
-      "<div class='sub'>"+themeQuestions(th)+" questions"+(th.chrono?" · ⏱️ "+th.chrono+"s":"")+"</div></div></div>";
+      "<div class='sub'>"+themeQuestions(th)+" questions"+(th.chrono?" · ⏱️ "+th.chrono+"s":"")+"</div>"+
+      (c.html?"<span class='tt-content' title='"+esc(c.title)+"'>"+c.html+"</span>":"")+"</div></div>";
   });
   html+="</div>";
   c.innerHTML=html;
@@ -881,27 +941,110 @@ function removeTeam(i){teams.splice(i,1);renderTeams();}
    ===================================================================== */
 function safeUrl(u){u=String(u||"").trim();if(/^(https?:|data:|blob:)/i.test(u))return u;if(/^[\w.\-/]+$/.test(u))return u;return "";}
 function isAudioQ(q){const t=q.question||"";return ["🎧","🔊","🎵","🎶"].some(e=>t.includes(e))||!!q.son;}
+/* ---------------------------------------------------------------------
+   Bus de messages YouTube.
+   L'iframe (enablejsapi=1) ne parle qu'après un handshake « listening », et
+   renvoie l'id qu'on lui a donné. Un seul écouteur global route donc chaque
+   message vers le .ytwrap concerné. Sans ça l'UI ne savait rien du lecteur :
+   elle affichait « Pause » + l'égaliseur même quand YouTube refusait de jouer.
+   --------------------------------------------------------------------- */
+const YT_BUS=new Map();   // id du lecteur → callback du .ytwrap
+let ytSeq=0;
+function ytBusStart(){
+  if(ytBusStart.on)return;ytBusStart.on=true;
+  window.addEventListener("message",e=>{
+    if(String(e.origin).indexOf("youtube.com")<0)return;
+    let d=e.data;if(typeof d==="string"){try{d=JSON.parse(d);}catch(_){return;}}
+    if(!d||d.id==null)return;
+    const fn=YT_BUS.get(String(d.id));if(fn)fn(d);
+  });
+}
+// Codes d'erreur du lecteur embarqué → message lisible par le MJ.
+const YT_ERR={2:"Lien YouTube invalide",5:"Lecteur HTML5 indisponible",100:"Vidéo supprimée ou privée",
+  101:"Le propriétaire interdit la lecture hors de YouTube",150:"Le propriétaire interdit la lecture hors de YouTube"};
+function fmtTime(s){s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+":"+String(s%60).padStart(2,"0");}
 // Lecteur YouTube « anti-spoiler » : masque le titre (et la vidéo si c'est une question audio). Contrôlé par postMessage.
 function initYtPlayers(root){
+  ytBusStart();
   (root||document).querySelectorAll(".ytwrap").forEach(w=>{
     if(w.__yt)return;w.__yt=true;
     const iframe=w.querySelector("iframe"),shield=w.querySelector(".yt-shield"),catcher=w.querySelector(".yt-catch"),btn=w.querySelector(".yt-btn"),mini=w.querySelector(".yt-mini"),audio=w.dataset.audio==="1";
+    const errBox=w.querySelector(".yt-err"),unmuteBtn=w.querySelector(".yt-unmute");
+    const box=w.closest(".ytbox")||w.parentNode;
+    const seek=box.querySelector(".ytseek"),curEl=box.querySelector(".ytcur"),durEl=box.querySelector(".ytdur");
     const base=iframe.getAttribute("src");   // src sans autoplay
-    let playing=false,started=false;
-    const cmd=f=>{try{iframe.contentWindow.postMessage(JSON.stringify({event:"command",func:f,args:[]}),"*");}catch(e){}};
+    const vid=w.dataset.vid||"",start=w.dataset.start||"";
+    const pid="yt"+(++ytSeq);
+    let playing=false,started=false,live=false,stallT=null,helloT=null;
+    let dur=0,scrubbing=false,pendingSeek=null;
+    const cmd=(f,a)=>{try{iframe.contentWindow.postMessage(JSON.stringify({event:"command",func:f,args:a||[]}),"*");}catch(e){}};
     const showShield=s=>{shield.style.display=s?"flex":"none";};
+    // Handshake : on le répète jusqu'à la première réponse (l'iframe peut encore charger).
+    const hello=()=>{
+      clearInterval(helloT);let n=0;
+      helloT=setInterval(()=>{
+        try{iframe.contentWindow.postMessage(JSON.stringify({event:"listening",id:pid,channel:"widget"}),"*");}catch(e){}
+        if(++n>25)clearInterval(helloT);
+      },400);
+    };
+    // Le lecteur ne joue pas : on l'annonce et on offre la sortie de secours.
+    // soft = échec peut-être passager (réseau lent) → le bouton reste, on peut réessayer.
+    const fail=(kind,msg,sub,soft)=>{
+      clearTimeout(stallT);if(!soft)clearInterval(helloT);
+      playing=false;w.classList.remove("on","muted");w.classList.add("ko");w.classList.toggle("soft",!!soft);showShield(true);
+      errBox.innerHTML='<div class="yt-err-t">🚫 '+esc(msg)+'</div>'+(sub?'<div class="yt-err-s">'+esc(sub)+'</div>':'')+
+        (vid?'<a class="yt-out" href="https://www.youtube.com/watch?v='+esc(vid)+(start?"&t="+esc(start):"")+'" target="_blank" rel="noopener">▶️ Ouvrir sur YouTube</a>':'');
+      w.dispatchEvent(new CustomEvent(kind,{bubbles:true,detail:{video:vid,reason:msg}}));
+    };
+    // Seul endroit qui confirme « ça joue vraiment » : l'état 1 renvoyé par YouTube.
+    const onLive=()=>{
+      if(live)return;live=true;clearTimeout(stallT);
+      if(pendingSeek!=null){cmd("seekTo",[pendingSeek,true]);pendingSeek=null;}   // zapping demandé avant le play
+      w.dispatchEvent(new CustomEvent("ytPlaying",{bubbles:true,detail:{video:vid}}));
+    };
+    // La barre suit le lecteur ; pendant un glissé c'est l'inverse, on ne l'écrase pas.
+    const setDur=s=>{if(!(s>0)||Math.abs(s-dur)<1)return;dur=s;seek.max=Math.floor(s);seek.disabled=false;durEl.textContent=fmtTime(s);};
+    const setCur=s=>{if(scrubbing||!(s>=0))return;curEl.textContent=fmtTime(s);seek.value=Math.floor(s);};
+    YT_BUS.set(pid,d=>{
+      clearInterval(helloT);
+      const i=d.info;
+      if(d.event==="onError"){fail("ytBlocked",YT_ERR[d.info]||("Lecture impossible (code "+d.info+")"),"Remplace la vidéo dans le quiz.");return;}
+      if(d.event==="onStateChange"&&d.info===1)onLive();
+      if(i&&i.playerState===1)onLive();
+      if(i&&i.duration)setDur(i.duration);
+      if(i&&i.currentTime!==undefined)setCur(i.currentTime);
+      if(i&&(i.muted===true||i.volume===0)&&playing){w.classList.add("muted");}
+      else if(i&&i.muted===false&&i.volume>0)w.classList.remove("muted");
+    });
+    // Zapper : avant le premier play on mémorise (le voile anti-spoil ne doit pas sauter),
+    // après on envoie directement seekTo au lecteur.
+    seek.oninput=()=>{scrubbing=true;curEl.textContent=fmtTime(+seek.value);};
+    const doSeek=()=>{
+      const t=+seek.value;scrubbing=false;
+      if(live)cmd("seekTo",[t,true]);else pendingSeek=t;
+    };
+    seek.onchange=doSeek;
+    seek.onpointerup=doSeek;
     // audio → le cache reste (vidéo jamais montrée) ; vidéo → on révèle l'image, le bandeau titre reste couvert par .yt-strip.
     const play=()=>{
+      if(w.classList.contains("ko")&&!w.classList.contains("soft"))return;   // erreur définitive : rejouer n'y changera rien
+      w.classList.remove("ko","soft");errBox.innerHTML="";
       playing=true;btn.textContent="⏸️ Pause";w.classList.add("on");
-      if(!started){started=true;iframe.src=base+"&autoplay=1";}   // 1re lecture : recharge l'iframe AVEC autoplay dans le geste → son garanti à chaque question
-      else cmd("playVideo");
+      if(!started){started=true;iframe.onload=hello;iframe.src=base+"&autoplay=1";}   // 1re lecture : recharge l'iframe AVEC autoplay dans le geste → son garanti à chaque question
+      else{cmd("playVideo");hello();}
       if(!audio)showShield(false);
+      // Aucun état « en lecture » au bout de 8 s → le navigateur ou YouTube a bloqué.
+      clearTimeout(stallT);
+      if(!live)stallT=setTimeout(()=>{if(!live)fail("ytStalled","Le son n'a pas démarré","Autoplay bloqué par le navigateur, ou vidéo indisponible.",true);},8000);
     };
-    const pause=()=>{playing=false;cmd("pauseVideo");showShield(true);btn.textContent=(audio?"▶️ Écouter":"▶️ Regarder");w.classList.remove("on");};
+    const pause=()=>{playing=false;clearTimeout(stallT);cmd("pauseVideo");showShield(true);btn.textContent=(audio?"▶️ Écouter":"▶️ Regarder");w.classList.remove("on");};
     const toggle=()=>{playing?pause():play();};
     btn.onclick=e=>{e.stopPropagation();toggle();};
     if(mini)mini.onclick=e=>{e.stopPropagation();pause();};
+    // Le geste utilisateur du clic est ce qui autorise YouTube à sortir du muet forcé.
+    if(unmuteBtn)unmuteBtn.onclick=e=>{e.stopPropagation();cmd("unMute");cmd("setVolume",[100]);cmd("playVideo");w.classList.remove("muted");};
     catcher.onclick=toggle;   // clic sur la vidéo = play/pause (bloque toute interaction directe avec YouTube → pas de titre au survol)
+    hello();   // on écoute dès l'ouverture : une vidéo non intégrable se signale avant même le clic
   });
 }
 function ytId(u){u=String(u||"").trim();if(/^[\w-]{11}$/.test(u))return u;const m=u.match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([\w-]{11})/);return m?m[1]:"";}
@@ -916,14 +1059,23 @@ function mediaHTML(q){
     if(q.ytStart)p+="&start="+parseInt(q.ytStart);
     if(q.ytEnd)p+="&end="+parseInt(q.ytEnd);
     const src="https://www.youtube.com/embed/"+id+"?"+p;
-    h+='<div class="ytwrap'+(audio?" audio":"")+'" data-audio="'+(audio?1:0)+'">'
+    const st=q.ytStart?parseInt(q.ytStart):"";
+    h+='<div class="ytbox">'
+      +'<div class="ytwrap'+(audio?" audio":"")+'" data-audio="'+(audio?1:0)+'" data-vid="'+esc(id)+'" data-start="'+esc(st)+'">'
       +'<iframe src="'+esc(src)+'" allow="autoplay; encrypted-media" frameborder="0"></iframe>'
       +'<div class="yt-catch"></div><div class="yt-strip"></div>'
       +'<button class="yt-mini" type="button" title="Pause">⏸️</button>'
       +'<div class="yt-shield"><div class="yt-ic">'+(audio?"🎧":"🎬")+'</div>'
       +'<div class="yt-eq"><span></span><span></span><span></span><span></span></div>'
-      +'<button class="yt-btn" type="button">▶️ '+(audio?"Écouter":"Regarder")+'</button></div>'
-      +'</div>';
+      +'<button class="yt-btn" type="button">▶️ '+(audio?"Écouter":"Regarder")+'</button>'
+      +'<button class="yt-unmute" type="button">🔊 Activer le son</button>'
+      +'<div class="yt-err"></div></div>'
+      +'</div>'
+      +'<div class="ytbar"><span class="ytt ytcur">0:00</span>'
+      +'<input class="ytseek" type="range" min="0" max="100" value="0" step="1" disabled aria-label="Position dans l\'extrait">'
+      +'<span class="ytt ytdur">--:--</span>'
+      +'<a class="ytout" href="https://www.youtube.com/watch?v='+esc(id)+(st?"&t="+st:"")+'" target="_blank" rel="noopener">↗ YouTube</a>'
+      +'</div></div>';
   }}
   const li=safeUrl(q.lien);    if(q.lien&&li)h+='<a class="qlink" href="'+esc(li)+'" target="_blank" rel="noopener">🔗 Ouvrir le lien</a>';
   return h;
@@ -938,6 +1090,7 @@ function orderFor(ti){const th=quiz.themes[ti],qs=th.questions;const idx=qs.map(
   if(th.surprise)return idx;   // surprise : ordre d'origine, pas de tri facile→difficile (ne trahit pas la difficulté)
   return idx.sort((a,b)=>(qs[a].difficulte||1)-(qs[b].difficulte||1));}
 function startPlay(){
+  if(!quiz){alert("Choisis d'abord un quiz dans la bibliothèque.");return;}
   if(!totalQuestions(quiz)){alert("Ce quiz n'a aucune question.");return;}
   teams.forEach(t=>t.score=0);activeTeam=0;chronoOverride=null;
   prog={ti:null,done:[]};show("game");
@@ -964,8 +1117,10 @@ function showThemeBoard(){
     if(!th.questions.length)return;
     const done=prog.done.includes(i),m=MODE_META[th.mode]||MODE_META.tour;
     const b=document.createElement("button");b.className="theme-tile"+(done?" done":"");b.type="button";
+    const c=themeContent(th);
     b.innerHTML='<span class="tt-emo">📗</span><span class="tt-main"><span class="tt-title">'+esc(th.titre||"Thème")+'</span>'+
-      '<span class="tt-meta">'+themeQuestions(th)+' questions'+(th.chrono?" · ⏱️ "+th.chrono+"s":"")+'</span></span>'+
+      '<span class="tt-meta">'+themeQuestions(th)+' questions'+(th.chrono?" · ⏱️ "+th.chrono+"s":"")+'</span>'+
+      (c.html?'<span class="tt-content" title="'+esc(c.title)+'">'+c.html+'</span>':'')+'</span>'+
       (done?'<span class="tt-check">✓</span>':'<span class="tt-mode" style="background:'+m.color+'">'+m.icon+" "+m.label+'</span>');
     if(!done)b.onclick=()=>pickTheme(i);
     grid.appendChild(b);
@@ -1181,7 +1336,7 @@ document.addEventListener("keydown",e=>{
   if(n>=1&&n<=teams.length){current.buzz=n-1;clearTimer();renderModeBadge(teams[n-1].name+" a buzzé en premier ! · "+rungTag());}
 });
 // Échap ferme le modal ouvert (le plus au-dessus), via sa vraie fonction de fermeture (nettoyage inclus).
-const OVERLAY_CLOSE={importOverlay:hideImport,txtOverlay:closeTextImport,aiOverlay:closeAI,galleryOverlay:closeGallery,qedOverlay:closeQed};
+const OVERLAY_CLOSE={importOverlay:hideImport,txtOverlay:closeTextImport,aiOverlay:closeAI,qedOverlay:closeQed};
 document.addEventListener("keydown",e=>{
   if(e.key!=="Escape"&&e.key!=="Esc")return;
   const open=[...document.querySelectorAll(".overlay:not(.hidden)")];
@@ -1363,7 +1518,7 @@ function czDirty(){return edQuiz.themes.length>0 && edSnap()!==edSaved;}
 function readDraft(){try{return JSON.parse(localStorage.getItem("qp_draft"));}catch(e){return null;}}
 function openCreator(){
   const draft=readDraft();
-  edQuiz=(draft&&draft.themes)?draft:clone(quiz);czNav={level:"quiz"};
+  edQuiz=(draft&&draft.themes)?draft:(quiz?clone(quiz):{titre:"",themes:[]});czNav={level:"quiz"};
   czMarkSaved();
   document.getElementById("czTitle").value=edQuiz.titre||"";
   document.getElementById("czMsg").textContent=(draft&&draft.themes)?"💾 Brouillon enregistré restauré.":"";
@@ -1662,7 +1817,11 @@ async function czWriteFileIfLinked(){
 }
 // compat : d'anciens boutons pointaient sur czSave()
 function czSave(){czSaveToLibrary();}
-function czExport(){const err=validateCz();if(err){czErr(err);return;}const blob=new Blob([JSON.stringify(cleanQuiz(),null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download=(edQuiz.titre.replace(/[^a-z0-9]/gi,"_")||"quiz")+".json";a.click();URL.revokeObjectURL(url);czMarkSaved();czOk("📤 Quiz exporté !");}
+function downloadBlob(text,filename){
+  const url=URL.createObjectURL(new Blob([text],{type:"application/json"}));
+  const a=document.createElement("a");a.href=url;a.download=filename;a.click();URL.revokeObjectURL(url);
+}
+function czExport(){const err=validateCz();if(err){czErr(err);return;}downloadBlob(JSON.stringify(cleanQuiz(),null,2),(edQuiz.titre.replace(/[^a-z0-9]/gi,"_")||"quiz")+".json");czMarkSaved();czOk("📤 Quiz exporté !");}
 function czReset(){if(confirm("Vider le créateur et supprimer le brouillon enregistré ?")){edQuiz={titre:"",themes:[]};try{localStorage.removeItem("qp_draft");}catch(e){}czMarkSaved();document.getElementById("czTitle").value="";renderCreator();}}
 function czErr(m){const e=document.getElementById("czMsg");e.className="msg err";e.textContent="❌ "+m;}
 function czOk(m){const e=document.getElementById("czMsg");e.className="msg ok";e.textContent=m;}
@@ -1693,13 +1852,22 @@ function openAI(){
 }
 function closeAI(){document.getElementById("aiOverlay").classList.add("hidden");}
 function vId(id){return (document.getElementById(id).value||"").trim();}
+// Barème expliqué à l'IA — DÉRIVÉ de RUNGS / DIFF_BONUS (section 1b) : le jour où le barème
+// bouge, les prompts suivent tout seuls. Sert au générateur ET à l'import texte.
+function baremeLine(){
+  const r=k=>RUNGS[k].icon+" "+RUNGS[k].label+" "+RUNGS[k].v+" pts ("+RUNGS[k].hint+")";
+  return "Barème du jeu : les points viennent du mode de réponse annoncé par l'équipe — "+
+    [r("cash"),r("carre"),r("double")].join(" / ")+" — et la difficulté n'ajoute qu'une prime ("+
+    [1,2,3,4].map(d=>DIFF_LABEL[d]+" +"+DIFF_BONUS[d]).join(", ")+"). "+
+    'Conséquence : une question "choix" doit TOUJOURS proposer exactement 4 options — avec 3 elle perd le palier Duo, avec 2 elle ne vaut plus que '+RUNGS.double.v+" pts.";
+}
 // Schéma JSON — ciblé sur le type choisi (mixte = tous). Ne contient AUCUNE consigne de variété
 // qui contredirait un type imposé (c'est ce qui faisait dériver la génération vers un mélange).
 function schemaBlock(type){
   const S={
     reveal:'- reveal : {"type":"reveal","difficulte":1-4,"question":"…","reponse":"…","explication":"…"}',
     choix:'- choix : {"type":"choix","difficulte":1-4,"question":"…","options":["a","b","c","d"],"correct":<index 0-based>,"explication":"…"} — EXACTEMENT 4 options, sinon la question perd le palier Duo.',
-    multi:'- multi : {"type":"multi","difficulte":1-4,"question":"…","options":[…],"correct":[<indices 0-based>],"explication":"…"}',
+    multi:'- multi : {"type":"multi","difficulte":1-4,"question":"…","options":[…],"correct":[<indices 0-based>],"explication":"…"} — 4 à 6 options dont au moins 2 bonnes (en dessous, le palier Carré devient un cadeau).',
     vraifaux:'- vraifaux : {"type":"vraifaux","difficulte":1-4,"question":"<affirmation>","correct":true|false,"explication":"…"}',
     texte:'- texte : {"type":"texte","difficulte":1-4,"question":"…","reponse":"…","alt":["variantes"],"explication":"…"}',
     estimation:'- estimation : {"type":"estimation","difficulte":1-4,"question":"…","valeur":<nombre>,"unite":"…","tolerance":<nombre optionnel>,"explication":"…"}'
@@ -1714,6 +1882,7 @@ function schemaBlock(type){
     lines.push("Schéma EXACT de la question à produire (n'utilise que ce schéma) :");
     lines.push(S[key]);
   }
+  lines.push('Clé optionnelle "indice" : un coup de pouce qui resserre le champ SANS livrer la réponse (l\'hôte l\'affiche à la demande via 💡). Mets-en un sur les questions de difficulté 3-4.');
   lines.push("N'invente AUCUNE URL de média.");
   if(type==="mixte"||type==="reveal"||type==="image"){
     lines.push('Ajoute une clé optionnelle "imageQuery" à chaque question qui gagnerait à être illustrée : un terme de recherche COURT et CONCRET (lieu, personne, monument, animal, œuvre, objet) correspondant à la réponse — ex. "Tour Eiffel", "Léonard de Vinci", "girafe". Omets "imageQuery" pour les questions abstraites (dates, nombres, notions).');
@@ -1734,7 +1903,9 @@ function buildAIPrompt(){
     son:'Toutes les questions en BLIND TEST AUDIO : type "reveal". Le champ "question" = une consigne d\'écoute neutre (ex : "🎧 Quel est ce morceau ?", "🎧 De quel film vient cette musique ?", "🎧 Quelle est cette réplique culte ?"). Donne "reponse" et "explication". Ajoute la clé "youtube":"" (vide — l\'hôte collera le lien). N\'invente AUCUNE URL.',
     video:'Toutes les questions en DEVINETTE VIDÉO : type "reveal". Le champ "question" = une consigne neutre (ex : "🎬 De quel film vient cet extrait ?", "🎬 Quel est ce clip ?"). Donne "reponse" et "explication". Ajoute la clé "youtube":"" (vide — l\'hôte collera le lien). N\'invente AUCUNE URL.'
   };
-  const typeInstr=type==="mixte"?"Varie les types (choix, vrai/faux, réponse libre, rébus emoji). Pour les rébus emoji : 2 à 4 emojis ICONIQUES et DIRECTS de la réponse (ex. \"Aladdin\" → 🧞🪔), JAMAIS d'association phonétique ou géographique tirée par les cheveux."
+  // mixte : la variété est pondérée par le barème — le vrai/faux ne donne accès qu'au palier Duo,
+  // il ne doit donc pas dominer un thème sous peine de le rendre peu rémunérateur.
+  const typeInstr=type==="mixte"?"Varie les types en respectant ce dosage : MAJORITÉ de \"choix\" (4 options) et de \"reveal\" (réponse libre — le seul qui ouvre le Cash plein), et le \"vraifaux\" reste MINORITAIRE (1 question sur 6 au maximum) car il ne vaut que le palier Duo. Pour les rébus emoji : 2 à 4 emojis ICONIQUES et DIRECTS de la réponse (ex. \"Aladdin\" → 🧞🪔), JAMAIS d'association phonétique ou géographique tirée par les cheveux."
     :(SPECIAL_INSTR[type]||('Toutes les questions de type "'+type+'" ('+(TYPE_META[type]?TYPE_META[type].label:type)+")."))
       +" IMPÉRATIF : 100% des questions de CE type, AUCUNE question d'un autre type.";
   const diffInstr=diff==="mixte"
@@ -1745,7 +1916,7 @@ function buildAIPrompt(){
   const avoid=aiAvoidBlock();
   return ["Tu génères UN questionnaire de quiz. Réponds UNIQUEMENT avec un objet JSON valide, sans texte ni balises autour.",
 "Sujet : "+sujet+". Langue : "+lang+". Produis EXACTEMENT "+nQ+" questions (ni plus, ni moins).",typeInstr,diffInstr,schemaBlock(type),
-"Barème du jeu : les points viennent du mode de réponse (Cash 10 sans propositions / Carré 5 avec les 4 propositions / Duo 3 avec 2 propositions), la difficulté n'ajoute qu'une petite prime. Une question \"choix\" doit donc TOUJOURS proposer exactement 4 options.",avoid,
+baremeLine(),avoid,
 "Structure attendue :",'{"titre":"'+sujet+'","mode":"'+mode+'","questions":[ … ]}'].filter(Boolean).join("\n");
 }
 // Version compressée du quiz en cours (énoncés seuls, tronqués) injectée pour éviter les redondances. Peu de tokens.
@@ -1843,7 +2014,11 @@ function saveAIKey(){const k=document.getElementById("aiKey").value.trim();if(k)
 
 function openTextImport(){document.getElementById("txtMsg").textContent="";document.getElementById("txtOverlay").classList.remove("hidden");}
 function closeTextImport(){document.getElementById("txtOverlay").classList.add("hidden");}
-function buildTextPrompt(txt){return ["Transforme le quiz écrit ci-dessous en UN questionnaire JSON. Réponds UNIQUEMENT avec le JSON.","Détecte type (reveal/choix/multi/vraifaux), réponse, et \"explication\" (texte après « — »). QCM notés a) b) c). Difficulté 1-3.",schemaBlock(),'Structure : {"titre":"…","mode":"tour","questions":[ … ]}',"—— QUIZ À STRUCTURER ——",txt].join("\n");}
+function buildTextPrompt(txt){return ["Transforme le quiz écrit ci-dessous en UN questionnaire JSON. Réponds UNIQUEMENT avec le JSON.",
+"Détecte le type (reveal/choix/multi/vraifaux/texte/estimation), la réponse, et l'\"explication\" (texte après « — »). QCM notés a) b) c).",
+'Estime la difficulté de CHAQUE question sur l\'échelle du jeu : 1 '+DIFF_LABEL[1]+", 2 "+DIFF_LABEL[2]+", 3 "+DIFF_LABEL[3]+", 4 "+DIFF_LABEL[4]+" (champ \"difficulte\").",
+"Si un QCM du texte n'a que 2 ou 3 propositions, COMPLÈTE-le à 4 avec des leurres plausibles (sans changer la bonne réponse).",
+schemaBlock(),baremeLine(),'Structure : {"titre":"…","mode":"tour","questions":[ … ]}',"—— QUIZ À STRUCTURER ——",txt].join("\n");}
 function txtCopyPrompt(){const txt=document.getElementById("txtInput").value.trim();if(!txt){document.getElementById("txtMsg").textContent="Colle d'abord un texte.";return;}navigator.clipboard.writeText(buildTextPrompt(txt)).then(()=>{const m=document.getElementById("txtMsg");m.className="msg ok";m.textContent="📋 Prompt copié.";});}
 async function txtGenerate(){
   const msg=document.getElementById("txtMsg"),txt=document.getElementById("txtInput").value.trim();
@@ -1935,8 +2110,21 @@ async function autoIllustrate(qz,msgEl){
    14. BIBLIOTHÈQUE / URL / PARTAGE / REPRISE
    ===================================================================== */
 let library=[];
-function openGallery(){document.getElementById("galleryOverlay").classList.remove("hidden");scanLibrary();}
-function closeGallery(){document.getElementById("galleryOverlay").classList.add("hidden");}
+function unpickQuiz(){quiz=null;renderThemeInfo();scanLibrary();}
+function useSample(){quiz=normalizeQuiz(SAMPLE);renderThemeInfo();}
+
+/* ----- masquage d'un quiz de la bibliothèque -----
+   On ne touche PAS au disque : un clic sur la corbeille déréférence simplement le quiz,
+   il disparaît de la liste. Le .json reste dans le dossier, et « Tout réafficher » le ramène. */
+function readHidden(){try{return JSON.parse(localStorage.getItem("qp_hidden"))||[];}catch(e){return [];}}
+function writeHidden(a){try{localStorage.setItem("qp_hidden",JSON.stringify(a));}catch(e){}}
+function hideQuiz(it){
+  const h=readHidden();
+  if(!h.includes(it.url))h.push(it.url);
+  writeHidden(h);renderLibrary();
+}
+function unhideAll(){writeHidden([]);renderLibrary();}
+
 // Découvre les quiz d'un dossier (listing serveur, sinon index.json). Réutilisé par la bibliothèque et le créateur.
 async function discoverQuizzes(folder){
   folder=((folder||"quizzes/").trim()).replace(/\/*$/,"/");
@@ -1953,35 +2141,39 @@ async function scanLibrary(){
   msg.textContent="";list.innerHTML="<div class='sub'>Scan…</div>";
   const found=await discoverQuizzes(folder);
   if(!found.length){list.innerHTML="";msg.className="msg";msg.textContent="📭 Bibliothèque vide — dépose tes fichiers .json dans « "+folder+" » (mode serveur requis).";return;}
-  library=found.map(x=>({...x,checked:false}));
+  library=found;
   renderLibrary();
 }
 function renderLibrary(){
   const list=document.getElementById("libList");list.innerHTML="";
-  library.forEach(it=>{
+  const hidden=readHidden();
+  library.filter(it=>!hidden.includes(it.url)).forEach(it=>{
     const modes=[...new Set(it.quiz.themes.map(th=>MODE_META[th.mode].icon))].join("");
     const row=el("div","gal-item");
-    const cb=document.createElement("input");cb.type="checkbox";cb.checked=it.checked;cb.style.cssText="width:22px;height:22px;flex:0 0 auto";cb.onchange=()=>{it.checked=cb.checked;updateLibTotal();};
     const info=el("div");info.style.flex="1";info.innerHTML="<b>"+esc(it.quiz.titre)+"</b> "+modes+"<div class='sub'>"+it.quiz.themes.length+" thèmes · "+totalQuestions(it.quiz)+" questions"+(it.removed?" · ⚠️ "+it.removed+" question"+(it.removed>1?"s":"")+" incomplète"+(it.removed>1?"s":"")+" ignorée"+(it.removed>1?"s":""):"")+"</div>";
-    row.appendChild(cb);row.appendChild(info);row.onclick=e=>{if(e.target!==cb){cb.checked=!cb.checked;it.checked=cb.checked;updateLibTotal();}};
+    row.appendChild(info);row.appendChild(el("span","gal-go","▶"));
+    const del=el("button","clr","🗑️");del.type="button";del.title="Retirer « "+it.name+" » de la liste (le fichier reste dans le dossier)";
+    del.onclick=e=>{e.stopPropagation();hideQuiz(it);};   // sans stopPropagation, la ligne chargerait le quiz
+    row.appendChild(del);
+    // Un clic charge ce quiz, point. Le choix des thèmes se fait ensuite sur le plateau, en jeu.
+    row.onclick=()=>{quiz=clone(it.quiz);renderThemeInfo();};
     list.appendChild(row);
   });
-  updateLibTotal();
-}
-function updateLibTotal(){const sel=library.filter(it=>it.checked),nq=sel.reduce((n,it)=>n+totalQuestions(it.quiz),0);document.getElementById("libTotal").textContent=sel.length?("✅ "+sel.length+" quiz cochés · "+nq+" questions dans le parcours"):"Coche des quiz pour composer un parcours.";}
-function composeParcours(){
-  const sel=library.filter(it=>it.checked),msg=document.getElementById("galMsg");
-  if(!sel.length){msg.className="msg err";msg.textContent="❌ Coche au moins un quiz.";return;}
-  const themes=[];sel.forEach(it=>it.quiz.themes.forEach(th=>themes.push(clone(th))));
-  const nq=themes.reduce((n,th)=>n+themeQuestions(th),0);
-  quiz={titre:sel.length===1?sel[0].quiz.titre:"Parcours ("+sel.length+" quiz · "+nq+" questions)",themes};
-  renderThemeInfo();closeGallery();
+  // Sans ce rappel, un quiz retiré par erreur serait introuvable pour toujours.
+  const box=document.getElementById("libDirInfo");if(!box)return;
+  box.innerHTML="";
+  const n=library.filter(it=>hidden.includes(it.url)).length;
+  if(!n)return;
+  const link=el("div","file-link");
+  link.innerHTML="🙈 <b>"+n+"</b> quiz retiré"+(n>1?"s":"")+" de la liste — le"+(n>1?"s":"")+" fichier"+(n>1?"s":"")+" "+(n>1?"sont":"est")+" toujours dans le dossier.";
+  const back=el("button","mini","Tout réafficher");back.type="button";back.onclick=unhideAll;
+  link.appendChild(back);box.appendChild(link);
 }
 async function loadFromUrl(u){
   const url=(typeof u==="string"?u:vId("galUrl")).trim(),msg=document.getElementById("galMsg");
   if(!url){msg.className="msg err";msg.textContent="❌ Indique une URL.";return;}
   msg.className="msg";msg.textContent="⏳ Chargement…";
-  try{const r=await fetch(url);if(!r.ok)throw new Error("HTTP "+r.status);applyQuiz(await r.json(),{msgEl:msg,onOk:()=>setTimeout(closeGallery,800)});}
+  try{const r=await fetch(url);if(!r.ok)throw new Error("HTTP "+r.status);applyQuiz(await r.json(),{msgEl:msg});}
   catch(e){msg.className="msg err";msg.textContent="❌ "+e.message+" (CORS ?)";}
 }
 function b64enc(str){return btoa(unescape(encodeURIComponent(str)));}
@@ -2015,7 +2207,7 @@ function discardResume(){clearState();document.getElementById("resumeCard").clas
    ===================================================================== */
 function show(id){["landing","play","creator","game","winner","board"].forEach(s=>document.getElementById(s).classList.add("hidden"));document.getElementById(id).classList.remove("hidden");window.scrollTo(0,0);}
 function goLanding(){clearTimer();show("landing");}
-function openPlay(){renderThemeInfo();renderTeams();checkResume();show("play");}
+function openPlay(){renderThemeInfo();renderTeams();checkResume();show("play");if(!quiz)scanLibrary();}
 
 document.getElementById("schemaExample").textContent=JSON.stringify({
   titre:"Quizz d'anniversaire",
