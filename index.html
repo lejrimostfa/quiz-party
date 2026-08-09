@@ -581,7 +581,22 @@
     <!-- Ce que le type choisi implique côté médias, dit AVANT de générer (et non dans le bilan). -->
     <div id="aiHint" class="msg hidden"></div>
     <label class="lbl">Langue</label>
-    <input class="fld" id="aiLang" value="français">
+    <select class="fld" id="aiLang" onchange="try{localStorage.setItem('qp_ai_lang',this.value)}catch(e){}">
+      <option value="français">🇫🇷 Français</option>
+      <option value="anglais">🇬🇧 Anglais</option>
+      <option value="espagnol">🇪🇸 Espagnol</option>
+      <option value="italien">🇮🇹 Italien</option>
+      <option value="allemand">🇩🇪 Allemand</option>
+      <option value="portugais">🇵🇹 Portugais</option>
+      <option value="néerlandais">🇳🇱 Néerlandais</option>
+      <option value="polonais">🇵🇱 Polonais</option>
+      <option value="russe">🇷🇺 Russe</option>
+      <option value="turc">🇹🇷 Turc</option>
+      <option value="arabe">🇸🇦 Arabe</option>
+      <option value="japonais">🇯🇵 Japonais</option>
+      <option value="coréen">🇰🇷 Coréen</option>
+      <option value="chinois (mandarin simplifié)">🇨🇳 Chinois (simplifié)</option>
+    </select>
     <!-- Deux images, deux moments, deux champs : celle de la question s'affiche avec l'énoncé,
          celle de la réponse après le reveal. Une case chacune, jamais l'une à la place de l'autre. -->
     <label class="lbl" id="aiIllusRow" style="display:flex;align-items:center;gap:8px;cursor:pointer">
@@ -601,9 +616,12 @@
     <details>
       <summary>🔑 Clé API (génération en 1 clic)</summary>
       <label class="lbl">Fournisseur</label>
-      <select class="fld" id="aiProv"><option value="openai">OpenAI</option><option value="anthropic">Anthropic (Claude)</option></select>
+      <select class="fld" id="aiProv" onchange="renderModelSelect()"><option value="openai">OpenAI</option><option value="anthropic">Anthropic (Claude)</option></select>
       <label class="lbl">Clé API</label>
       <input class="fld" id="aiKey" type="password" placeholder="sk-...">
+      <label class="lbl">Modèle</label>
+      <select class="fld" id="aiModelName"></select>
+      <p class="sub" style="margin:4px 0 0">Liste chargée depuis ton compte. Un modèle « mini » bâcle les rébus emoji et la calibration de difficulté — reste dans les <b>Recommandés</b>. Prioritaire : <code>OPENAI_MODEL</code> / <code>ANTHROPIC_MODEL</code> dans <code>.env</code> (le menu est alors grisé).</p>
       <button class="ghost" style="margin-top:8px" onclick="saveAIKey()">💾 Enregistrer la clé (sur cet appareil)</button>
       <p class="sub">Clé stockée dans le navigateur de cet appareil (localStorage). Config auto : fichier <code>.env</code> (voir <code>.env.example</code>). Les images nécessitent OpenAI.</p>
     </details>
@@ -707,7 +725,14 @@ const TYPE_META={
   texte:    {label:"Réponse écrite",icon:"⌨️", ladder:["cash"]},
   estimation:{label:"Estimation",   icon:"🔢", ladder:["cash"]}
 };
-const AI_MODELS={text:"gpt-4o-mini",image:"gpt-image-1",anthropic:"claude-haiku-4-5-20251001"};
+// Défauts volontairement CAPABLES, pas les moins chers : les rébus emoji, la calibration de
+// difficulté et les termes de recherche allusifs demandent du raisonnement. Un modèle « mini »
+// sort des rébus incohérents (« Le Seigneur des Anneaux » → 🐕🤵, sans l'anneau).
+// Défaut choisi sur mesure : gpt-5.6-luna a sorti 5 rébus justes en 6 s là où gpt-4o-mini
+// inventait des emojis. Liste des modèles accessibles : GET https://api.openai.com/v1/models
+// Surchargeable sans toucher au code : OPENAI_MODEL / ANTHROPIC_MODEL dans .env, ou le champ
+// « Modèle » de la fenêtre de génération.
+const AI_MODELS={text:"gpt-5.6-luna",image:"gpt-image-1",anthropic:"claude-sonnet-5"};
 // (image : passer à "gpt-image-2" selon la disponibilité de ton compte OpenAI)
 
 const SAMPLE={
@@ -821,11 +846,21 @@ function mediaNeeds(q){
 function themeQuestions(th){return th.questions?th.questions.length:0;}
 // Résumé du contenu d'un thème : types de questions (avec leur compte) + médias présents.
 // Sert au plateau de thèmes ET à l'aperçu de l'écran Jouer — une seule source.
+// « emoji » n'est pas un vrai type stocké (les rébus sont des "reveal") : pseudo-type
+// d'AFFICHAGE seulement, pour ne pas polluer TYPE_META qui sert à la validation.
+const TC_EMOJI={label:"rébus emoji",icon:"🧩"};
+function tcMeta(t){return t==="emoji"?TC_EMOJI:TYPE_META[t];}
 function themeContent(th){
   const qs=th.questions||[];
   if(!qs.length)return {html:"",title:""};
   const byType={};
-  qs.forEach(q=>{const t=TYPE_META[q.type]?q.type:"reveal";byType[t]=(byType[t]||0)+1;});
+  qs.forEach(q=>{
+    const t=TYPE_META[q.type]?q.type:"reveal";
+    // Un rébus emoji est un "reveal" pour le moteur, mais pour l'hôte c'est un tout
+    // autre exercice : compté à part, sinon un thème de rébus est indiscernable d'un
+    // thème de questions ouvertes dans la liste des thèmes.
+    byType[(t==="reveal"&&isEmojiQuestion(q.question))?"emoji":t]=(byType[(t==="reveal"&&isEmojiQuestion(q.question))?"emoji":t]||0)+1;
+  });
   const types=Object.keys(byType).sort((a,b)=>byType[b]-byType[a]);
   const media=[];
   // On suit isAudioQ() — la même règle que mediaHTML() : une vidéo annoncée 🎧/🔊/🎵/🎶
@@ -834,9 +869,9 @@ function themeContent(th){
   if(qs.some(isAudioQ))media.push(["🔊","audio"]);
   if(qs.some(q=>hasVideo(q)&&!isAudioQ(q)))media.push(["🎬","vidéo"]);
   return {
-    html:types.map(t=>'<span class="tc">'+TYPE_META[t].icon+'<b>'+byType[t]+'</b></span>').join("")
+    html:types.map(t=>'<span class="tc">'+tcMeta(t).icon+'<b>'+byType[t]+'</b></span>').join("")
         +media.map(m=>'<span class="tc tc-m">'+m[0]+'</span>').join(""),
-    title:types.map(t=>byType[t]+" × "+TYPE_META[t].label).join(" · ")+(media.length?" · "+media.map(m=>m[1]).join(", "):"")
+    title:types.map(t=>byType[t]+" × "+tcMeta(t).label).join(" · ")+(media.length?" · "+media.map(m=>m[1]).join(", "):"")
   };
 }
 function totalQuestions(q){return (q.themes||[]).reduce((n,th)=>n+themeQuestions(th),0);}
@@ -1655,7 +1690,10 @@ function labeledNum(label,val,on){const w=el("div");w.appendChild(el("label","lb
 function renderQuizLevel(c){
   c.appendChild(el("div","cz-section","📗 Thèmes ("+edQuiz.themes.length+")"));
   edQuiz.themes.forEach((th,ti)=>{
-    c.appendChild(czCard(th.titre,themeQuestions(th)+" questions"+(th.chrono?" · ⏱️ "+th.chrono+"s":""),' <span class="badge mode">'+MODE_META[th.mode].icon+" "+MODE_META[th.mode].label+"</span>",
+    // Mêmes pastilles de contenu que le plateau de jeu : on doit voir d'un coup d'œil
+    // qu'un thème est fait de rébus 🧩 plutôt que de questions ouvertes 🎙️.
+    const tc=themeContent(th);
+    c.appendChild(czCard(th.titre,themeQuestions(th)+" questions"+(th.chrono?" · ⏱️ "+th.chrono+"s":""),' <span class="badge mode">'+MODE_META[th.mode].icon+" "+MODE_META[th.mode].label+"</span>"+(tc.html?"<span class='tt-content' title='"+esc(tc.title)+"'>"+tc.html+"</span>":""),
       ()=>{czNav={level:"theme",ti};renderCreator();},
       ()=>{if(confirm("Supprimer ce thème ?")){edQuiz.themes.splice(ti,1);czTouch();renderCreator();}}));
   });
@@ -1928,7 +1966,7 @@ function czOk(m){const e=document.getElementById("czMsg");e.className="msg ok";e
 /* =====================================================================
    13. IA — clé (.env/UI), questionnaire, import texte, image
    ===================================================================== */
-let envKey=null,envProvider=null,envOpenAI=null,envYT=null;
+let envKey=null,envProvider=null,envOpenAI=null,envYT=null,envModel={};
 async function loadEnv(){
   try{
     const r=await fetch(".env",{cache:"no-store"});if(!r.ok)return;
@@ -1939,10 +1977,89 @@ async function loadEnv(){
     if(envKey&&!envProvider)envProvider="openai";
     envOpenAI=oai||(envProvider==="openai"?envKey:null);
     envYT=env.YOUTUBE_API_KEY||null;   // clé Google distincte : API YouTube Data v3
+    envModel={openai:env.OPENAI_MODEL||null,anthropic:env.ANTHROPIC_MODEL||null};
   }catch(e){}
 }
 function getAIKey(){return envKey||localStorage.getItem("qp_ai_key")||"";}
 function getYTKey(){return envYT||localStorage.getItem("qp_yt_key")||"";}
+/* --- Liste des modèles, demandée au fournisseur ------------------------
+   Une liste en dur périme (le défaut du code était encore gpt-4o-mini alors que
+   la clé donnait accès à toute la lignée 5.x). On interroge donc l'API, et on
+   ne retombe sur une liste minimale que si l'appel échoue. */
+const MODEL_CACHE={};
+// Familles qui n'ont rien à faire dans un générateur de texte JSON.
+const MODEL_SKIP=/embedding|tts|whisper|audio|realtime|transcribe|image|moderation|dall-e|codex|deep-research|instruct|search/i;
+// Score de tri. La VERSION domine tout le reste : la génération 5.6 doit passer devant
+// o3-pro, qui est plus ancien malgré son suffixe « pro ».
+function modelScore(id){
+  let s=0;
+  const g=/^gpt-(\d+(?:\.\d+)?)/.exec(id);
+  const o=/^o(\d+)/.exec(id);
+  const c=/^claude-(?:[a-z]+-)?(\d+(?:[.-]\d+)?)/.exec(id);
+  if(g)s=parseFloat(g[1])*100+1000;
+  else if(c)s=parseFloat(String(c[1]).replace("-","."))*100+1000;
+  else if(o)s=parseFloat(o[1])*100+400;           // o3/o4 : sous la lignée gpt-5.x
+  if(/opus/.test(id))s+=30;else if(/sonnet/.test(id))s+=20;
+  if(/\bpro\b|-pro/.test(id))s+=5;
+  if(/mini|nano|haiku/.test(id))s-=250;
+  if(/\d{4}-\d{2}-\d{2}/.test(id))s-=10;          // snapshot daté : le tag glissant d'abord
+  if(/chat-latest|preview|turbo|latest/.test(id))s-=6;
+  return s;
+}
+async function listModels(prov){
+  if(MODEL_CACHE[prov])return MODEL_CACHE[prov];
+  const key=getAIKey();if(!key)return [];
+  // Une seule clé est configurée : inutile de l'envoyer au mauvais fournisseur, ça ne
+  // ramènerait qu'un 401 dans la console. Les clés Anthropic commencent par « sk-ant- ».
+  const isAnth=/^sk-ant-/.test(key);
+  if((prov==="anthropic")!==isAnth)return [];
+  let ids=[];
+  try{
+    if(prov==="anthropic"){
+      const r=await fetch("https://api.anthropic.com/v1/models?limit=100",{headers:{"x-api-key":key,"anthropic-version":"2023-06-01","anthropic-dangerous-direct-browser-access":"true"}});
+      if(!r.ok)return [];
+      ids=((await r.json()).data||[]).map(m=>m.id);
+    }else{
+      const r=await fetch("https://api.openai.com/v1/models",{headers:{authorization:"Bearer "+key}});
+      if(!r.ok)return [];
+      ids=((await r.json()).data||[]).map(m=>m.id).filter(id=>/^(gpt|o\d|claude)/.test(id)&&!MODEL_SKIP.test(id));
+    }
+  }catch(e){return [];}
+  ids=[...new Set(ids)].sort((a,b)=>modelScore(b)-modelScore(a)||a.localeCompare(b));
+  MODEL_CACHE[prov]=ids;return ids;
+}
+// Remplit le menu. Le modèle courant reste sélectionné même s'il n'est pas dans la liste.
+async function renderModelSelect(){
+  const sel=document.getElementById("aiModelName");if(!sel)return;
+  // On suit le sélecteur de fournisseur affiché, pas celui enregistré : changer d'un
+  // à l'autre doit montrer la bonne liste avant même d'enregistrer.
+  const pv=document.getElementById("aiProv");
+  const prov=(pv&&pv.value)||getAIProvider(),cur=getModel(prov),locked=!!(envModel&&envModel[prov]);
+  const fill=ids=>{
+    sel.innerHTML="";
+    if(!ids.includes(cur))ids=[cur,...ids];
+    const top=ids.slice(0,6),rest=ids.slice(6);
+    const grp=(label,list)=>{
+      if(!list.length)return;
+      const g=document.createElement("optgroup");g.label=label;
+      // On marque le défaut du code : c'est celui qui a été testé sur les rébus.
+      const dflt=prov==="anthropic"?AI_MODELS.anthropic:AI_MODELS.text;
+      list.forEach(id=>{const o=document.createElement("option");o.value=id;o.textContent=id+(id===dflt?"  ✓ recommandé":"");g.appendChild(o);});
+      sel.appendChild(g);
+    };
+    grp("Recommandés (les plus capables)",top);grp("Autres modèles disponibles",rest);
+    sel.value=cur;
+  };
+  fill([cur,...(MODEL_CACHE[prov]||[])].filter((v,i,a)=>a.indexOf(v)===i));
+  sel.disabled=locked;
+  sel.title=locked?"Défini par .env — modifie OPENAI_MODEL / ANTHROPIC_MODEL":"";
+  if(locked)return;
+  const ids=await listModels(prov);
+  if(ids.length)fill(ids);
+}
+// .env prioritaire, puis le champ de l'UI, puis le défaut du code.
+function getModel(prov){prov=prov||getAIProvider();
+  return (envModel&&envModel[prov])||localStorage.getItem("qp_model_"+prov)||(prov==="anthropic"?AI_MODELS.anthropic:AI_MODELS.text);}
 function getAIProvider(){return envKey?(envProvider||"openai"):(localStorage.getItem("qp_ai_provider")||"openai");}
 function getOpenAIKey(){return envOpenAI||(getAIProvider()==="openai"?getAIKey():"")||"";}
 // aiTarget = index du thème à REMPLIR, ou null = créer un nouveau thème (comportement d'origine).
@@ -1958,6 +2075,9 @@ function openAI(ti){
   document.getElementById("aiModeWrap").classList.toggle("hidden",!!th);   // le mode appartient au thème existant
   if(th&&!vId("aiSujet"))document.getElementById("aiSujet").value=th.titre||"";
   document.getElementById("aiProv").value=getAIProvider();
+  renderModelSelect();   // menu déroulant : la liste vient du fournisseur, pas d'une saisie libre
+  // La langue choisie survit au rechargement : on regénère presque toujours dans la même.
+  try{const l=localStorage.getItem("qp_ai_lang");if(l)document.getElementById("aiLang").value=l;}catch(e){}
   document.getElementById("aiKey").placeholder=(envKey?"•••• (clé .env)":(localStorage.getItem("qp_ai_key")?"•••• (clé enregistrée)":"sk-..."));
   const m=document.getElementById("aiMsg");if(envKey){m.className="msg ok";m.textContent="🔑 Clé chargée depuis .env ("+getAIProvider()+").";}else m.textContent="";
   aiTypeSync();
@@ -2040,13 +2160,17 @@ function schemaBlock(type){
 function buildAIPrompt(){
   const sujet=vId("aiSujet")||"culture générale",type=vId("aiType"),mode=vId("aiMode"),nQ=vId("aiNQ")||10,lang=vId("aiLang")||"français",diff=vId("aiDiff")||"mixte";
   const SPECIAL_INSTR={
-    emoji:['Toutes les questions sont des RÉBUS EMOJI (type "reveal"). Le champ "question" = 2 à 4 emojis.',
+    emoji:['Toutes les questions sont des RÉBUS EMOJI (type "reveal"). Le champ "question" ne contient QUE des emojis.',
 'PRINCIPE N°1 (le plus important) : décompose le TITRE en mots et traduis CHAQUE mot par un emoji. Les emojis doivent représenter les MOTS DU TITRE, pas une idée vague ou un détail à côté de la plaque.',
 'Exemples de décomposition mot→emoji : "Demon Slayer" = Demon 👹 + Slayer 🗡️ → "👹🗡️". "Death Note" = Death 💀 + Note 📓 → "💀📓". "Dragon Ball" = Dragon 🐉 + Ball ⚪ → "🐉⚪". "Le Roi Lion" = Roi 👑 + Lion 🦁 → "👑🦁". "Attack on Titan" = Attack ⚔️ + Titan 🗿 → "⚔️🗿". "Fullmetal Alchemist" = Metal 🔩 + Alchimiste ⚗️ → "🔩⚗️".',
-'SEULEMENT si le titre est un nom propre non traduisible (ex. "Naruto", "Aladdin"), prends 2-3 éléments VISUELS ultra-connus : "Naruto" → "🍥🥷" ; "Aladdin" → "🧞🪔" ; "Pokémon" → "⚡🐭".',
+'DEUX RÉGIMES, selon la difficulté de la question :',
+'— DIFFICULTÉ 1-2 (DÉCOMPOSITION) : 2 à 4 emojis, un par mot du titre, comme ci-dessus. Si le titre est un nom propre non décomposable, prends 2-3 éléments VISUELS ultra-connus : "Naruto" → "🍥🥷" ; "Aladdin" → "🧞🪔" ; "Pokémon" → "⚡🐭".',
+'— DIFFICULTÉ 3-4 (ÉVOCATION) : 4 à 6 emojis qui CUMULENT plusieurs angles au lieu de traduire des mots. Combine : (1) le DOMAINE (🎸 groupe de rock, 🎬 film, ⚽ sport), (2) un ATTRIBUT DISTINCTIF de la réponse (un membre, un objet, un lieu, une époque), (3) le SENS LITTÉRAL du nom quand il en a un. Exemple : "Nirvana" (le groupe) → "🎸🧑‍🎤🧘✨" = domaine rock + chanteur + le nirvana au sens bouddhiste. Vise l\'OBLIQUE : préfère l\'attribut secondaire à l\'icône évidente. Ce n\'est PAS une licence pour empiler des emojis décoratifs.',
+'En régime ÉVOCATION, la règle « un emoji = un mot » ne s\'applique plus, MAIS chaque emoji doit rester JUSTIFIABLE : tu dois pouvoir écrire dans "explication" ce qu\'il désigne précisément. Un emoji que tu ne sais pas justifier est à supprimer.',
 'TEST OBLIGATOIRE : un joueur voyant SEULEMENT les emojis doit pouvoir deviner la réponse. Sinon → jette-les et recommence.',
 'INTERDIT : associations phonétiques/géographiques/symboliques obscures. NE JAMAIS produire un truc comme "Demon Slayer" → "🦋🎨" (papillon + palette = à côté de la plaque).',
-'Si aucun emoji clair ne colle, CHANGE de réponse. Donne "reponse" (exacte) et "explication" (quel emoji = quel mot).'].join(" "),
+'VÉRIFICATION AVANT DE RÉPONDRE, sur chaque rébus : (a) CHAQUE emoji doit être justifié nommément dans "explication" — en DÉCOMPOSITION il traduit un mot précis, en ÉVOCATION il désigne un élément précis de la réponse ; un emoji injustifiable est une ERREUR, supprime-le ; (b) en DÉCOMPOSITION, les mots PORTEURS de la réponse doivent tous être représentés — s\'il en manque un, ajoute son emoji ; (c) le nombre d\'emojis doit correspondre au régime (2-4 en difficulté 1-2, 4-6 en difficulté 3-4). Contre-exemple à ne jamais produire : "Le Seigneur des Anneaux" → "🐕🤵" (le chien ne désigne rien, et Anneaux 💍 est absent). La bonne réponse est "🤵💍".',
+'Si aucun emoji clair ne colle, CHANGE de réponse. Donne "reponse" (exacte) et "explication" détaillant CHAQUE emoji un par un.'].join(" "),
     image:'Toutes les questions en DEVINETTE IMAGE : type "reveal". Le champ "question" pose la devinette de façon neutre (ex : "📸 Quel est ce monument ?", "Quelle est cette personnalité ?", "Quel est cet animal ?") SANS révéler la réponse. Ajoute "imageQuery" = terme de recherche Wikipédia COURT et CONCRET pointant vers LA RÉPONSE (ex : "Tour Eiffel", "Léonard de Vinci"). Donne "reponse" et "explication". N\'invente AUCUNE URL.',
     son:'Toutes les questions en BLIND TEST AUDIO : type "reveal". Le champ "question" = une consigne d\'écoute neutre (ex : "🎧 Quel est ce morceau ?", "🎧 De quel film vient cette musique ?", "🎧 Quelle est cette réplique culte ?"). Donne "reponse" et "explication". '+ytQueryRule(),
     video:'Toutes les questions en DEVINETTE VIDÉO : type "reveal". Le champ "question" = une consigne neutre (ex : "🎬 De quel film vient cet extrait ?", "🎬 Quel est ce clip ?"). Donne "reponse" et "explication". '+ytQueryRule()
@@ -2084,8 +2208,8 @@ function aiAvoidBlock(){
 function aiCopyPrompt(){const p=buildAIPrompt(),msg=document.getElementById("aiMsg");navigator.clipboard.writeText(p).then(()=>{msg.className="msg ok";msg.textContent="📋 Prompt copié ! Colle-le dans ChatGPT/Claude, puis « Importer un JSON ».";},()=>{document.getElementById("jsonInput").value=p;showImport();});}
 async function callAI(prompt){
   const key=getAIKey(),prov=getAIProvider();if(!key)throw new Error("Aucune clé API disponible (.env ou UI).");
-  if(prov==="anthropic"){const r=await fetch("https://api.anthropic.com/v1/messages",{method:"POST",headers:{"content-type":"application/json","x-api-key":key,"anthropic-version":"2023-06-01","anthropic-dangerous-direct-browser-access":"true"},body:JSON.stringify({model:AI_MODELS.anthropic,max_tokens:4096,messages:[{role:"user",content:prompt}]})});if(!r.ok)throw new Error("Erreur API Anthropic ("+r.status+").");const j=await r.json();return (j.content||[]).map(c=>c.text||"").join("");}
-  const r=await fetch("https://api.openai.com/v1/chat/completions",{method:"POST",headers:{"content-type":"application/json","authorization":"Bearer "+key},body:JSON.stringify({model:AI_MODELS.text,messages:[{role:"user",content:prompt}],response_format:{type:"json_object"}})});if(!r.ok)throw new Error("Erreur API OpenAI ("+r.status+").");const j=await r.json();return j.choices[0].message.content;
+  if(prov==="anthropic"){const r=await fetch("https://api.anthropic.com/v1/messages",{method:"POST",headers:{"content-type":"application/json","x-api-key":key,"anthropic-version":"2023-06-01","anthropic-dangerous-direct-browser-access":"true"},body:JSON.stringify({model:getModel("anthropic"),max_tokens:4096,messages:[{role:"user",content:prompt}]})});if(!r.ok)throw new Error("Erreur API Anthropic ("+r.status+").");const j=await r.json();return (j.content||[]).map(c=>c.text||"").join("");}
+  const r=await fetch("https://api.openai.com/v1/chat/completions",{method:"POST",headers:{"content-type":"application/json","authorization":"Bearer "+key},body:JSON.stringify({model:getModel("openai"),messages:[{role:"user",content:prompt}],response_format:{type:"json_object"}})});if(!r.ok)throw new Error("Erreur API OpenAI ("+r.status+").");const j=await r.json();return j.choices[0].message.content;
 }
 function extractJSON(txt){let s=String(txt||"").trim();const m=s.match(/```(?:json)?\s*([\s\S]*?)```/);if(m)s=m[1].trim();const a=s.indexOf("{"),b=s.lastIndexOf("}");if(a>=0&&b>a)s=s.slice(a,b+1);return s;}
 function addThemeFromData(data,titre){
@@ -2203,7 +2327,7 @@ async function aiGenerate(){
   }
   catch(e){msg.className="msg err";msg.textContent="❌ "+e.message;}
 }
-function saveAIKey(){const k=document.getElementById("aiKey").value.trim();if(k)localStorage.setItem("qp_ai_key",k);localStorage.setItem("qp_ai_provider",document.getElementById("aiProv").value);const m=document.getElementById("aiMsg");m.className="msg ok";m.textContent="🔑 Réglages enregistrés.";document.getElementById("aiKey").value="";document.getElementById("aiKey").placeholder="•••• (clé enregistrée)";}
+function saveAIKey(){const k=document.getElementById("aiKey").value.trim();if(k)localStorage.setItem("qp_ai_key",k);const prov=document.getElementById("aiProv").value;localStorage.setItem("qp_ai_provider",prov);const mo=document.getElementById("aiModelName").value.trim();if(mo)localStorage.setItem("qp_model_"+prov,mo);else localStorage.removeItem("qp_model_"+prov);const m=document.getElementById("aiMsg");m.className="msg ok";m.textContent="🔑 Réglages enregistrés.";document.getElementById("aiKey").value="";document.getElementById("aiKey").placeholder="•••• (clé enregistrée)";}
 
 function openTextImport(){document.getElementById("txtMsg").textContent="";document.getElementById("txtOverlay").classList.remove("hidden");}
 function closeTextImport(){document.getElementById("txtOverlay").classList.add("hidden");}

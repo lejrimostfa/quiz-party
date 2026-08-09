@@ -159,6 +159,23 @@ Puis **▶️ Jouer ce thème**, **💾 Exporter (.json)** ou **🔗 Lien de par
 (plusieurs bonnes réponses), `vraifaux`, `texte` (correction souple), `estimation` (le plus
 proche gagne).
 
+### 🧩 Rébus emoji — deux régimes selon la difficulté
+
+| Difficulté | Régime | Emojis | Principe |
+|---|---|---|---|
+| 🎈 1 · 🎯 2 | **Décomposition** | 2 à 4 | un emoji par **mot** du titre — « Le Roi Lion » → 👑🦁 |
+| 🧠 3 · 🔥 4 | **Évocation** | 4 à 6 | on **cumule les angles** : domaine + attribut distinctif + sens littéral du nom |
+
+En évocation, la règle « un emoji = un mot » ne s'applique plus — mais chaque emoji doit rester
+**justifiable nommément** dans l'`explication`. Un emoji décoratif que le modèle ne sait pas
+justifier est une erreur à supprimer. C'est ce garde-fou qui empêche le retour des rébus
+incohérents (« Le Seigneur des Anneaux » → 🐕🤵).
+
+Exemples produits en difficulté 4 : **Pink Floyd** → 🎸🧱🐖🌙 (rock + *The Wall* + le cochon
+d'*Animals* + la lune de *Dark Side*) · **Nirvana** → 🎸🎤🧘✨ (rock + Cobain + le nirvana
+bouddhiste) · **David Bowie** → 🎸⚡🕴️🪐🎤 (l'éclair d'*Aladdin Sane*, le Thin White Duke,
+Ziggy Stardust).
+
 ### 🖼️ Illustrer en lot (gratuit)
 Bouton **« 🖼️ Illustrer les N questions sans image »**, dans la liste de questions d'un thème
 (les actions de masse portent sur des questions : elles n'existent donc pas à la racine du quiz,

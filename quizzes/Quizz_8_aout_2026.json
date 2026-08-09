@@ -719,6 +719,757 @@
           "ytStart": 10
         }
       ]
+    },
+    {
+      "titre": "Les trucs vrais qu'on pensait faux ",
+      "mode": "buzzer",
+      "chrono": 0,
+      "questions": [
+        {
+          "type": "vraifaux",
+          "difficulte": 3,
+          "question": "Les bananes poussent sur des arbres.",
+          "correct": false,
+          "explication": "Les bananes poussent sur des plantes herbacées, pas sur des arbres."
+        },
+        {
+          "type": "vraifaux",
+          "difficulte": 3,
+          "question": "Le sang des homards est bleu en raison de la présence de fer.",
+          "correct": false,
+          "explication": "Le sang des homards est bleu à cause de la présence de cuivre, et non de fer."
+        },
+        {
+          "type": "vraifaux",
+          "difficulte": 3,
+          "question": "Les oiseaux descendent de dinosaures.",
+          "correct": true,
+          "explication": "Les oiseaux modernes descendent des théropodes, un groupe de dinosaures."
+        },
+        {
+          "type": "vraifaux",
+          "difficulte": 3,
+          "question": "La grande muraille de Chine est visible depuis l'espace à l'œil nu.",
+          "correct": false,
+          "explication": "La grande muraille de Chine n'est pas visible depuis l'espace à l'œil nu."
+        },
+        {
+          "type": "vraifaux",
+          "difficulte": 3,
+          "question": "Les abeilles meurent après avoir piqué une personne.",
+          "correct": true,
+          "explication": "Les abeilles (Apis mellifera) perdent leur dard et meurent après avoir piqué."
+        },
+        {
+          "type": "vraifaux",
+          "difficulte": 3,
+          "question": "Les tomates sont des légumes.",
+          "correct": false,
+          "explication": "Botaniquement, les tomates sont des fruits, plus précisément des baies."
+        },
+        {
+          "type": "vraifaux",
+          "difficulte": 3,
+          "question": "Les fourmis peuvent soulever des objets jusqu'à 50 fois leur poids.",
+          "correct": true,
+          "explication": "Certaines espèces de fourmis peuvent en effet soulever des charges très lourdes."
+        },
+        {
+          "type": "vraifaux",
+          "difficulte": 3,
+          "question": "L'eau des océans est salée à cause des pluies acides.",
+          "correct": false,
+          "explication": "L'eau des océans est salée à cause du ruissellement des minéraux depuis la terre."
+        },
+        {
+          "type": "vraifaux",
+          "difficulte": 3,
+          "question": "Le fromage est aussi vieux que l'agriculture.",
+          "correct": true,
+          "explication": "Des preuves archéologiques montrent que le fromage est fait depuis environ 7500 avant notre ère."
+        }
+      ]
+    },
+    {
+      "titre": "questions sur la légende de L'odyssée ",
+      "mode": "buzzer",
+      "chrono": 0,
+      "questions": [
+        {
+          "type": "vraifaux",
+          "difficulte": 2,
+          "question": "Ulysse est le héros de l'Odyssée.",
+          "correct": true,
+          "explication": "Ulysse, personnage central de l'Odyssée d'Homère, est un roi d'Ithaque connu pour son intelligence et sa ruse.",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/77/Noddy%27s_Car_on_Sesimbra_Carnival_2008.JPG/960px-Noddy%27s_Car_on_Sesimbra_Carnival_2008.JPG?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        },
+        {
+          "type": "vraifaux",
+          "difficulte": 3,
+          "question": "Le cyclope Polyphème est un ami d'Ulysse.",
+          "correct": false,
+          "explication": "Polyphème, un géant cyclope, est en réalité un ennemi d'Ulysse. Ce dernier l'aveugle pour s'échapper de sa caverne."
+        },
+        {
+          "type": "vraifaux",
+          "difficulte": 1,
+          "question": "Pénélope est l'épouse d'Ulysse.",
+          "correct": true,
+          "explication": "Pénélope attend le retour d'Ulysse pendant ses 20 années d'absence.",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/77/Noddy%27s_Car_on_Sesimbra_Carnival_2008.JPG/960px-Noddy%27s_Car_on_Sesimbra_Carnival_2008.JPG?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        },
+        {
+          "type": "vraifaux",
+          "difficulte": 4,
+          "question": "Les sirènes chantent pour attirer les marins vers la mort.",
+          "correct": true,
+          "explication": "Les sirènes utilisent leur chant enchanteur pour séduire les marins, les poussant à se noyer."
+        },
+        {
+          "type": "vraifaux",
+          "difficulte": 2,
+          "question": "Les héros de l'Odyssée sont des mortels sans pouvoirs.",
+          "correct": true,
+          "explication": "Les héros de l'Odyssée, bien que dotés de qualités exceptionnelles, restent des êtres humains sans pouvoirs magiques.",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/77/Noddy%27s_Car_on_Sesimbra_Carnival_2008.JPG/960px-Noddy%27s_Car_on_Sesimbra_Carnival_2008.JPG?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        },
+        {
+          "type": "vraifaux",
+          "difficulte": 3,
+          "question": "Avant de revenir à Ithaque, Ulysse est retenu en passant par l'île de Circé et par le pays des Phéaciens.",
+          "correct": true,
+          "explication": "Ulysse rencontre Circé, qui le retient un certain temps, ainsi que les Phéaciens, qui l'aident finalement à regagner Ithaque."
+        },
+        {
+          "type": "vraifaux",
+          "difficulte": 1,
+          "question": "Le voyage d'Ulysse dure dix ans.",
+          "correct": true,
+          "explication": "Le retour d'Ulysse à Ithaque dure environ dix ans, après la guerre de Troie.",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/77/Noddy%27s_Car_on_Sesimbra_Carnival_2008.JPG/960px-Noddy%27s_Car_on_Sesimbra_Carnival_2008.JPG?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        },
+        {
+          "type": "vraifaux",
+          "difficulte": 4,
+          "question": "Le vent qui aide Ulysse à rentrer chez lui provient de Poséidon.",
+          "correct": false,
+          "explication": "Le vent qui aide Ulysse à revenir est donné par Éole, le maître des vents, et non par Poséidon."
+        },
+        {
+          "type": "vraifaux",
+          "difficulte": 3,
+          "question": "Atlas est le père de Calypso.",
+          "correct": false,
+          "explication": "Calypso est la fille d'Atlas, mais elle n'est pas son père. Atlas est un titan, et Calypso est une nymphe."
+        },
+        {
+          "type": "vraifaux",
+          "difficulte": 2,
+          "question": "Ulysse a combattu en premier contre Hector lors de la guerre de Troie.",
+          "correct": false,
+          "explication": "Ulysse a joué un rôle important lors de la guerre de Troie, mais il n'est pas celui qui a tué Hector; cela a été accompli par Achille.",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/Lorem_ipsum_design.svg/960px-Lorem_ipsum_design.svg.png?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        }
+      ]
+    },
+    {
+      "titre": "Mythologies anciennes",
+      "mode": "tour",
+      "chrono": 0,
+      "questions": [
+        {
+          "type": "choix",
+          "difficulte": 2,
+          "question": "Qui est le dieu de la forge dans la mythologie grecque ?",
+          "options": [
+            "Hephaïstos",
+            "Apollon",
+            "Arès",
+            "Hermès"
+          ],
+          "correct": 0,
+          "explication": "Hephaïstos est le dieu de la forge, de l'artisanat et du feu, souvent représenté comme un artisan habile.",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/da/Hephaistos_Thetis_at_Kylix_by_the_Foundry_Painter_Antikensammlung_Berlin_F2294.jpg/960px-Hephaistos_Thetis_at_Kylix_by_the_Foundry_Painter_Antikensammlung_Berlin_F2294.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        },
+        {
+          "type": "choix",
+          "difficulte": 3,
+          "question": "Dans la mythologie égyptienne, qui est le dieu des morts ?",
+          "options": [
+            "Osiris",
+            "Anubis",
+            "Ra",
+            "Horus"
+          ],
+          "correct": 1,
+          "explication": "Anubis est le dieu des morts et de la momification, souvent représenté avec une tête de chacal."
+        },
+        {
+          "type": "choix",
+          "difficulte": 4,
+          "question": "Quel héros de la mythologie grecque a vaincu le Minotaure ?",
+          "options": [
+            "Thésée",
+            "Hercule",
+            "Achille",
+            "Persée"
+          ],
+          "correct": 0,
+          "explication": "Thésée est le héros qui a vaincu le Minotaure dans le labyrinthe de Crète."
+        },
+        {
+          "type": "choix",
+          "difficulte": 1,
+          "question": "Quel est le nom de la déesse de la sagesse chez les Grecs ?",
+          "options": [
+            "Athena",
+            "Artémis",
+            "Déméter",
+            "Héra"
+          ],
+          "correct": 0,
+          "explication": "Athena est la déesse de la sagesse, de la guerre stratégique et des artisans.",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a5/Varvakeion_Athena.jpg/960px-Varvakeion_Athena.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        },
+        {
+          "type": "choix",
+          "difficulte": 2,
+          "question": "Qui est le roi des dieux dans la mythologie romaine ?",
+          "options": [
+            "Jupiter",
+            "Neptune",
+            "Mars",
+            "Pluton"
+          ],
+          "correct": 0,
+          "explication": "Jupiter est le roi des dieux dans la mythologie romaine, équivalent de Zeus dans la mythologie grecque.",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/Hubble%E2%80%99s_observation_of_Jupiter_in_2021_%2851688147562%29.jpg/960px-Hubble%E2%80%99s_observation_of_Jupiter_in_2021_%2851688147562%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        },
+        {
+          "type": "choix",
+          "difficulte": 3,
+          "question": "Dans la mythologie norvégienne, qui est le dieu du tonnerre ?",
+          "options": [
+            "Odin",
+            "Thor",
+            "Loki",
+            "Frey"
+          ],
+          "correct": 1,
+          "explication": "Thor est le dieu du tonnerre, connu pour sa force et son marteau, Mjolnir."
+        },
+        {
+          "type": "choix",
+          "difficulte": 4,
+          "question": "Quel est le nom de la déesse hindoue de la richesse et de la prospérité ?",
+          "options": [
+            "Lakshmi",
+            "Saraswati",
+            "Parvati",
+            "Durga"
+          ],
+          "correct": 0,
+          "explication": "Lakshmi est la déesse de la richesse, de la fortune et de la prospérité dans l'hindouisme."
+        },
+        {
+          "type": "choix",
+          "difficulte": 2,
+          "question": "Qui est le père de tous les dieux dans la mythologie grecque ?",
+          "options": [
+            "Uranus",
+            "Zeus",
+            "Cronos",
+            "Gaïa"
+          ],
+          "correct": 1,
+          "explication": "Zeus est considéré comme le père de tous les dieux dans la mythologie grecque.",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/Zeus_Otricoli_Pio-Clementino_Inv257.jpg/960px-Zeus_Otricoli_Pio-Clementino_Inv257.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        },
+        {
+          "type": "choix",
+          "difficulte": 1,
+          "question": "Quel est le nom de l'île où Ulysse a fait escale chez la déesse Calypso ?",
+          "options": [
+            "Ithaque",
+            "Ogygie",
+            "Syrène",
+            "Ténédos"
+          ],
+          "correct": 1,
+          "explication": "Ogygie est l'île où Calypso a retenu Ulysse pendant plusieurs années.",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/c/c0/Odysseus_and_Calypso.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "type": "choix",
+          "difficulte": 3,
+          "question": "Quel dieu égyptien est souvent représenté avec une tête de faucon ?",
+          "options": [
+            "Anubis",
+            "Ra",
+            "Horace",
+            "Thoth"
+          ],
+          "correct": 2,
+          "explication": "Horus est le dieu du ciel, souvent représenté avec une tête de faucon."
+        },
+        {
+          "type": "choix",
+          "difficulte": 4,
+          "question": "Qui a donné son nom à l'Antiquité à la ville de Rome ?",
+          "options": [
+            "Romulus",
+            "Remus",
+            "Numa",
+            "Tarquin"
+          ],
+          "correct": 0,
+          "explication": "Romulus est le fondateur légendaire de Rome, qui lui a donné son nom."
+        },
+        {
+          "type": "choix",
+          "difficulte": 2,
+          "question": "Dans la mythologie nordique, quel est le nom de l'arbre sacré qui relie les neuf mondes ?",
+          "options": [
+            "Igdrasil",
+            "Yggdrasill",
+            "Valhalla",
+            "Asgard"
+          ],
+          "correct": 0,
+          "explication": "Yggdrasil est l'arbre sacré qui, selon la mythologie nordique, relie les neuf mondes.",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/40/Manidae.jpg/960px-Manidae.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        },
+        {
+          "type": "choix",
+          "difficulte": 1,
+          "question": "Dans la mythologie grecque, qui est le messager des dieux ?",
+          "options": [
+            "Hermès",
+            "Zeus",
+            "Apollon",
+            "Arès"
+          ],
+          "correct": 0,
+          "explication": "Hermès est le messager des dieux, connu pour sa rapidité et son intelligence.",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/84/Hermes_Logios_Altemps_Inv8624_n2bb.jpg/960px-Hermes_Logios_Altemps_Inv8624_n2bb.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        },
+        {
+          "type": "choix",
+          "difficulte": 3,
+          "question": "Quel héros de la mythologie grecque a réalisé 12 travaux ?",
+          "options": [
+            "Achille",
+            "Hercule",
+            "Thésée",
+            "Jason"
+          ],
+          "correct": 1,
+          "explication": "Hercule est connu pour avoir accompli 12 travaux extraordinaires comme pénitence."
+        }
+      ]
+    },
+    {
+      "titre": "Noms de Films ",
+      "mode": "tour",
+      "chrono": 0,
+      "questions": [
+        {
+          "type": "reveal",
+          "difficulte": 1,
+          "question": "⭐⚔️",
+          "reponse": "Star Wars",
+          "explication": "⭐ représente « Star » et ⚔️ représente « Wars », les guerres."
+        },
+        {
+          "type": "reveal",
+          "difficulte": 1,
+          "question": "🔩👨",
+          "reponse": "Iron Man",
+          "explication": "🔩 représente « Iron » et 👨 représente « Man »."
+        },
+        {
+          "type": "reveal",
+          "difficulte": 1,
+          "question": "🕷️👨",
+          "reponse": "Spider-Man",
+          "explication": "🕷️ représente « Spider » et 👨 représente « Man »."
+        },
+        {
+          "type": "reveal",
+          "difficulte": 2,
+          "question": "🟢📗",
+          "reponse": "Green Book",
+          "explication": "🟢 représente « Green » et 📗 représente « Book »."
+        },
+        {
+          "type": "reveal",
+          "difficulte": 2,
+          "question": "⚫🐆",
+          "reponse": "Black Panther",
+          "explication": "⚫ représente « Black » et 🐆 représente « Panther »."
+        },
+        {
+          "type": "reveal",
+          "difficulte": 2,
+          "question": "☠️💵",
+          "reponse": "Kill Bill",
+          "explication": "☠️ représente « Kill » et 💵 représente « Bill », une facture ou un billet."
+        },
+        {
+          "type": "reveal",
+          "difficulte": 3,
+          "question": "🤫🐑",
+          "reponse": "Le Silence des agneaux",
+          "indice": "C'est un thriller célèbre avec une enquêtrice et un tueur en série.",
+          "explication": "🤫 représente « Silence » et 🐑 représente « agneaux » ; les petits mots du titre sont omis."
+        },
+        {
+          "type": "reveal",
+          "difficulte": 3,
+          "question": "🔙➡️🔮",
+          "reponse": "Retour vers le futur",
+          "indice": "Cette trilogie met en scène une voiture capable de voyager dans le temps.",
+          "explication": "🔙 représente « Retour », ➡️ représente « vers » et 🔮 représente « futur »."
+        },
+        {
+          "type": "reveal",
+          "difficulte": 4,
+          "question": "🐺🧱🛣️",
+          "reponse": "Le Loup de Wall Street",
+          "indice": "Le film raconte l'ascension spectaculaire d'un courtier en bourse.",
+          "explication": "🐺 représente « Loup », 🧱 représente « Wall » et 🛣️ représente « Street » ; les mots de liaison sont omis."
+        },
+        {
+          "type": "reveal",
+          "difficulte": 4,
+          "question": "🌑🛡️",
+          "reponse": "The Dark Knight",
+          "indice": "C'est un film de super-héros centré sur Batman et réalisé par Christopher Nolan.",
+          "explication": "🌑 représente « Dark » et 🛡️ représente « Knight », le chevalier ; l'article est omis."
+        }
+      ]
+    },
+    {
+      "titre": "Divers en émojis",
+      "mode": "tour",
+      "chrono": 0,
+      "questions": [
+        {
+          "type": "reveal",
+          "difficulte": 2,
+          "question": "🧠🤖",
+          "reponse": "Intelligence artificielle",
+          "explication": "🧠 représente l’intelligence ; 🤖 représente l’artificiel ou la machine.",
+          "imageReponse": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cc/Facebook_AI_slop%2C_%22Shrimp_Jesus%22_1.jpg/960px-Facebook_AI_slop%2C_%22Shrimp_Jesus%22_1.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        },
+        {
+          "type": "reveal",
+          "difficulte": 2,
+          "question": "⚡☀️",
+          "reponse": "Énergie solaire",
+          "explication": "⚡ représente l’énergie ; ☀️ représente le solaire ou le Soleil.",
+          "imageReponse": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/62/Paneles_solares_en_Cari%C3%B1ena%2C_Espa%C3%B1a%2C_2015-01-08%2C_DD_08.JPG/960px-Paneles_solares_en_Cari%C3%B1ena%2C_Espa%C3%B1a%2C_2015-01-08%2C_DD_08.JPG?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        },
+        {
+          "type": "reveal",
+          "difficulte": 2,
+          "question": "🔥🌍",
+          "reponse": "Réchauffement climatique",
+          "explication": "🔥 représente le réchauffement ; 🌍 représente le climat à l’échelle de la planète.",
+          "imageReponse": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/Changement_de_la_temp%C3%A9rature_moyenne.svg/960px-Changement_de_la_temp%C3%A9rature_moyenne.svg.png?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        },
+        {
+          "type": "reveal",
+          "difficulte": 2,
+          "question": "💻🧬",
+          "reponse": "Code génétique",
+          "explication": "💻 représente le code ; 🧬 représente la génétique.",
+          "imageReponse": "https://upload.wikimedia.org/wikipedia/commons/c/cd/RNA-codon.png?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "type": "reveal",
+          "difficulte": 2,
+          "question": "⚙️💨",
+          "reponse": "Machine à vapeur",
+          "explication": "⚙️ représente la machine ; 💨 représente la vapeur.",
+          "imageReponse": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/79/Mulhouse%2C_Electropolis.JPG/960px-Mulhouse%2C_Electropolis.JPG?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        },
+        {
+          "type": "reveal",
+          "difficulte": 2,
+          "question": "2️⃣⚔️🌍",
+          "reponse": "Seconde Guerre mondiale",
+          "explication": "2️⃣ représente seconde ; ⚔️ représente la guerre ; 🌍 représente mondiale.",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cb/WW2Montage.PNG/960px-WW2Montage.PNG?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+          "imageReponse": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cb/WW2Montage.PNG/960px-WW2Montage.PNG?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        },
+        {
+          "type": "reveal",
+          "difficulte": 2,
+          "question": "🔄🇫🇷",
+          "reponse": "Révolution française",
+          "explication": "🔄 représente une révolution ou un bouleversement ; 🇫🇷 représente française.",
+          "imageReponse": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Prise_de_la_Bastille.jpg/960px-Prise_de_la_Bastille.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        },
+        {
+          "type": "reveal",
+          "difficulte": 2,
+          "question": "🌅🇮🇹",
+          "reponse": "Renaissance italienne",
+          "explication": "🌅 représente une renaissance ou un renouveau ; 🇮🇹 représente italienne.",
+          "imageReponse": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dc/Federico_da_Montefeltro.jpg/960px-Federico_da_Montefeltro.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        },
+        {
+          "type": "reveal",
+          "difficulte": 2,
+          "question": "🛣️🧵",
+          "reponse": "Route de la soie",
+          "explication": "🛣️ représente la route ; 🧵 représente la soie ou le fil textile.",
+          "imageReponse": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/49/Silk_road_Kazakhstan.svg/960px-Silk_road_Kazakhstan.svg.png?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        },
+        {
+          "type": "reveal",
+          "difficulte": 2,
+          "question": "⛰️⚪",
+          "reponse": "Mont Blanc",
+          "explication": "⛰️ représente le mont ; ⚪ représente blanc.",
+          "imageReponse": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Mont_Blanc_depuis_Valmorel_2.jpg/960px-Mont_Blanc_depuis_Valmorel_2.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        },
+        {
+          "type": "reveal",
+          "difficulte": 2,
+          "question": "🧱🐻",
+          "reponse": "Mur de Berlin",
+          "explication": "🧱 représente le mur ; 🐻 représente Berlin, dont l’ours est le symbole.",
+          "imageReponse": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/Berlinermauer.jpg/960px-Berlinermauer.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        },
+        {
+          "type": "reveal",
+          "difficulte": 2,
+          "question": "🤝🇪🇺",
+          "reponse": "Union européenne",
+          "explication": "🤝 représente l’union ; 🇪🇺 représente l’Europe et l’Union européenne.",
+          "imageReponse": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/Flag_of_Europe.svg/960px-Flag_of_Europe.svg.png?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        },
+        {
+          "type": "reveal",
+          "difficulte": 2,
+          "question": "👩‍🔬☢️",
+          "reponse": "Marie Curie",
+          "explication": "👩‍🔬 représente Marie Curie comme scientifique ; ☢️ représente ses travaux pionniers sur la radioactivité.",
+          "imageReponse": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7e/Marie_Curie_c1920.jpg/960px-Marie_Curie_c1920.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        },
+        {
+          "type": "reveal",
+          "difficulte": 2,
+          "question": "👨‍🦳🧠☢️𝗲",
+          "reponse": "Albert Einstein",
+          "explication": "👨‍🔬 représente Einstein comme scientifique ; 🧠 représente son génie et ses travaux révolutionnaires en physique.",
+          "imageReponse": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/28/Albert_Einstein_Head_cleaned.jpg/960px-Albert_Einstein_Head_cleaned.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        },
+        {
+          "type": "reveal",
+          "difficulte": 2,
+          "question": "🗿🕊️",
+          "reponse": "Statue de la Liberté",
+          "explication": "🗿 représente une statue ; 🕊️ représente la liberté.",
+          "imageReponse": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fd/Statue_of_Liberty%2C_statue%2C_Liberty_Island%2C_New_York.jpg/960px-Statue_of_Liberty%2C_statue%2C_Liberty_Island%2C_New_York.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        }
+      ]
+    },
+    {
+      "titre": "chansons connues des années 90'",
+      "mode": "tour",
+      "chrono": 0,
+      "questions": [
+        {
+          "type": "reveal",
+          "difficulte": 1,
+          "question": "🎧 Quel est ce morceau ?",
+          "reponse": "Smells Like Teen Spirit — Nirvana",
+          "explication": "Sorti en 1991, ce titre grunge de Nirvana est devenu l'un des hymnes musicaux les plus célèbres des années 90.",
+          "youtubeQuery": "Nirvana Smells Like Teen Spirit",
+          "imageReponse": "https://upload.wikimedia.org/wikipedia/commons/1/19/Nirvana-Smells-Like-Teen-Spirit.png?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+          "youtube": "https://www.youtube.com/watch?v=Ul8vqaGGnY0",
+          "ytStart": 20
+        },
+        {
+          "type": "reveal",
+          "difficulte": 1,
+          "question": "🎧 Quel est ce morceau ?",
+          "reponse": "...Baby One More Time — Britney Spears",
+          "explication": "Lancé en 1998, ce premier grand succès de Britney Spears a marqué la pop de la fin des années 90.",
+          "youtubeQuery": "Britney Spears Baby One More Time",
+          "imageReponse": "https://upload.wikimedia.org/wikipedia/commons/c/c3/Britney_Spears_2013_%28Straighten_Crop%29_%28cropped%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+          "youtube": "https://www.youtube.com/watch?v=nbmVTIYkbOo",
+          "ytStart": 35
+        },
+        {
+          "type": "reveal",
+          "difficulte": 1,
+          "question": "🎧 Quel est ce morceau ?",
+          "reponse": "Freed from Desire — Gala",
+          "explication": "Sorti en 1996, ce titre dance de Gala est particulièrement reconnaissable grâce à son refrain très entraînant.",
+          "youtubeQuery": "Gala Freed from Desire",
+          "imageReponse": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/Gala_Portrait_by_Juan_Valentin.tif/lossless-page1-960px-Gala_Portrait_by_Juan_Valentin.tif.png?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+          "youtube": "https://www.youtube.com/watch?v=Lq_sOt4csS8",
+          "ytStart": 25
+        },
+        {
+          "type": "reveal",
+          "difficulte": 1,
+          "question": "🎧 Quel est ce morceau ?",
+          "reponse": "Je danse le mia — IAM",
+          "explication": "Sorti en 1993, ce titre d'IAM est devenu un classique du rap français des années 90.",
+          "youtubeQuery": "IAM Je danse le mia",
+          "imageReponse": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/IAM_-_F%C3%AAte_de_l%27Humanit%C3%A9_2014_-_003.jpg/960px-IAM_-_F%C3%AAte_de_l%27Humanit%C3%A9_2014_-_003.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+          "youtube": "https://www.youtube.com/watch?v=8rbgXbqCy_E",
+          "ytStart": 35
+        },
+        {
+          "type": "reveal",
+          "difficulte": 1,
+          "question": "🎧 Quel est ce morceau ?",
+          "reponse": "La Tribu de Dana — Manau",
+          "explication": "Ce succès de 1998 mêle rap français et sonorités celtiques, avec un refrain immédiatement identifiable.",
+          "youtubeQuery": "Manau La Tribu de Dana",
+          "imageReponse": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/Manau_%28Martial_Tricoche%29_en_concert_%C3%A0_St_Lyphard_%2844%29_en_2023.jpg/960px-Manau_%28Martial_Tricoche%29_en_concert_%C3%A0_St_Lyphard_%2844%29_en_2023.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+          "youtube": "https://www.youtube.com/watch?v=9w8EVJDEAqw",
+          "ytStart": 35
+        },
+        {
+          "type": "reveal",
+          "difficulte": 1,
+          "question": "🎧 Quel est ce morceau ?",
+          "reponse": "J't'emmène au vent — Louise Attaque",
+          "explication": "Publié en 1997, ce morceau est l'un des titres les plus connus du groupe français Louise Attaque.",
+          "youtubeQuery": "Louise Attaque J't'emmène au vent",
+          "imageReponse": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/56/NDLE2023LouiseAttaque_7.jpg/960px-NDLE2023LouiseAttaque_7.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+          "youtube": "https://www.youtube.com/watch?v=NEouLvW2BxU",
+          "ytStart": 30
+        },
+        {
+          "type": "reveal",
+          "difficulte": 1,
+          "question": "🎧 Quel est ce morceau ?",
+          "reponse": "Livin' la Vida Loca — Ricky Martin",
+          "explication": "Sorti en 1999, ce titre de Ricky Martin a largement contribué au succès de la pop latino à la fin des années 90.",
+          "youtubeQuery": "Ricky Martin Livin la Vida Loca",
+          "imageReponse": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/Ricky_Martin_Sydney_%288722029005%29.jpg/960px-Ricky_Martin_Sydney_%288722029005%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+          "youtube": "https://www.youtube.com/watch?v=1OqstcxVq1s",
+          "ytStart": 30
+        },
+        {
+          "type": "reveal",
+          "difficulte": 1,
+          "question": "🎧 Quel est ce morceau ?",
+          "reponse": "Blue (Da Ba Dee) — Eiffel 65",
+          "explication": "Ce tube dance de 1998 est reconnaissable à son refrain répétant les syllabes « da ba dee ».",
+          "youtubeQuery": "Eiffel 65 Blue Da Ba Dee",
+          "imageReponse": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Eiffel_65_-_2023329214130_2023-11-25_Sunshine_Live_-_Die_90er_Live_on_Stage_-_Sven_-_5DS_R_-_0303_-_5DSR1394.jpg/960px-Eiffel_65_-_2023329214130_2023-11-25_Sunshine_Live_-_Die_90er_Live_on_Stage_-_Sven_-_5DS_R_-_0303_-_5DSR1394.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+          "youtube": "https://www.youtube.com/watch?v=68ugkg9RePc",
+          "ytStart": 35
+        },
+        {
+          "type": "reveal",
+          "difficulte": 1,
+          "question": "🎧 Quel est ce morceau ?",
+          "reponse": "No Limit — 2 Unlimited",
+          "explication": "Sorti en 1993, ce titre eurodance est célèbre pour son refrain scandé et son énergie très répétitive.",
+          "youtubeQuery": "2 Unlimited No Limit",
+          "imageReponse": "https://upload.wikimedia.org/wikipedia/commons/2/2b/2U_Live_Photo_NEWCUT.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+          "youtube": "https://www.youtube.com/watch?v=7kmEEkECFQw",
+          "ytStart": 30
+        },
+        {
+          "type": "reveal",
+          "difficulte": 1,
+          "question": "🎧 Quel est ce morceau ?",
+          "reponse": "Waterfalls — TLC",
+          "explication": "Publié en 1995, ce morceau de TLC est l'un des grands classiques du R&B des années 90.",
+          "youtubeQuery": "Waterfalls — TLC",
+          "imageReponse": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/84/TLC_2016.jpg/960px-TLC_2016.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+          "youtube": "https://www.youtube.com/watch?v=sE30qztWk_g",
+          "ytStart": 35
+        }
+      ]
+    },
+    {
+      "titre": "Evennements",
+      "mode": "tour",
+      "chrono": 0,
+      "questions": [
+        {
+          "type": "choix",
+          "difficulte": 3,
+          "question": "Quels traités, signés en 1648, mettent fin à la guerre de Trente Ans et sont souvent associés à la naissance du principe de souveraineté étatique en Europe ?",
+          "options": [
+            "Les traités de Westphalie",
+            "Le traité d'Utrecht",
+            "Les traités de Tilsit",
+            "Le traité de Verdun"
+          ],
+          "correct": 0,
+          "indice": "Leur nom renvoie à deux villes de Westphalie.",
+          "explication": "Les traités de Westphalie, signés à Münster et Osnabrück en 1648, mettent fin à la guerre de Trente Ans et réorganisent les relations politiques européennes."
+        },
+        {
+          "type": "choix",
+          "difficulte": 3,
+          "question": "Quelle conférence européenne de 1884-1885 fixa des règles de reconnaissance des possessions coloniales en Afrique sans qu'aucun représentant africain n'y participe ?",
+          "options": [
+            "La conférence de Berlin",
+            "La conférence de Bruxelles",
+            "La conférence de Madrid",
+            "La conférence de Londres"
+          ],
+          "correct": 0,
+          "indice": "Elle fut organisée à l'initiative du chancelier allemand Bismarck.",
+          "explication": "La conférence de Berlin, réunie de 1884 à 1885, établit notamment le principe d'occupation effective et accélère le partage colonial de l'Afrique par les puissances européennes."
+        },
+        {
+          "type": "choix",
+          "difficulte": 3,
+          "question": "Comment est généralement appelé l'édit par lequel Louis XIV révoqua en 1685 l'édit de Nantes ?",
+          "options": [
+            "L'édit de Fontainebleau",
+            "L'édit de Saint-Germain",
+            "L'édit de Villers-Cotterêts",
+            "L'édit de Roussillon"
+          ],
+          "correct": 0,
+          "indice": "Il porte le nom du château royal où il fut promulgué.",
+          "explication": "L'édit de Fontainebleau révoque l'édit de Nantes de 1598 et entraîne l'interdiction du protestantisme réformé ainsi que l'exil de nombreux huguenots."
+        },
+        {
+          "type": "choix",
+          "difficulte": 3,
+          "question": "Quel événement déclencha directement la crise de Suez en 1956 ?",
+          "options": [
+            "La nationalisation du canal de Suez par Gamal Abdel Nasser",
+            "La fermeture du détroit des Dardanelles par la Turquie",
+            "La découverte de pétrole dans le Sinaï",
+            "La création de l'État d'Israël"
+          ],
+          "correct": 0,
+          "indice": "La décision concernait une voie maritime reliant la Méditerranée à la mer Rouge.",
+          "explication": "Le président égyptien Gamal Abdel Nasser nationalisa la Compagnie du canal de Suez en juillet 1956. Cette décision provoqua l'intervention militaire coordonnée d'Israël, de la France et du Royaume-Uni."
+        },
+        {
+          "type": "choix",
+          "difficulte": 3,
+          "question": "Quel accord de 1978, négocié sous la médiation du président américain Jimmy Carter, ouvrit la voie au traité de paix israélo-égyptien de 1979 ?",
+          "options": [
+            "Les accords de Camp David",
+            "Les accords d'Oslo",
+            "Les accords de Dayton",
+            "Les accords de Genève"
+          ],
+          "correct": 0,
+          "indice": "Les négociations se déroulèrent dans une résidence présidentielle américaine du Maryland.",
+          "explication": "Les accords de Camp David, conclus en 1978 entre Anouar el-Sadate et Menahem Begin sous la médiation de Jimmy Carter, préparèrent le traité de paix israélo-égyptien signé en 1979."
+        }
+      ]
     }
   ]
 }
